@@ -1,0 +1,1053 @@
+(function ($) {
+  try {
+    window.__MAIN_JS_LOADED__ = true;
+    console.log('🧩 [MAIN_JS] initialized');
+  } catch (e) {
+    // no-op
+  }
+  "use strict";
+  var windowOn = $(window);
+  var isRTL = false;
+  try {
+    isRTL = document && document.documentElement && document.documentElement.getAttribute('dir') === 'rtl';
+  } catch (e) { /* noop */ }
+
+
+    /*-----------------------------------------------------------------------------------
+
+        Template Name: Printing Service & Printing Template
+        Author: RRDevs
+        Support: https://support.rrdevs.net
+        Description: Printing Service & Printing Template.
+        Version: 1.0
+        Developer: Soukhin khan (https://github.com/Soukhinkhan)
+
+    -----------------------------------------------------------------------------------
+
+      /*======================================
+        Preloader activation
+        ========================================*/
+
+
+        function handleQuantityButtons() {
+            // Handle the minus button click
+            $('.quantity__group .minus').click(function() {
+                var input = $(this).closest('.quantity__group').find('input.qty');
+                var currentValue = parseInt(input.val());
+                if (currentValue > 1) {
+                    input.val(currentValue - 1).change();
+                }
+            });
+
+            // Handle the plus button click
+            $('.quantity__group .plus').click(function() {
+                var input = $(this).closest('.quantity__group').find('input.qty');
+                var currentValue = parseInt(input.val());
+                input.val(currentValue + 1).change();
+            });
+        }
+
+        handleQuantityButtons();
+
+        $(document.body).on('updated_cart_totals', function() {
+            handleQuantityButtons();
+        });
+
+
+        function resourcesHubMasonry() {
+            var $grid = $('.resources-hub__masonry');
+            $grid.masonry({
+              itemSelector: '.col-item',
+              columnWidth: '.col-lg-4',
+              horizontalOrder: false,
+              isAnimated: true,
+              // percentPosition: true,
+            });
+
+            $grid.masonry('reloadItems');
+            $grid.masonry('layout');
+
+            // layout Masonry after each image loads
+            $grid.imagesLoaded().progress(function () {
+              $grid.masonry('layout');
+            });
+          }
+
+          resourcesHubMasonry();
+
+
+	$(window).on('load', function (event) {
+		$('#preloader').delay(1000).fadeOut(500);
+	});
+
+
+    $(".preloader-close").on("click", function () {
+        $('#preloader').delay(0).fadeOut(500);
+    })
+
+    // Debug: click capture to identify blocking element/state
+    if (typeof window !== 'undefined') {
+        if (typeof window.DEBUG_CLICK === 'undefined') {
+            window.DEBUG_CLICK = false;
+        }
+        document.addEventListener('click', function (e) {
+            if (!window.DEBUG_CLICK) return;
+            var topEl = document.elementFromPoint(e.clientX, e.clientY);
+            console.log('[DEBUG_CLICK]', {
+                target: e.target,
+                topEl: topEl,
+                preloaderVisible: $('#preloader').is(':visible'),
+                offcanvasOverlayOpen: $('.offcanvas__overlay').hasClass('overlay-open'),
+                popupSearchToggled: $('#popup-search-box').hasClass('toggled'),
+                bodyOverlayOpened: $('.body__overlay').hasClass('opened')
+            });
+        }, true);
+    }
+
+    /*======================================
+   Data Css js
+   ========================================*/
+    $("[data-background]").each(function() {
+        $(this).css(
+            "background-image",
+            "url( " + $(this).attr("data-background") + "  )"
+        );
+    });
+
+    $("[data-width]").each(function() {
+        $(this).css("width", $(this).attr("data-width"));
+    });
+
+    $("[data-bg-color]").each(function() {
+        $(this).css("background-color", $(this).attr("data-bg-color"));
+    });
+
+  /*======================================
+	Mobile Menu Js
+	========================================*/
+  $("#mobile-menu").meanmenu({
+    meanMenuContainer: ".mobile-menu",
+    meanScreenWidth: "991",
+    meanExpand: ['<i class="fa-regular fa-angle-right"></i>'],
+  });
+
+  /*======================================
+  	Sidebar Toggle
+  	========================================*/
+  // Ensure offcanvas DOM exists even on pages that don't render App.vue
+  try {
+    var getLogoSrc = function() {
+      try {
+        if (typeof window !== 'undefined' && window.APP_LOGO) {
+          return window.APP_LOGO;
+        }
+        var headerLogo = document.querySelector('.header__logo img');
+        if (headerLogo && headerLogo.getAttribute('src')) return headerLogo.getAttribute('src');
+        var footerLogo = document.querySelector('.footer__logo img, .footer__widget .footer__logo img');
+        if (footerLogo && footerLogo.getAttribute('src')) return footerLogo.getAttribute('src');
+        var anyLogo = document.querySelector('img[alt*="logo" i]');
+        if (anyLogo && anyLogo.getAttribute('src')) return anyLogo.getAttribute('src');
+        var linkIcon = document.querySelector('link[rel~="icon"]');
+        if (linkIcon && linkIcon.getAttribute('href')) return linkIcon.getAttribute('href');
+      } catch (_) { }
+      return null;
+    };
+
+    var ensureOffcanvasPresent = function() {
+      var area = document.querySelector('.offcanvas__area');
+      var overlay = document.querySelector('.offcanvas__overlay');
+      var overlayWhite = document.querySelector('.offcanvas__overlay-white');
+      var injected = false;
+      if (!area) {
+        var areaHtml = document.createElement('div');
+        areaHtml.className = 'fix';
+        var logoSrc = getLogoSrc();
+        var logoHtml = logoSrc ? ('<a href="/">\n  <img src="'+ logoSrc +'" alt="logo">\n</a>') : '';
+        areaHtml.innerHTML = ''+
+          // Inline initial hidden state to avoid flash before CSS loads
+          '<div class="offcanvas__area" style="opacity:0;transform:translateX(calc(100% + 80px));">\n'
+          + '  <div class="offcanvas__wrapper">\n'
+          + '    <div class="offcanvas__content">\n'
+          + '      <div class="offcanvas__top d-flex justify-content-between align-items-center">\n'
+          + '        <div class="offcanvas__logo">'+ logoHtml +'</div>\n'
+          + '        <div class="offcanvas__close">\n'
+          + '          <button type="button" class="offcanvas-close-icon animation--flip">\n'
+          + '            <span class="offcanvas-m-lines">\n'
+          + '              <span class="offcanvas-m-line line--1"></span>\n'
+          + '              <span class="offcanvas-m-line line--2"></span>\n'
+          + '              <span class="offcanvas-m-line line--3"></span>\n'
+          + '            </span>\n'
+          + '          </button>\n'
+          + '        </div>\n'
+          + '      </div>\n'
+          + '      <div class="mobile-menu fix"></div>\n'
+          + '    </div>\n'
+          + '  </div>\n'
+          + '</div>';
+        document.body.appendChild(areaHtml);
+        injected = true;
+      }
+      if (!overlay) {
+        var ov = document.createElement('div');
+        ov.className = 'offcanvas__overlay';
+        // Hide overlay until opened to prevent flash
+        ov.style.display = 'none';
+        document.body.appendChild(ov);
+        injected = true;
+      }
+      if (!overlayWhite) {
+        var ovw = document.createElement('div');
+        ovw.className = 'offcanvas__overlay-white';
+        // Hide overlay until opened to prevent flash
+        ovw.style.display = 'none';
+        document.body.appendChild(ovw);
+        injected = true;
+      }
+      if (injected && window && window.console) {
+        console.log('🧩 [MAIN_JS] Injected offcanvas skeleton (area/overlays)');
+      }
+    };
+    // Run early and also after DOM ready just in case
+    ensureOffcanvasPresent();
+    $(function(){ ensureOffcanvasPresent(); });
+  } catch (e) {
+    console.error('🧯 [MAIN_JS] ensureOffcanvasPresent failed', e);
+  }
+  // Use delegated events so elements rendered by Vue after document.ready are handled too
+  // Close offcanvas (support click/touch/pointer and both overlays)
+  $(document).on("click touchstart pointerdown", ".offcanvas__close, .offcanvas__overlay, .offcanvas__overlay-white", function (e) {
+    // Prevent default to avoid ghost clicks on iOS
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    var $area = $(".offcanvas__area");
+    var $overlays = $(".offcanvas__overlay, .offcanvas__overlay-white");
+    $area.removeClass("info-open");
+    $overlays.removeClass("overlay-open");
+    // Hide overlays after closing to avoid brief visibility before CSS applies
+    $overlays.css('display', 'none');
+    // Restore initial inline hidden state for injected area to prevent flash on next load
+    // Only apply if the element was injected (has inline style or no Vue bindings)
+    if ($area.length && !$area.attr('data-v-app')) {
+      $area.css({ opacity: 0, transform: 'translateX(calc(100% + 80px))' });
+    }
+  });
+  // Scroll to bottom then close navbar
+  $(window).scroll(function(){
+    if($("body").scrollTop() > 0 || $("html").scrollTop() > 0) {
+        $(".offcanvas__area").removeClass("info-open");
+        $(".offcanvas__overlay").removeClass("overlay-open");
+    }
+  });
+  // Also delegate the open action for dynamically mounted hamburger toggles
+  $(document).on("click touchstart pointerdown", ".sidebar__toggle, .bar-icon, .header__hamburger", function (e) {
+    // If anchor/button, prevent default navigation
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    // Stop propagation so duplicate handlers don't double-toggle
+    if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+    var $area = $(".offcanvas__area");
+    var $overlays = $(".offcanvas__overlay, .offcanvas__overlay-white");
+    // Remove inline hidden styles (from injection) before opening so CSS classes take effect
+    $area.css({ opacity: '', transform: '' });
+    $area.addClass("info-open");
+    $overlays.css('display', 'block').addClass("overlay-open");
+    if (window && window.console) {
+      console.log('🟢 [MAIN_JS] Open handler fired');
+    }
+  });
+
+  /*======================================
+	Body overlay Js
+	========================================*/
+  $(".body-overlay").on("click", function () {
+    $(".offcanvas__area").removeClass("opened");
+    $(".body-overlay").removeClass("opened");
+  });
+
+  /*======================================
+	Sticky Header Js
+	========================================*/
+
+  $(window).scroll(function () {
+    if ($(this).scrollTop() > 250) {
+      $("#header-sticky").addClass("rs-sticky");
+    } else {
+      $("#header-sticky").removeClass("rs-sticky");
+    }
+  });
+
+    /*** pricing table */
+    const pricingMonthlyBtn = $("#monthly-btn"),
+        pricingYearlyBtn = $("#yearly-btn"),
+        pricingValues = $(".pricing-card-price h2");
+
+    if (pricingMonthlyBtn[0] && pricingYearlyBtn[0] && pricingValues.length > 0) {
+        pricingMonthlyBtn[0].addEventListener("click", function () {
+            updatePricingValues("monthly");
+            pricingYearlyBtn[0].classList.remove("active");
+            pricingMonthlyBtn[0].classList.add("active");
+        });
+
+        pricingYearlyBtn[0].addEventListener("click", function () {
+            updatePricingValues("yearly");
+            pricingMonthlyBtn[0].classList.remove("active");
+            pricingYearlyBtn[0].classList.add("active");
+        });
+    }
+
+    function updatePricingValues(option) {
+        pricingValues.each(function () {
+            const pricingValue = $(this);
+            const yearlyValue = pricingValue.attr("data-yearly");
+            const monthlyValue = pricingValue.attr("data-monthly");
+
+            const newValue = option === "monthly" ? monthlyValue : yearlyValue;
+            pricingValue.html(newValue);
+        });
+    }
+
+  /*======================================
+	MagnificPopup image view
+	========================================*/
+  $(".popup-image").magnificPopup({
+    type: "image",
+    gallery: {
+      enabled: true,
+    },
+  });
+
+  /*======================================
+	MagnificPopup video view
+	========================================*/
+  $(".popup-video").magnificPopup({
+    type: "iframe",
+  });
+
+  /*======================================
+	Counter Js
+	========================================*/
+
+  $(".counter").counterUp({
+    delay: 10,
+    time: 1000,
+  });
+
+  /*======================================
+	Wow Js
+	========================================*/
+    if ($('.wow').length) {
+        var wow = new WOW({
+            boxClass: 'wow', // animated element css class (default is wow)
+            animateClass: 'animated', // animation css class (default is animated)
+            offset: 0, // distance to the element when triggering the animation (default is 0)
+            mobile: false, // trigger animations on mobile devices (default is true)
+            live: true // act on asynchronously loaded content (default is true)
+        });
+        wow.init();
+    }
+
+  /*======================================
+	Button scroll up js
+	========================================*/
+
+    var progressPath = document.querySelector(".backtotop-wrap path");
+    if (progressPath) {
+        var pathLength = progressPath.getTotalLength();
+        progressPath.style.transition = progressPath.style.WebkitTransition =
+            "none";
+        progressPath.style.strokeDasharray = pathLength + " " + pathLength;
+        progressPath.style.strokeDashoffset = pathLength;
+        progressPath.getBoundingClientRect();
+        progressPath.style.transition = progressPath.style.WebkitTransition =
+            "stroke-dashoffset 10ms linear";
+        var updateProgress = function() {
+            var scroll = $(window).scrollTop();
+            var height = $(document).height() - $(window).height();
+            var progress = pathLength - (scroll * pathLength) / height;
+            progressPath.style.strokeDashoffset = progress;
+        };
+        updateProgress();
+        $(window).scroll(updateProgress);
+    }
+    var offset = 150;
+    var duration = 550;
+    jQuery(window).on("scroll", function() {
+        if (jQuery(this).scrollTop() > offset) {
+            jQuery(".backtotop-wrap").addClass("active-progress");
+        } else {
+            jQuery(".backtotop-wrap").removeClass("active-progress");
+        }
+    });
+    jQuery(".backtotop-wrap").on("click", function(event) {
+        event.preventDefault();
+        jQuery("html, body").animate({
+            scrollTop: 0
+        }, duration);
+        return false;
+    });
+
+    /*======================================
+	One Page Scroll Js
+	========================================*/
+    /*** Scroll Nav */
+    var link = $('#mobile-menu ul li a, .mean-nav ul li a');
+
+    link.on('click', function(e) {
+        var href = $(this).attr('href');
+        // Only intercept in-page hash links
+        if (href && href.startsWith('#')) {
+            var target = $(href);
+            if (target.length) {
+                $('html, body').animate({
+                    scrollTop: target.offset().top - 76
+                }, 600);
+                $(this).parent().addClass('active');
+                e.preventDefault();
+            }
+        }
+    });
+
+    $(window).on('scroll', function(){
+        scrNav();
+    });
+
+    function scrNav() {
+        var sTop = $(window).scrollTop();
+        $('section').each(function() {
+            var id = $(this).attr('id'),
+                offset = $(this).offset().top-1,
+                height = $(this).height();
+            if(sTop >= offset && sTop < offset + height) {
+                link.parent().removeClass('active');
+                $('.main-menu').find('[href="#' + id + '"]').parent().addClass('active');
+            }
+        });
+    }
+    scrNav();
+
+    /*======================================
+	Smoth animatio Js
+	========================================*/
+    $(document).on('click', '.smoth-animation', function (event) {
+        event.preventDefault();
+        $('html, body').animate({
+            scrollTop: $($.attr(this, 'href')).offset().top - 50
+        }, 300);
+    });
+
+  /*======================================
+  Parallax Swiper
+  ========================================*/
+    var parallaxSlider;
+    var parallaxSliderOptions = {
+        speed: 1500,
+        autoplay: {
+            delay: 5000,
+        },
+        parallax: true,
+        loop: true,
+
+        pagination: {
+            el: ".rs-slider-dot",
+            clickable: true,
+        },
+
+        navigation: {
+            nextEl: isRTL ? ".slider__button-next" : ".slider__button-prev",
+            prevEl: isRTL ? ".slider__button-prev" : ".slider__button-next",
+        },
+        on: {
+            init: function() {
+                var swiper = this;
+                for (var i = 0; i < swiper.slides.length; i++) {
+                    $(swiper.slides[i])
+                        .find(".slider__thumb-bg")
+                        .attr({
+                            "data-swiper-parallax": 0.75 * swiper.width,
+                        });
+                }
+            },
+            resize: function() {
+                this.update();
+            },
+        },
+    };
+    parallaxSlider = new Swiper(
+        ".slider-prlx .parallax-slider",
+        parallaxSliderOptions
+    );
+
+    /*brand__active***/
+    var brand = new Swiper(".brand__active", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        roundLengths: true,
+        clickable: true,
+        autoplay: {
+            delay: 2000,
+        },
+        breakpoints: {
+            1200: {
+                slidesPerView: 5,
+            },
+            992: {
+                slidesPerView: 4,
+            },
+            768: {
+                slidesPerView: 3,
+            },
+            576: {
+                slidesPerView: 2,
+            },
+            0: {
+                slidesPerView: 1,
+            },
+        },
+    });
+
+    /*feedback__active***/
+    var feedback = new Swiper(".feedback__active", {
+        slidesPerView: 4,
+        spaceBetween: 30,
+        loop: true,
+        autoplay: {
+            delay: 3000,
+        },
+        breakpoints: {
+            1400: {
+                slidesPerView: 4,
+            },
+            1199: {
+                slidesPerView: 3,
+            },
+            675: {
+                slidesPerView: 2,
+            },
+            0: {
+                slidesPerView: 1,
+            },
+        },
+    });
+
+    /*feedback__active-2***/
+    var feedbacktwo = new Swiper(".feedback__active-2", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        autoplay: {
+            delay: 3000,
+        },
+        navigation: {
+            prevEl: isRTL ? ".feedback-2__slider-button-next" : ".feedback-2__slider-button-prev",
+            nextEl: isRTL ? ".feedback-2__slider-button-prev" : ".feedback-2__slider-button-next",
+        },
+        breakpoints: {
+            992: {
+                slidesPerView: 2,
+            },
+            0: {
+                slidesPerView: 1,
+            },
+        },
+    });
+
+    /*======================================
+      feedback__active-3 js
+      ========================================*/
+    var feedbackThree = new Swiper(".feedback__active-3", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        autoplay: {
+            delay: 3000,
+        },
+        pagination: {
+            el: ".rs-swiper-dot",
+            clickable: true,
+        }
+    });
+
+    $(".count").counterUp({
+        time:1000,
+    })
+
+    $('.grid').isotope({
+        itemSelector: '.grid-item',
+        percentPosition: true,
+        masonry: {
+          columnWidth: 1
+        }
+      })
+
+      var swiper = new Swiper(".mySwiper", {
+        slidesPerView: 3,
+        spaceBetween: 30,
+        loop: true,
+        navigation: {
+            prevEl: isRTL ? ".blog__slider-button-next" : ".blog__slider-button-prev",
+            nextEl: isRTL ? ".blog__slider-button-prev" : ".blog__slider-button-next",
+        },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        breakpoints: {
+            1201: {
+                slidesPerView: 3,
+            },
+            576: {
+                slidesPerView: 2,
+            },
+            0: {
+                slidesPerView: 1,
+            },
+        },
+      });
+
+      var swiper = new Swiper(".card-slide", {
+        slidesPerView: 4,
+        spaceBetween: 30,
+        loop: true,
+        navigation: {
+            prevEl: isRTL ? ".team__slider-button-next" : ".team__slider-button-prev",
+            nextEl: isRTL ? ".team__slider-button-prev" : ".team__slider-button-next",
+        },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        breakpoints: {
+            1400: {
+                slidesPerView: 4,
+            },
+            992: {
+                slidesPerView: 3,
+            },
+            768: {
+                slidesPerView: 2,
+            },
+            0: {
+                slidesPerView: 1,
+            },
+        },
+      });
+
+      $('.col-custom').on("click", function () {
+		$('#features-item-thumb').removeClass().addClass($(this).attr('rel'));
+		$(this).addClass('active').siblings().removeClass('active');
+	});
+
+    //new
+    // Isotop
+    $(".filter-items").imagesLoaded(function () {
+        // Add isotope click function
+        $(".project-filter li").on("click", function () {
+            $(".project-filter li").removeClass("active");
+            $(this).addClass("active");
+
+            var selector = $(this).attr("data-filter");
+            $(".filter-items").isotope({
+                filter: selector,
+                animationOptions: {
+                    duration: 750,
+                    easing: "linear",
+                    queue: false,
+                },
+            });
+            return false;
+        });
+
+        $(".filter-items").isotope({
+            itemSelector: ".single-item",
+            layoutMode: "fitRows",
+            fitRows: {
+                gutter: 0,
+            },
+        });
+    });
+
+    /*services-5__active***/
+    var services = new Swiper(".services-5__active", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        roundLengths: true,
+        clickable: true,
+        autoplay: {
+            delay: 3000,
+        },
+        navigation: {
+            nextEl: isRTL ? ".services-5__button-prev" : ".services-5__button-next",
+            prevEl: isRTL ? ".services-5__button-next" : ".services-5__button-prev",
+        },
+        breakpoints: {
+            1200: {
+                slidesPerView: 5,
+            },
+            992: {
+                slidesPerView: 4,
+            },
+            768: {
+                slidesPerView: 3,
+            },
+            576: {
+                slidesPerView: 2,
+            },
+            0: {
+                slidesPerView: 1,
+            },
+        },
+    });
+
+    // Testimonial Carousel
+    var testimonialThumb = new Swiper(".thumb-carousel", {
+        slidesPerView: 1,
+        slidesPerGroup: 1,
+        spaceBetween: 0,
+        loop: true,
+        autoplay: true,
+        speed: 600,
+    });
+
+    var testimonials = new Swiper(".content-carousel", {
+        slidesPerView: 1,
+        slidesPerGroup: 1,
+        spaceBetween: 0,
+        loop: true,
+        autoplay: true,
+        speed: 600,
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+        navigation: {
+            nextEl: isRTL ? ".testimonial-prev" : ".testimonial-next",
+            prevEl: isRTL ? ".testimonial-next" : ".testimonial-prev",
+        },
+        thumbs: {
+            swiper: testimonialThumb,
+        },
+    });
+
+    const instagramwiper = new Swiper('.rr-instagram-2-active', {
+        // Optional parameters
+        loop: true,
+        slidesPerView: 5,
+        autoplay: true,
+        spaceBetween: 0,
+        breakpoints: {
+            '1400': {
+                slidesPerView: 5,
+            },
+            '1200': {
+                slidesPerView: 4,
+            },
+            '992': {
+                slidesPerView: 3,
+            },
+            '768': {
+                slidesPerView: 2,
+            },
+            '576': {
+                slidesPerView: 2,
+            },
+            '0': {
+                slidesPerView: 1,
+            },
+
+            a11y: false,
+        },
+        navigation: {
+            prevEl: isRTL ? '.slider-next' : '.slider-prev',
+            nextEl: isRTL ? '.slider-prev' : '.slider-next',
+        },
+    });
+
+    // Popup Search Box
+    $(function () {
+        $("#popup-search-box").removeClass("toggled");
+
+        $(".dl-search-icon").on("click", function (e) {
+            e.stopPropagation();
+            $("#popup-search-box").toggleClass("toggled");
+            $("#popup-search").focus();
+        });
+
+        $("#popup-search-box input").on("click", function (e) {
+            e.stopPropagation();
+        });
+
+        $("#popup-search-box, body").on("click", function () {
+            $("#popup-search-box").removeClass("toggled");
+        });
+    });
+
+    var bannerSlider;
+    var bannerSliderOptions = {
+        speed: 2000,
+        autoplay: {
+            delay: 5000,
+        },
+        parallax: true,
+        loop: true,
+        // effect: 'fade',
+
+        navigation: {
+            nextEl: isRTL ? ".banner__button-next" : ".banner__button-prev",
+            prevEl: isRTL ? ".banner__button-prev" : ".banner__button-next",
+        },
+        on: {
+            init: function() {
+                var swiper = this;
+                for (var i = 0; i < swiper.slides.length; i++) {
+                    $(swiper.slides[i])
+                        .find(".banner__thumb-bg")
+                        .attr({
+                            "data-swiper-parallax": 0.75 * swiper.width,
+                        });
+                }
+            },
+            resize: function() {
+                this.update();
+            },
+        },
+    };
+    bannerSlider = new Swiper(
+        ".banner_parallax-slider",
+        bannerSliderOptions
+    );
+
+    $('.lan-select select, .nice-select-select select').niceSelect();
+
+    $('#getting-started').countdown('2025/01/01', function(event) {
+        $(this).html(event.strftime(' <div><span>%D</span></div>  <div><span>%H</span></div> <div><span>%M</span></div> <div><span>%S</span></div>'));
+      });
+
+      //   counter-5__active
+    $('#counter-5__count__active').countdown('2025/01/01', function(event) {
+        $(this).html(event.strftime(' <div><span>%D</span></div>  <div><span>%H</span></div> <div><span>%M</span></div> <div><span>%S</span></div>'));
+      });
+    $('#header-5__count').countdown('2025/01/01', function(event) {
+        $(this).html(event.strftime(' <div><span>%D</span></div>  <div><span>%H</span></div> <div><span>%M</span></div> <div><span>%S</span></div>'));
+      });
+
+    $('.tp-slider-text-2-active').slick({
+        speed: 12000,
+        autoplay: true,
+        autoplaySpeed: 0,
+        centerMode: true,
+        cssEase: 'linear',
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        variableWidth: true,
+        infinite: true,
+        initialSlide: 1,
+        arrows: false,
+        buttons: false,
+        responsive: [{
+                breakpoint: 1200,
+                settings: {}
+            },
+            {
+                breakpoint: 992,
+                settings: {}
+            },
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 1,
+                }
+            },
+            {
+                breakpoint: 480,
+                settings: {
+                    slidesToShow: 1,
+                }
+            }
+        ]
+    });
+
+    // slider js -----------
+    $(document).ready(function () {
+        function sliderAnimations(elements) {
+            var animationEndEvents = "webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend";
+            elements.each(function () {
+                var $this = $(this);
+                var $animationDelay = $this.data("delay");
+                var $animationDuration = $this.data("duration");
+                var $animationType = "pixfix-animation " + $this.data("animation");
+                $this.css({
+                    "animation-delay": $animationDelay,
+                    "-webkit-animation-delay": $animationDelay,
+                    "animation-duration": $animationDuration,
+                });
+                $this.addClass($animationType).one(animationEndEvents, function () {
+                    $this.removeClass($animationType);
+                });
+            });
+        }
+        var sliderOptions = {
+            speed: 1500,
+            autoplay: {
+                delay: 7000,
+            },
+            disableOnInteraction: false,
+            initialSlide: 0,
+            parallax: false,
+            mousewheel: false,
+            loop: true,
+            grabCursor: true,
+            navigation: {
+                nextEl: ".slider-arrow .slider-next",
+                prevEl: ".slider-arrow .slider-prev",
+            }
+        };
+        sliderOptions.on = {
+            slideChangeTransitionStart: function () {
+                var swiper = this;
+                var animatingElements = $(swiper.slides[swiper.activeIndex]).find("[data-animation]");
+                sliderAnimations(animatingElements);
+            },
+
+            resize: function () {
+                this.update();
+            },
+        };
+
+        var swiper = new Swiper(".banner-4__active", sliderOptions);
+    });
+
+      $('.slick.marquee').slick({
+        speed: 8000,
+        autoplay: true,
+        autoplaySpeed: 0,
+        centerMode: false,
+        cssEase: 'linear',
+        slidesToShow: 1,
+        draggable:false,
+        focusOnSelect:false,
+        pauseOnFocus:false,
+        pauseOnHover:false,
+        slidesToScroll: 1,
+        variableWidth: true,
+        infinite: true,
+        initialSlide: 1,
+        arrows: false,
+        buttons: false,
+
+        breakpoints: {
+            1200: {
+                slidesPerView: 6,
+            },
+            992: {
+                slidesPerView: 4,
+            },
+            768: {
+                slidesPerView: 3,
+            },
+            576: {
+                slidesPerView: 2,
+            },
+        },
+      });
+
+      $('.slick.marquee_rtl').slick({
+        speed: 8000,
+        autoplay: true,
+        autoplaySpeed: 0,
+        centerMode: false,
+        cssEase: 'linear',
+        draggable:false,
+        focusOnSelect:false,
+        pauseOnFocus:false,
+        pauseOnHover:false,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        variableWidth: true,
+        infinite: true,
+        initialSlide: 1,
+        arrows: false,
+        buttons: false,
+        rtl:true
+      });
+
+      /*** lastNobullet */
+    function lastNobullet() {
+        var lastElement = false;
+        $(".footer__copyright-menu ul li, .last_item_not_horizental_bar .col-lg-4").each(function() {
+            if (lastElement && lastElement.offset().top != $(this).offset().top) {
+                $(lastElement).addClass("no_bullet");
+            } else {
+                $(lastElement).removeClass("no_bullet");
+            }
+            lastElement = $(this);
+        }).last().addClass("no_bullet");
+    };
+    lastNobullet();
+
+    $(window).resize(function(){
+        lastNobullet();
+    });
+
+    $('#contact-us__form').submit(function(event) {
+        event.preventDefault();
+        var form = $(this);
+        $('.loading-form').show();
+
+        setTimeout(function() {
+            $.ajax({
+            type: form.attr('method'),
+            url: form.attr('action'),
+            data: form.serialize()
+            }).done(function(data) {
+                $('.loading-form').hide();
+                $('.contact-us__form').append('<p class="success-message mt-3 mb-0">Your message has been sent successfully.</p>');
+            }).fail(function(data) {
+                $('.loading-form').hide();
+                $('.contact-us__form').append('<p class="error-message mt-3 mb-0">Something went wrong. Please try again later.</p>');
+
+            });
+        }, 1000);
+      });
+
+    $('#showlogin').on('click', function () {
+        $('#checkout-login').slideToggle(400);
+    });
+    $('#showcoupon').on('click', function () {
+        $('#checkout_coupon').slideToggle(400);
+    });
+
+})(jQuery);
+
+/*** pricing table */
+const pricingMonthlyBtn = $("#monthly-btn"),
+pricingYearlyBtn = $("#yearly-btn"),
+pricingValues = $(".pricing-card-price h2");
+
+if (pricingMonthlyBtn[0] && pricingYearlyBtn[0] && pricingValues.length > 0) {
+pricingMonthlyBtn[0].addEventListener("click", function () {
+    updatePricingValues("monthly");
+    pricingYearlyBtn[0].classList.remove("active");
+    pricingMonthlyBtn[0].classList.add("active");
+});
+
+pricingYearlyBtn[0].addEventListener("click", function () {
+    updatePricingValues("yearly");
+    pricingMonthlyBtn[0].classList.remove("active");
+    pricingYearlyBtn[0].classList.add("active");
+});
+}
+
+function updatePricingValues(option) {
+pricingValues.each(function () {
+    const pricingValue = $(this);
+    const yearlyValue = pricingValue.attr("data-yearly");
+    const monthlyValue = pricingValue.attr("data-monthly");
+
+    const newValue = option === "monthly" ? monthlyValue : yearlyValue;
+    pricingValue.html(newValue);
+});
+}
+
+
+// testimonial-up-slider
+// freeMode: true,

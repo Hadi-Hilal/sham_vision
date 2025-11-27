@@ -1,0 +1,27 @@
+$colors: (
+  common: (
+    "white": #FFFFFF,
+    "black": #000000,
+    "placeholder": #4A5764,
+  ),
+  body: (
+    "primary": #ffffff,
+  ),
+  theme: (
+    "primary": #cc3333,   // main brand
+    "secondary": #333333, // secondary brand
+  ),
+  heading: (
+    "primary": #333333,   // darker brand tone fits headings
+  ),
+  text: (
+    "body": #444444,      // comfy readability
+    "primary": #333333,   // brand-aligned
+  ),
+  shadow: (
+      "primary": 0px 30px 60px 0px rgba(0, 0, 0, 0.10),
+  ),
+  border: (
+    "primary": 1px solid #cc3333,
+  )
+);
