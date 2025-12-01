@@ -1,7 +1,7 @@
 <template>
-    <head>
+    <Head>
         <title>{{ trans("Shop") }} | {{ seo.website_name }}</title>
-    </head>
+    </Head>
     <app-layout>
         <!-- Breadcrumb area start -->
         <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg">
@@ -195,7 +195,7 @@
 
 <script setup>
 import { computed, ref, watch, onMounted, nextTick } from 'vue'
-import { usePage, Link, router } from '@inertiajs/vue3'
+import { usePage, Link, router, Head } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/App.vue'
 
 const page = usePage()

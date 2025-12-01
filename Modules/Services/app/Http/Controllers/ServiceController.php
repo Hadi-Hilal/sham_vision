@@ -5,6 +5,9 @@ namespace Modules\Services\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Illuminate\Support\Str;
+use Modules\Base\Models\Seo;
+use Modules\Base\Models\Settings;
 use Modules\Services\Models\Service;
 use Modules\Services\Models\ServiceCategory;
 use Modules\SearchEngine\Models\SearchKeyword;
@@ -172,6 +175,35 @@ class ServiceController extends Controller {
             ->oldest('id')
             ->first();
 
+        // Build dynamic meta data for this service
+        $seo = Seo::pluck('value', 'key');
+        $settings = Settings::pluck('value', 'key');
+
+        $baseTitle = $seo->get('website_name');
+        $serviceTitle = (string) $service->title;
+
+        $rawDescription = $service->description ?? $service->content ?? $seo->get('website_desc');
+        $plainDescription = Str::limit(trim(strip_tags((string) $rawDescription)), 160, '...');
+
+        $metaImage = $service->image_link ?: $settings->get('meta_img');
+
+        $meta = [
+            'title' => $serviceTitle.($baseTitle ? " | {$baseTitle}" : ''),
+            'description' => $plainDescription,
+            'robots' => 'index, follow',
+            'canonical' => url()->current(),
+            'og' => [
+                'title' => $serviceTitle.($baseTitle ? " | {$baseTitle}" : ''),
+                'description' => $plainDescription,
+                'image' => $metaImage,
+            ],
+            'twitter' => [
+                'title' => $serviceTitle.($baseTitle ? " | {$baseTitle}" : ''),
+                'description' => $plainDescription,
+                'image' => $metaImage,
+            ],
+        ];
+
         return Inertia::render('Services::ServiceShow', [
             'service' => [
                 'id' => $service->id,
@@ -210,6 +242,7 @@ class ServiceController extends Controller {
                 'title' => $nextService->title,
                 'slug' => $nextService->slug,
             ] : null,
+            'meta' => $meta,
         ]);
     }
 }

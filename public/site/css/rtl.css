@@ -61,7 +61,15 @@ html[dir="rtl"] body {
     right: unset;
     left: -200px;
 }
+/* RTL version for Arabic */
+.breadcrumb__menu ul li:not(:last-child)::before {
+    content: "\f104"; /* left arrow */
+}
 
+.accordion-button::after {
+    margin-right: unset;
+    margin-left: 0;
+}
 @media only screen and (min-width: 1400px) and (max-width: 1600px) {
     .latest-about2__all-shape-circle-shape {
         left: -115px;
@@ -70,15 +78,27 @@ html[dir="rtl"] body {
 }
 
 @media only screen and (min-width: 1400px) and (max-width: 1600px) {
+    /* In RTL, mirror the large-screen services navigation buttons
+       so they don't overlap and visually match the content flow. */
     .services-5__navigation .services-5__button {
-        left: 46% !important;
-        right: unset !important;
+        right: 46% !important;
+        left: unset !important;
     }
 
     .services-5__navigation .services-5__button-prev {
-        right: 46% !important;
-        left: unset !important;
-
+        left: 46% !important;
+        right: unset !important;
     }
 }
 
+/* On smaller screens keep the two arrows on opposite sides.
+   Place the "next" button on the right and "prev" on the left in RTL. */
+.services-5__navigation .services-5__button {
+    right: 8%;
+    left: auto;
+}
+
+.services-5__navigation .services-5__button-prev {
+    left: 8%;
+    right: auto;
+}

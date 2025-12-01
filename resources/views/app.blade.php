@@ -26,8 +26,9 @@
     <meta name="twitter:description" content="{{ $page['props']['meta']['twitter']['description'] ?? $seo->get('website_desc') }}">
     <meta name="twitter:image" content="{{ $page['props']['meta']['twitter']['image'] ?? $settings->get('meta_img') }}">
 
-    <link rel="alternate" hreflang="en" href="{{env('app_url')}}/en"/>
-    <link rel="alternate" hreflang="ar" href="{{env('app_url')}}/ar"/>
+    <link rel="alternate" hreflang="en" href="{{ url('en') }}"/>
+    <link rel="alternate" hreflang="ar" href="{{ url('ar') }}"/>
+    <link rel="alternate" hreflang="x-default" href="{{ url('/') }}"/>
 
     <link rel="icon" type="image/png" href="{{ asset('images/favicon/favicon-96x96.png') }}" sizes="96x96"/>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon/favicon.svg') }}"/>
@@ -115,7 +116,6 @@
 <script>
     window.APP_LOGO = "{{$appLogoUrl}}";
 </script>
-<script src="{{asset('site/js/plugins/waypoints.min.js')}}"></script>
 <script src="{{asset('site/js/vendor/bootstrap.bundle.min.js')}}"></script>
 <script src="{{asset('site/js/plugins/meanmenu.min.js')}}"></script>
 <script src="{{asset('site/js/plugins/swiper.min.js')}}"></script>
@@ -124,11 +124,8 @@
 <script src="{{asset('site/js/vendor/type.js')}}"></script>
 <script src="{{asset('site/js/plugins/counterup.js')}}"></script>
 <script src="{{asset('site/js/plugins/nice-select.min.js')}}"></script>
-<script src="{{asset('site/js/vendor/jquery-ui.min.js')}}"></script>
-<script src="{{asset('site/js/plugins/parallax-scroll.js')}}"></script>
 <script src="{{asset('site/js/plugins/jquery.countdown.min.js')}}"></script>
 <script src="{{asset('site/js/plugins/isotope-docs.min.js')}}"></script>
-<script src="{{asset('site/js/vendor/ajax-form.js')}}"></script>
 <script src="{{asset('site/js/plugins/slick.min.js')}}"></script>
 <script src="{{ asset('site/js/main.js') }}?v={{ filemtime(public_path('site/js/main.js')) }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"

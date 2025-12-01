@@ -1,7 +1,7 @@
 <template>
-    <head>
+    <Head>
         <title>{{custom_page.title[locale]}} | {{seo.website_name}}</title>
-    </head>
+    </Head>
     <app-layout>
 
 
@@ -40,7 +40,7 @@
 
 <script setup>
 import {computed, onMounted, nextTick, ref} from 'vue'
-import {usePage, useForm, router} from '@inertiajs/vue3'
+import {usePage, useForm, router, Head} from '@inertiajs/vue3'
 
 const page = usePage()
 const trans = (key) => page.props.translations[key] || key;

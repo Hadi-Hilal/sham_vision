@@ -582,9 +582,12 @@
         slidesPerView: 3,
         spaceBetween: 30,
         loop: true,
+        // Keep button meaning consistent in all languages:
+        // ".blog__slider-button-prev" always goes to previous slide,
+        // ".blog__slider-button-next" always goes to next slide.
         navigation: {
-            prevEl: isRTL ? ".blog__slider-button-next" : ".blog__slider-button-prev",
-            nextEl: isRTL ? ".blog__slider-button-prev" : ".blog__slider-button-next",
+            prevEl: ".blog__slider-button-prev",
+            nextEl: ".blog__slider-button-next",
         },
         pagination: {
           el: ".swiper-pagination",
@@ -607,9 +610,10 @@
         slidesPerView: 4,
         spaceBetween: 30,
         loop: true,
+        // Same logic as blog slider: keep button actions fixed.
         navigation: {
-            prevEl: isRTL ? ".team__slider-button-next" : ".team__slider-button-prev",
-            nextEl: isRTL ? ".team__slider-button-prev" : ".team__slider-button-next",
+            prevEl: ".team__slider-button-prev",
+            nextEl: ".team__slider-button-next",
         },
         pagination: {
           el: ".swiper-pagination",
@@ -675,9 +679,11 @@
         autoplay: {
             delay: 3000,
         },
+        // In RTL we still want "next" button to go forward (to the logical next slide),
+        // so don't swap the controls based on direction.
         navigation: {
-            nextEl: isRTL ? ".services-5__button-prev" : ".services-5__button-next",
-            prevEl: isRTL ? ".services-5__button-next" : ".services-5__button-prev",
+            nextEl: ".services-5__button-next",
+            prevEl: ".services-5__button-prev",
         },
         breakpoints: {
             1200: {

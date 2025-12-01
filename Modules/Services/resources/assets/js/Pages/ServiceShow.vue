@@ -1,7 +1,7 @@
 <template>
-    <head>
+    <Head>
         <title>{{ service.title }} | {{ seo.website_name }}</title>
-    </head>
+    </Head>
     <app-layout>
         <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg">
             <div class="banner-home__middel-shape inner-top-shape"></div>
@@ -20,7 +20,7 @@
                                     <ul>
                                         <li><span><Link :href="route('home')">{{ trans("Home") }}</Link></span></li>
                                         <li><span><Link :href="route('services.index')">{{
-                                                trans("Services")
+                                                trans("Our Services")
                                             }}</Link></span>
                                         </li>
                                         <li class="active"><span>{{ service.title }}</span></li>
@@ -262,7 +262,7 @@
 
 <script setup>
 import {computed, ref} from 'vue'
-import {usePage, Link, router} from '@inertiajs/vue3'
+import {usePage, Link, router, Head} from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/App.vue'
 
 const page = usePage()

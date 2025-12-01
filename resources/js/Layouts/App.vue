@@ -64,29 +64,56 @@
                                         <ul>
 
                                             <li :class="{ active: isActive('home') }">
+
                                                 <Link
                                                     :href="route('home')">
+
                                                     {{ trans("Home") }}
                                                 </Link>
                                             </li>
 
                                             <li class="has-dropdown" :class="{ active: isActive('services') }">
-                                                <Link :href="route('services.index')">{{ trans('Services') }}</Link>
+                                                <Link :href="route('services.index')">{{ trans('Our Services') }}</Link>
                                                 <ul class="submenu">
+
                                                     <li v-for="service in servicesList" :key="service.id">
                                                         <Link :href="getServiceUrl(service)">
                                                             {{ service.title[locale] || service.title }}
                                                         </Link>
                                                     </li>
-                                                    <li>
+                                                    <li class="services-megamenu__view-all">
                                                         <Link :href="route('services.index')">
                                                             {{ trans('View All Services') }}
                                                         </Link>
                                                     </li>
+
+
                                                 </ul>
                                             </li>
-                                            <li class="has-dropdown ">
-                                                <a href="javascript:void(0)">{{ trans('Pages') }}</a>
+                                            <li class="has-dropdown" >
+                                                <Link href="#">{{ trans('Our Partners') }}</Link>
+                                                <ul class="submenu">
+                                                    <li class="column services-megamenu__logos">
+                                                        <div
+                                                            v-for="card in serviceCards"
+                                                            :key="card.alt"
+                                                            class="service-card-data m-3"
+                                                            @click="openExternal(card.url)"
+                                                        >
+                                                            <img
+                                                                class="img-fluid"
+                                                                :src="asset_path + card.src"
+                                                                :alt="card.alt"
+                                                            >
+                                                            <p>{{card.textKey}}</p>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li class="has-dropdown" :class="pages.length === 0 ? 'd-none' : ''">
+                                                <Link :href="pages.length ? route('page.view' , pages[0].slug) : '#'">
+                                                    {{ trans('Pages') }}
+                                                </Link>
                                                 <ul class="submenu">
                                                     <li v-for="page in pages" :key="page.id">
                                                         <Link :href="route('page.view' , page.slug)">
@@ -95,15 +122,15 @@
                                                     </li>
                                                 </ul>
                                             </li>
-                                            <li :class="{ active: isActive('blogs') }">
-                                                <Link
+<!--                                            <li :class="{ active: isActive('blogs') }">-->
+<!--                                                <Link-->
 
-                                                    :href="route('blogs.index')">
-                                                    {{ trans("Blogs") }}
-                                                </Link>
-                                            </li>
+<!--                                                    :href="route('blogs.index')">-->
+<!--                                                    {{ trans("Blogs") }}-->
+<!--                                                </Link>-->
+<!--                                            </li>-->
 
-                                                       <li :class="{ active: isActive('about-us') }">
+                                            <li :class="{ active: isActive('about-us') }">
                                                 <Link
 
                                                     :href="route('about-us')">
@@ -136,12 +163,12 @@
 
                                     <a v-if="locale === 'ar'" @click.prevent="switchLocale('en')" href="#"
                                        class="text-white cursor-pointer">
-                                      <i class="fa fa-globe mx-1"></i>   EN
+                                        <i class="fa fa-globe mx-1"></i> EN
                                     </a>
 
                                     <a v-else-if="locale === 'en'" @click.prevent="switchLocale('ar')" href="#"
                                        class="text-white cursor-pointer">
-                                      <i class="fa fa-globe mx-1"></i>   AR
+                                        <i class="fa fa-globe mx-1"></i> AR
                                     </a>
 
                                 </div>
@@ -149,13 +176,15 @@
                                 <div class="row d-sm-none">
                                     <div class="col-12">
                                         <div class="d-flex justify-content-center align-items-center gap-3 text-white">
-                                            <a v-if="locale === 'ar'" @click.prevent="switchLocale('en')" href="#" class="text-white cursor-pointer"
+                                            <a v-if="locale === 'ar'" @click.prevent="switchLocale('en')" href="#"
+                                               class="text-white cursor-pointer"
                                                aria-label="Switch to English">
-                                               <i class="fa fa-globe mx-1"></i>   EN
+                                                <i class="fa fa-globe mx-1"></i> EN
                                             </a>
-                                            <a v-else-if="locale === 'en'" @click.prevent="switchLocale('ar')" href="#" class="text-white cursor-pointer"
+                                            <a v-else-if="locale === 'en'" @click.prevent="switchLocale('ar')" href="#"
+                                               class="text-white cursor-pointer"
                                                aria-label="التبديل إلى العربية">
-                                               <i class="fa fa-globe mx-1"></i>  AR
+                                                <i class="fa fa-globe mx-1"></i> AR
                                             </a>
                                             <span class="visually-hidden">{{ trans('Language Switcher') }}</span>
                                         </div>
@@ -216,12 +245,18 @@
                             <div class="footer__logo">
                                 <Link
                                     :href="route('home')">
-                                    <img class="img-fluid" :src="storage_path + settings.footer_logo"
-                                         alt="Sham Vision Logo"></Link>
+                                    <img :src="storage_path + getLogo()"
+                                         alt="logo not found">
+                                </Link>
                             </div>
-                            <!--                            <div class="footer__content">-->
-                            <!--                                <p>{{ seo.about_us.substring(0, 175) + '...' }}</p>-->
-                            <!--                            </div>-->
+
+                            <div class="footer__social mt-20">
+                                <a :href="settings.facebook|| '#'" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                                <a :href="settings.instagram|| '#'" target="_blank"><i class="fab fa-instagram"></i></a>
+                                <a :href="settings.youtube|| '#'" target="_blank"><i
+                                    class="fa-brands fa-youtube"></i></a>
+                                <a :href="settings.telegram|| '#'" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+                            </div>
 
 
                         </div>
@@ -238,7 +273,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-2 col-md-3 col-sm-6">
+                    <div class="col-lg-3 col-md-3 col-sm-6">
                         <div class="footer__widget footer__widget-item-3">
                             <div class="footer__widget-title">
                                 <h4>{{ trans('Quick Links') }}</h4>
@@ -246,14 +281,14 @@
                             <div class="footer__link">
                                 <ul class="text-white">
                                     <Link :href="route('services.index')">
-                                        <i :class="iconDirection"></i> {{ trans("Services") }}
+                                        <i :class="iconDirection"></i> {{ trans("Our Services") }}
                                     </Link>
                                     <Link :href="route('blogs.index')">
                                         <i :class="iconDirection"></i> {{ trans("Blogs") }}
                                     </Link>
-                                     <Link :href="route('about-us')">
-                                        <i :class="iconDirection"></i> {{ trans("About Us") }}
-                                    </Link>
+                                    <!--                                    <Link :href="route('about-us')">-->
+                                    <!--                                        <i :class="iconDirection"></i> {{ trans("About Us") }}-->
+                                    <!--                                    </Link>-->
                                     <Link :href="route('contact-us')">
                                         <i :class="iconDirection"></i> {{ trans("Contact Us") }}
                                     </Link>
@@ -262,7 +297,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-3">
+                    <div class="col-lg-2">
                         <!--                        <div class="footer__widget footer__widget-item-4">-->
                         <!--                            <div class="footer__widget-title">-->
                         <!--                                <h4>{{ trans('Our Partners') }}</h4>-->
@@ -295,9 +330,8 @@
                         <div class=" ">
                             <p class="text-white">{{ trans('Developed By') }} 🤍 <a class="fw-bold"
                                                                                    style="color: #cc4444"
-                                                                                   href="/">{{
-                                    trans('Sham Media')
-                                }}</a>
+                                                                                   href="/">
+                                {{ trans('Sham Media') }}</a>
                             </p>
 
                         </div>
@@ -331,6 +365,28 @@ const servicesList = computed(() => page.props.servicesList)
 const auth = computed(() => page.props.auth)
 const pages = computed(() => page.props.pages)
 
+// Static partner cards used in Services mega menu (logos from images/partners)
+const serviceCards = [
+    {
+        url: 'https://ali-pasha.com',
+        src: 'images/partners/Ali_Pasha.png',
+        alt: 'Ali Pasha',
+        textKey: 'Start online shopping',
+    },
+    {
+        url: 'https://shamexstore.com',
+        src: 'images/partners/Shamex.png',
+        alt: 'Shamex',
+        textKey: 'Start your business',
+    },
+    {
+        url: 'https://sham-media.com',
+        src: 'images/partners/Sham_Media.png',
+        alt: 'Sham Media',
+        textKey: 'Start your digital excellence',
+    },
+]
+
 // Helper function to safely get service URL
 const getServiceUrl = (service) => {
     if (!service || !service.slug) {
@@ -341,6 +397,11 @@ const getServiceUrl = (service) => {
     } catch (e) {
         return '#'
     }
+}
+
+const openExternal = (url) => {
+    if (!url) return
+    window.open(url, '_blank')
 }
 
 const switchLocale = (newLocale) => {
@@ -517,6 +578,24 @@ onMounted(async () => {
 </script>
 
 <style>
+.body-bg-light,
+body {
+    color: #111111;
+}
+
+.text-muted,
+.body-text-light,
+.footer__widget p,
+.footer__link a {
+    color: #f5f5f5;
+}
+
+.header__area.header-1,
+.header__area.header-2 {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+}
+
 .offcanvas__overlay {
     pointer-events: none;
 }
@@ -568,11 +647,12 @@ onMounted(async () => {
 
     color: white;
 }
+
 @media (max-width: 575px) {
-        .s-soft {
-            display: none;
-        }
+    .s-soft {
+        display: none;
     }
+}
 
 
 .bg-facebook {
@@ -585,5 +665,86 @@ onMounted(async () => {
 
 .bg-instagram {
     background-color: #c32aa3;
+}
+
+.submenu.columns {
+    display: flex;
+    gap: 24px;
+    min-width: 640px !important;
+    padding: 0;
+    border-radius: 24px;
+}
+
+.submenu.columns .column {
+    flex: 1;
+    list-style: none;
+}
+
+.services-megamenu {
+    background: #cc3333;
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 28px 32px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+}
+
+.services-megamenu__logos {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.service-card-data {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 6px 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card-data img {
+    height: 150px;
+    object-fit: contain;
+}
+
+.service-card-data p {
+    margin-top: 10px;
+    margin-bottom: 0;
+    font-size: 14px;
+    color: #333333;
+}
+
+.service-card-data:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+.services-megamenu__list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.services-megamenu__list li + li {
+    margin-top: 6px;
+}
+
+.services-megamenu__list a {
+    display: block;
+    font-size: 15px;
+    color: #ffffff;
+    padding: 4px 0;
+}
+
+.services-megamenu__list a:hover {
+    text-decoration: underline;
+}
+
+.services-megamenu__view-all a {
+    margin-top: 10px;
+    font-weight: 600;
 }
 </style>

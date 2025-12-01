@@ -1,7 +1,7 @@
 <template>
-    <head>
+    <Head>
         <title>{{trans("Reset Password")}} | {{seo.website_name}}</title>
-    </head>
+    </Head>
 
     <app-layout>
         <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg ">
@@ -131,12 +131,12 @@
 
 <script>
 import {computed} from 'vue';
-import {usePage, Link, useForm} from '@inertiajs/vue3';
+import {usePage, Link, useForm, Head} from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/App.vue';
 
 export default {
     components: {
-        AppLayout, Link
+        AppLayout, Link, Head
     },
     props: {
         errors: Object

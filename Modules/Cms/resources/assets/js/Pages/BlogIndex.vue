@@ -1,7 +1,7 @@
 <template>
-    <head>
+    <Head>
         <title>{{ trans("Blogs") }} | {{ seo.website_name }}</title>
-    </head>
+    </Head>
     <app-layout>
         <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg">
             <div class="banner-home__middel-shape inner-top-shape"></div>
@@ -98,71 +98,15 @@
         </section>
         <!-- blog-news area end -->
 
-           <!-- Brand area start -->
-        <section class="main-brand__area section-space">
-            <div class="brand__area">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12">
-                            <!-- Brand section title (matching Blog Posts design) -->
-                            <div class="blog-top heading-space2 justify-content-center mb-40">
-                                <div class="latest-blog__title-wrapper text-center">
-                                    <h6 class="subtitle wow fadeInLeft animated" data-wow-delay=".2s">
-                                        {{ trans('Our Partners') }}
-                                    </h6>
-                                    <h2 class="title wow fadeInLeft animated" data-wow-delay=".4s">
-                                        {{ trans('One Group. Multiple Specializations') }}
-                                    </h2>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="swiper brand__active wow fadeIn" data-wow-delay=".3s">
-                                <div class="swiper-wrapper">
-                                    <div class="swiper-slide">
-                                        <div class="brand__item text-center  wow fadeIn animated" data-wow-delay=".1s">
-                                            <div class="brand__thumb">
-                                                <img class="img-fluid"
-                                                     :src="asset_path + 'images/partners/Shamex.png'"
-                                                     alt="Shamex">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="brand__item text-center  wow fadeIn animated" data-wow-delay=".2s">
-                                            <div class="brand__thumb">
-                                                <img class="img-fluid"
-                                                     :src="asset_path + 'images/partners/Sham_Media.png'"
-                                                     alt="Sham Media">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="brand__item text-center  wow fadeIn animated" data-wow-delay=".3s">
-                                            <div class="brand__thumb">
-                                                <img class="img-fluid"
-                                                     :src="asset_path + 'images/partners/Ali_Pasha.png'"
-                                                     alt="Ali Pasa">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Brand area end -->
+        <PartnersBrand />
     </app-layout>
 </template>
 
 <script setup>
-import {computed, nextTick, onMounted} from 'vue'
-import { usePage, Link } from '@inertiajs/vue3'
+import {computed} from 'vue'
+import { usePage, Link, Head } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/App.vue'
+import PartnersBrand from '@/Components/PartnersBrand.vue'
 
 const page = usePage()
 const trans = (key) => page.props.translations[key] || key;
@@ -170,45 +114,6 @@ const seo = computed(() => page.props.seo)
 const asset_path = computed(() => page.props.asset_path || '')
 const locale = computed(() => page.props.locale || 'en')
 const blogs = computed(() => page.props.blogs)
-
-onMounted(() => {
-    nextTick(() => {
-        // Initialize Brand Swiper (Partners) - Show 3 slides
-        if (window.Swiper) {
-            const brandEl = document.querySelector('.brand__active');
-            if (brandEl && !brandEl.swiper) {
-                new window.Swiper('.brand__active', {
-                    slidesPerView: 3,
-                    spaceBetween: 30,
-                    loop: true,
-                    autoplay: {
-                        delay: 2000,
-                        disableOnInteraction: false,
-                    },
-                    breakpoints: {
-                        1200: {
-                            slidesPerView: 3,
-                        },
-                        992: {
-                            slidesPerView: 3,
-                        },
-                        768: {
-                            slidesPerView: 2,
-                        },
-                        576: {
-                            slidesPerView: 2,
-                        },
-                        0: {
-                            slidesPerView: 1,
-                        },
-                    },
-                });
-            }
-
-        }
-    });
-});
-
 const arrowIcon = computed(() => {
     return locale.value === 'ar'
         ? 'fa-solid fa-arrow-left'

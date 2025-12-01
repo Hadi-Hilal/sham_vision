@@ -98,7 +98,7 @@
     </div>
 @endcan
 
-@can('Shop Management')
+@can('Shop Managements')
     <div data-kt-menu-trigger="click"
          class="menu-item menu-accordion {{ isset($active['shop']) ? 'here show' : '' }}">
         <span class="menu-link">
@@ -155,7 +155,7 @@
     </div>
 @endcan
 
-@can('Testimonials Management')
+@can('Testimonials Managements')
     <div class="menu-item">
         <a class="menu-link {{ isset($active['testimonials']) ? 'active' : '' }}"
            href="{{ route('admin.testimonials.index') }}">
@@ -165,7 +165,7 @@
     </div>
 @endcan
 
-@can('Team Management')
+@can('Team Managements')
     <div class="menu-item">
         <a class="menu-link {{ isset($active['teams']) ? 'active' : '' }}"
            href="{{ route('admin.teams.index') }}">

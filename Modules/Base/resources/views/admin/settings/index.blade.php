@@ -52,7 +52,7 @@
                 </div>
                 <!--end::Image input-->
                 <!--begin::Hint-->
-                <div class="form-text"> 75px * 150px</div>
+                <div class="form-text"> 300px * 100px</div>
                 <!--end::Hint-->
             </div>
             <!--end::Col-->
@@ -95,7 +95,7 @@
                 </div>
                 <!--end::Image input-->
                 <!--begin::Hint-->
-                <div class="form-text"> 238px * 51px</div>
+              <div class="form-text"> 300px * 100px</div>
                 <!--end::Hint-->
             </div>
             <!--end::Col-->
@@ -138,7 +138,7 @@
                 </div>
                 <!--end::Image input-->
                 <!--begin::Hint-->
-                <div class="form-text"> 1800px * 600px</div>
+                <div class="form-text"> 300px * 100px</div>
                 <!--end::Hint-->
             </div>
             <!--end::Col-->
@@ -160,6 +160,136 @@
                         <i class="bi bi-pencil-fill fs-7"></i>
                         <!--begin::Inputs-->
                         <input type="file" name="imgs[meta_img]" accept=".png, .jpg, .jpeg, .webp"/>
+                        <input type="hidden" name="avatar_remove"/>
+                        <!--end::Inputs-->
+                    </label>
+                    <!--end::Label-->
+                    <!--begin::Cancel-->
+                    <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
+                          data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
+                          title="{{__('Cancel avatar')}}">
+                                <i class="bi bi-x fs-2"></i>
+                            </span>
+                    <!--end::Cancel-->
+                    <!--begin::Remove-->
+                    <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
+                          data-kt-image-input-action="remove" data-bs-toggle="tooltip"
+                          title="{{__('Remove avatar')}}">
+                                <i class="bi bi-x fs-2"></i>
+                            </span>
+                    <!--end::Remove-->
+                </div>
+                <!--end::Image input-->
+                <!--begin::Hint-->
+                <div class="form-text"> 600px * 600px</div>
+                <!--end::Hint-->
+            </div>
+            <!--end::Col-->
+
+
+            <!--begin::Col-->
+            <div class="col-xl-3 mb-5">
+                <div class="fs-6 fw-bold mt-2 mb-5">{{__('Hero Home Image')}}</div>
+                <!--begin::Image input-->
+                <div class="image-input image-input-outline" data-kt-image-input="true">
+                    <!--begin::Preview existing avatar-->
+                    <div class="image-input-wrapper w-125px h-125px bgi-position-center"
+                         style="background-size: 75%; background-image: url('{{asset('storage/' .$settings->get('hero_img' ,'default.jpg') )}}')"></div>
+                    <!--end::Preview existing avatar-->
+                    <!--begin::Label-->
+                    <label
+                        class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
+                        data-kt-image-input-action="change" data-bs-toggle="tooltip"
+                        title="{{__('Change avatar')}}">
+                        <i class="bi bi-pencil-fill fs-7"></i>
+                        <!--begin::Inputs-->
+                        <input type="file" name="imgs[hero_img]" accept=".png, .jpg, .jpeg, .webp"/>
+                        <input type="hidden" name="avatar_remove"/>
+                        <!--end::Inputs-->
+                    </label>
+                    <!--end::Label-->
+                    <!--begin::Cancel-->
+                    <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
+                          data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
+                          title="{{__('Cancel avatar')}}">
+                                <i class="bi bi-x fs-2"></i>
+                            </span>
+                    <!--end::Cancel-->
+                    <!--begin::Remove-->
+                    <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
+                          data-kt-image-input-action="remove" data-bs-toggle="tooltip"
+                          title="{{__('Remove avatar')}}">
+                                <i class="bi bi-x fs-2"></i>
+                            </span>
+                    <!--end::Remove-->
+                </div>
+                <!--end::Image input-->
+                <!--begin::Hint-->
+                <div class="form-text"> 1400px * 400px</div>
+                <!--end::Hint-->
+            </div>
+            <!--end::Col-->
+
+            <!--begin::Col-->
+            <div class="col-xl-3 mb-5">
+                <div class="fs-6 fw-bold mt-2 mb-5">{{__('About Us Image')}}1</div>
+                <!--begin::Image input-->
+                <div class="image-input image-input-outline" data-kt-image-input="true">
+                    <!--begin::Preview existing avatar-->
+                    <div class="image-input-wrapper w-125px h-125px bgi-position-center"
+                         style="background-size: 75%; background-image: url('{{asset('storage/' .$settings->get('about_us_img1' ,'default.jpg') )}}')"></div>
+                    <!--end::Preview existing avatar-->
+                    <!--begin::Label-->
+                    <label
+                        class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
+                        data-kt-image-input-action="change" data-bs-toggle="tooltip"
+                        title="{{__('Change avatar')}}">
+                        <i class="bi bi-pencil-fill fs-7"></i>
+                        <!--begin::Inputs-->
+                        <input type="file" name="imgs[about_us_img1]" accept=".png, .jpg, .jpeg, .webp"/>
+                        <input type="hidden" name="avatar_remove"/>
+                        <!--end::Inputs-->
+                    </label>
+                    <!--end::Label-->
+                    <!--begin::Cancel-->
+                    <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
+                          data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
+                          title="{{__('Cancel avatar')}}">
+                                <i class="bi bi-x fs-2"></i>
+                            </span>
+                    <!--end::Cancel-->
+                    <!--begin::Remove-->
+                    <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
+                          data-kt-image-input-action="remove" data-bs-toggle="tooltip"
+                          title="{{__('Remove avatar')}}">
+                                <i class="bi bi-x fs-2"></i>
+                            </span>
+                    <!--end::Remove-->
+                </div>
+                <!--end::Image input-->
+                <!--begin::Hint-->
+                <div class="form-text"> 600px * 600px</div>
+                <!--end::Hint-->
+            </div>
+            <!--end::Col-->
+
+            <!--begin::Col-->
+            <div class="col-xl-3 mb-5">
+                <div class="fs-6 fw-bold mt-2 mb-5">{{__('About Us Image2')}}</div>
+                <!--begin::Image input-->
+                <div class="image-input image-input-outline" data-kt-image-input="true">
+                    <!--begin::Preview existing avatar-->
+                    <div class="image-input-wrapper w-125px h-125px bgi-position-center"
+                         style="background-size: 75%; background-image: url('{{asset('storage/' .$settings->get('about_us_img2' ,'default.jpg') )}}')"></div>
+                    <!--end::Preview existing avatar-->
+                    <!--begin::Label-->
+                    <label
+                        class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
+                        data-kt-image-input-action="change" data-bs-toggle="tooltip"
+                        title="{{__('Change avatar')}}">
+                        <i class="bi bi-pencil-fill fs-7"></i>
+                        <!--begin::Inputs-->
+                        <input type="file" name="imgs[about_us_img2]" accept=".png, .jpg, .jpeg, .webp"/>
                         <input type="hidden" name="avatar_remove"/>
                         <!--end::Inputs-->
                     </label>
@@ -336,6 +466,20 @@
             </div>
         </div>
 
+         <div class="row mb-8">
+            <!--begin::Col-->
+            <div class="col-xl-3">
+                <div class="fs-6 fw-bold mt-2 mb-3"><i
+                        class="bi bi-youtube mx-1 text-danger"></i> {{__('Youtube')}}</div>
+            </div>
+            <!--end::Col-->
+            <!--begin::Col-->
+            <div class="col-xl-9 fv-row">
+                <input type="text" class="form-control form-control-solid" name="data[telegram]"
+                       value="{{$settings->get('youtube')}}" placeholder="https://www.youtube.com"/>
+            </div>
+        </div>
+
         <div class="row mb-8">
             <!--begin::Col-->
             <div class="col-xl-3">
@@ -345,7 +489,7 @@
             <!--end::Col-->
             <!--begin::Col-->
             <div class="col-xl-9 fv-row">
-                <input type="text" class="form-control form-control-solid" name="data[twitter]"
+                <input type="text" class="form-control form-control-solid" name="data[telegram]"
                        value="{{$settings->get('telegram')}}" placeholder="https://www.telegram.com/@cc"/>
             </div>
         </div>
@@ -371,7 +515,7 @@
             <!--end::Col-->
             <!--begin::Col-->
             <div class="col-xl-9 fv-row">
-                <input type="text" class="form-control form-control-solid" name="data[youtube]"
+                <input type="text" class="form-control form-control-solid" name="data[linkedin]"
                        value="{{$settings->get('linkedin')}}" placeholder="https://www.linkedin.com/xxxx"/>
             </div>
         </div>

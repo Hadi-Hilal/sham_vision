@@ -1,7 +1,7 @@
 <template>
-    <head>
+    <Head>
         <title>{{ trans("404 Error") }} | {{ seo.website_name }}</title>
-    </head>
+    </Head>
     <app-layout>
         <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg">
             <div class="banner-home__middel-shape inner-top-shape"></div>
@@ -70,7 +70,7 @@
 
 <script setup>
 import {computed} from 'vue'
-import {usePage, Link} from '@inertiajs/vue3'
+import {usePage, Link, Head} from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/App.vue'
 
 const page = usePage()
