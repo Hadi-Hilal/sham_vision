@@ -7,6 +7,7 @@ use Cache;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Modules\Base\Models\Branch;
+use Modules\Base\Models\Faq;
 use Modules\Support\Models\Complaint;
 use Modules\Support\Models\ContactForm;
 use Modules\Support\Models\Subscriber;
@@ -19,8 +20,13 @@ class ContactUsController extends Controller {
             return Branch::all();
         });
 
+        $faqs = Cache::rememberForever('faqs_home', function () {
+            return Faq::orderBy('rank')->get(['id', 'question', 'answer', 'rank']);
+        });
+
         return Inertia::render('Support::Index', [
             'branches' => $branches,
+            'faqs'     => $faqs,
         ]);
     }
 

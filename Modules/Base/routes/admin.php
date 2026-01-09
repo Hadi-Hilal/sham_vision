@@ -1,19 +1,28 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Base\Http\Controllers\Admin\BranchController;
+use Modules\Base\Http\Controllers\Admin\ClientController;
 use Modules\Base\Http\Controllers\Admin\FileManager;
+use Modules\Base\Http\Controllers\Admin\FaqController;
 use Modules\Base\Http\Controllers\Admin\LogController;
 use Modules\Base\Http\Controllers\Admin\SeoController;
 use Modules\Base\Http\Controllers\Admin\SettingsController;
-use Modules\Base\Http\Controllers\Admin\BranchController;
 use UniSharp\LaravelFilemanager\Lfm;
 
 // Group for Settings Management
 Route::middleware('can:Settings Management')->group(function () {
     Route::resource('settings', SettingsController::class)->only(['index', 'store']);
     Route::resource('seo', SeoController::class)->only(['index', 'store']);
+
     Route::delete('branches', [BranchController::class, 'deleteMulti'])->name('branches.deleteMulti');
     Route::resource('branches', BranchController::class)->except(['show', 'destroy']);
+
+    Route::delete('clients', [ClientController::class, 'deleteMulti'])->name('clients.deleteMulti');
+    Route::resource('clients', ClientController::class)->except(['show', 'destroy']);
+
+    Route::delete('faqs', [FaqController::class, 'deleteMulti'])->name('faqs.deleteMulti');
+    Route::resource('faqs', FaqController::class)->except(['show', 'destroy']);
 });
 
 // Group for Logs Management

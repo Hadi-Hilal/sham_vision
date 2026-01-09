@@ -32,11 +32,22 @@ class BranchController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'city' => ['required', 'string', 'max:255'],
+            'address' => ['nullable', 'string'],
+            'phone' => ['nullable', 'string', 'max:255'],
+            'lat' => ['nullable', 'numeric', 'between:-90,90'],
+            'lng' => ['nullable', 'numeric', 'between:-180,180'],
+        ]);
+
         $data = [
             'name' => $request->input('name'),
             'city' => $request->input('city'),
             'address' => $request->input('address'),
             'phone' => $request->input('phone'),
+            'lat' => $request->input('lat'),
+            'lng' => $request->input('lng'),
         ];
         $this->prepareTranslatable($data);
         Branch::create($data);
@@ -53,11 +64,22 @@ class BranchController extends Controller
 
     public function update(Request $request, Branch $branch): RedirectResponse
     {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'city' => ['required', 'string', 'max:255'],
+            'address' => ['nullable', 'string'],
+            'phone' => ['nullable', 'string', 'max:255'],
+            'lat' => ['nullable', 'numeric', 'between:-90,90'],
+            'lng' => ['nullable', 'numeric', 'between:-180,180'],
+        ]);
+
         $data = [
             'name' => $request->input('name'),
             'city' => $request->input('city'),
             'address' => $request->input('address'),
             'phone' => $request->input('phone'),
+            'lat' => $request->input('lat'),
+            'lng' => $request->input('lng'),
         ];
         $this->prepareTranslatable($data, $branch);
         $branch->update($data);

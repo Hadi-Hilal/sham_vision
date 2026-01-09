@@ -6,16 +6,15 @@
 
 
         <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg">
-            <div class="banner-home__middel-shape inner-top-shape"></div>
             <div class="container">
-                <div class="row align-items-center justify-content-between">
+                <div class="row align-items-center justify-content-center m-auto">
                     <div class="col-12">
                         <div class="breadcrumb__content text-center">
                             <div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5">
                                 <h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s">
                                     {{ trans('About Us') }}</h1>
                             </div>
-                            <div class="breadcrumb__menu wow fadeIn animated" data-wow-delay=".5s">
+                            <div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s">
                                 <nav>
                                     <ul>
                                         <li><span><Link :href="route('home')">{{ trans("Home") }}</Link></span></li>
@@ -306,4 +305,44 @@ export default {
 
 <style scoped>
 
+.page-banner {
+    position: relative;
+    height: 400px !important;
+
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-attachment: fixed;
+}
+
+.breadcrumb__area {
+    position: relative;
+    height: 400px !important;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+    pointer-events: none;
+}
+.breadcrumb__area .container {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.breadcrumb__area .banner-home__middel-shape {
+    position: relative;
+    z-index: 2;
+}
 </style>

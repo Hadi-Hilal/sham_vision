@@ -30,6 +30,7 @@
             <th class="min-w-150px">{{__('Name')}}</th>
             <th class="min-w-150px">{{__('City')}}</th>
             <th class="min-w-150px">{{__('Phone')}}</th>
+            <th class="min-w-150px">{{__('Coordinates')}}</th>
             <th class="min-w-150px">{{__('Created At')}}</th>
             <th class="min-w-100px text-end rounded-end"></th>
         </thead>
@@ -44,6 +45,13 @@
                 <td>{{$branch->name}}</td>
                 <td>{{$branch->city}}</td>
                 <td>{{$branch->phone}}</td>
+                <td>
+                    @if(!is_null($branch->lat) && !is_null($branch->lng))
+                        <span class="text-nowrap">{{$branch->lat}}, {{$branch->lng}}</span>
+                    @else
+                        <span class="text-muted">—</span>
+                    @endif
+                </td>
                 <td>{{$branch->created_at->diffForHumans() }}</td>
                 <td class="text-end">
                     <a href="{{ route('admin.branches.edit', $branch->id) }}"

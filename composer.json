@@ -10,6 +10,8 @@
     "require": {
         "php": "^8.2",
         "akaunting/laravel-firewall": "^2.3",
+        "botman/botman": "^2.8",
+        "botman/driver-web": "^1.5",
         "danielme85/laravel-log-to-db": "^4.1",
         "hansschouten/phpagebuilder": "^0.31.0",
         "inertiajs/inertia-laravel": "^2.0",
@@ -88,6 +90,7 @@
         }
     },
     "config": {
+        "block-insecure": false,
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,

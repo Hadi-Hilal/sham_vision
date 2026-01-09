@@ -16,6 +16,8 @@ use Modules\Cms\Http\Controllers\BlogController;
 
 Route::get('about-us', [PageController::class, 'about_us'])->name('about-us');
 
+Route::get('our-clients', [PageController::class, 'our_clients'])->name('our-clients');
+
 Route::get('/p/{slug}', [PageController::class, 'view'])->name('page.view');
 
 // Blog routes

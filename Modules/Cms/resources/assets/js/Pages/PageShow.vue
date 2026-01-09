@@ -15,7 +15,7 @@
                         <div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5">
                             <h1 class="breadcrumb__title color-white wow fadeIn animated" data-wow-delay=".1s">{{ custom_page.title[locale] }}</h1>
                         </div>
-                        <div class="breadcrumb__menu wow fadeIn animated" data-wow-delay=".5s">
+                        <div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s">
                             <nav>
                                 <ul>
                                     <li><span><a href="/" class="color-white">{{ trans("Home") }}</a></span></li>
@@ -28,9 +28,9 @@
             </div>
         </div>
     </div>
-        <div class="latest-about2__area mt-25 overflow-hidden">
+        <div class="latest-about2__area mt-25 overflow-hidden mb-10">
             <div class="container">
-                <div class="content">
+                <div class="content mb-10">
                   <div v-html="custom_page.content[locale]"></div>
                 </div>
             </div>
@@ -65,9 +65,7 @@ export default {
 
 <style scoped>
 
-.main-menu ul li > a{
-    color: #ffffff !important;
-}
+
 /* Page banner styling */
 .page-banner {
     position: relative;

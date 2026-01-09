@@ -102,3 +102,7 @@ html[dir="rtl"] body {
     left: 8%;
     right: auto;
 }
+.main-menu ul li .submenu li a::before{
+    left: unset;
+    right: 25px;
+}

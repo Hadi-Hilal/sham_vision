@@ -4,54 +4,212 @@
         <title>{{trans("Home") }} | {{seo.website_name}}</title>
     </Head>
     <app-layout>
-        <section class="banner__area p-relative z-1">
-            <div class="swiper banner_parallax-slider p-relative" v-if="slides.length">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide" v-for="(slide, index) in slides" :key="slide.id">
-                        <div class="banner banner__space">
-                            <div
-                                class="banner__thumb-bg"
-                                :data-background="slideBackground(slide, index)"
-                                :style="{ backgroundImage: 'url(' + slideBackground(slide, index) + ')' }"
-                            ></div>
-                            <div class="container">
-                                <div class="banner__space-shape-wrapper">
+        <!--        <section class="banner__area p-relative z-1">-->
+        <!--            <div class="swiper banner_parallax-slider p-relative" v-if="slides.length">-->
+        <!--                <div class="swiper-wrapper">-->
+        <!--                    <div class="swiper-slide" v-for="(slide, index) in slides" :key="slide.id">-->
+        <!--                        <div class="banner banner__space">-->
+        <!--                            <div-->
+        <!--                                class="banner__thumb-bg"-->
+        <!--                                :data-background="slideBackground(slide, index)"-->
+        <!--                                :style="{ backgroundImage: 'url(' + slideBackground(slide, index) + ')' }"-->
+        <!--                            ></div>-->
+        <!--                            <div class="container">-->
+        <!--                                <div class="banner__space-shape-wrapper">-->
 
-                                    <div class="banner__space-shape-wrapper-bottom-shape">
-                                        <img :src="asset_path + 'images/banner-2/banner-2-botom-shape.svg'" alt="shape">
+        <!--                                    <div class="banner__space-shape-wrapper-bottom-shape">-->
+        <!--                                        <img :src="asset_path + 'images/banner-2/banner-2-botom-shape.svg'" alt="shape">-->
+        <!--                                    </div>-->
+        <!--                                </div>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                    </div>-->
+        <!--                </div>-->
+
+        <!--                &lt;!&ndash; If we need navigation buttons (hero slides) &ndash;&gt;-->
+        <!--                <div class="banner__navigation d-none d-lg-block">-->
+        <!--                    &lt;!&ndash; Original arrow directions for hero slider &ndash;&gt;-->
+        <!--                    <button class="banner__button-next">-->
+        <!--                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">-->
+        <!--                            <path d="M19 10H1" stroke="#001D08" stroke-width="2" stroke-linecap="round"-->
+        <!--                                  stroke-linejoin="round"/>-->
+        <!--                            <path d="M10 1L1 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round"-->
+        <!--                                  stroke-linejoin="round"/>-->
+        <!--                        </svg>-->
+        <!--                    </button>-->
+
+        <!--                    <button class="banner__button-prev">-->
+        <!--                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">-->
+        <!--                            <path d="M1 10H19" stroke="#001D08" stroke-width="2" stroke-linecap="round"-->
+        <!--                                  stroke-linejoin="round"/>-->
+        <!--                            <path d="M10 1L19 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round"-->
+        <!--                                  stroke-linejoin="round"/>-->
+        <!--                        </svg>-->
+        <!--                    </button>-->
+        <!--                </div>-->
+        <!--            </div>-->
+        <!--        </section>-->
+
+        <!-- Hero banner (single image/GIF instead of slides) -->
+        <section class="hero-banner__area position-relative overflow-hidden">
+            <!-- Background video -->
+            <div class="hero-banner__bg" aria-hidden="true">
+                <video class="hero-banner__video" autoplay muted loop playsinline>
+                    <source :src="`${asset_path}/images/home.mp4`" type="video/mp4">
+                </video>
+            </div>
+            <div class="hero-banner__overlay"></div>
+
+            <!-- Hero content -->
+            <div class="container h-100">
+                <div class="row align-items-center justify-content-center text-center h-100">
+                    <div class="col-xl-10 col-lg-11">
+                        <h1 class="hero-banner__title mt-15">
+                            <span>
+                                {{ trans('Sham Vision…') }} <span
+                                style="color: #CC3333"> {{ trans('Your logo shines with us') }} </span>
+                            </span>
+                        </h1>
+
+                        <p class="hero-banner__subtitle">
+                            <span>
+                                {{
+                                    trans('We showcase your logo and identity in a professional manner, creating a strong visual presence that reflects you and places your brand where it deserves to be.')
+                                }}
+                            </span>
+                        </p>
+
+                        <div class="hero-banner__cta d-flex flex-wrap justify-content-center mb-3">
+
+                            <Link
+                                :href="route('contact-us')"
+                                class="rr-btn"
+                            >
+                                {{ trans('Get a price quote') }}
+                            </Link>
+                        </div>
+
+                        <!-- Statistics inside hero -->
+                        <div class="hero-banner__stats d-none d-lg-block">
+                            <div class="row g-3 justify-content-center">
+                                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                                    <div class="latest-counter__counter-box wow fadeInLeft animated"
+                                         data-wow-delay="1s">
+                                        <div class="latest-counter__content text-center">
+                                            <div class="latest-counter__content__counter-img">
+                                                <img :src="asset_path + 'images/counter/home1-counter-up-1.svg'"
+                                                     alt="img not found">
+                                            </div>
+                                            <h5 dir="ltr"><span class="count">1500</span>+</h5>
+                                            <span>{{ trans('Satisfied Customer') }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                                    <div class="latest-counter__content text-center wow fadeInLeft animated"
+                                         data-wow-delay="1.2s">
+                                        <div class="latest-counter__content__counter-img">
+                                            <img :src="asset_path + 'images/counter/home1-counter-up-2.svg'"
+                                                 alt="img not found">
+                                        </div>
+                                        <h5 dir="ltr"><span class="count">10000</span>+</h5>
+                                        <span>{{ trans('Completed Projects') }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                                    <div class="latest-counter__content text-center wow fadeInLeft animated"
+                                         data-wow-delay="1.4s">
+                                        <div class="latest-counter__content__counter-img man-icon">
+                                            <img :src="asset_path + 'images/counter/home1-counter-up-3.svg'"
+                                                 alt="img not found">
+                                        </div>
+                                        <h5 dir="ltr"><span class="count">260</span>+</h5>
+                                        <span>{{ trans('Experienced Team') }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                                    <div class="latest-counter__content text-center wow fadeInLeft animated"
+                                         data-wow-delay="1.6s">
+                                        <div class="latest-counter__content__counter-img ellipse-icon">
+                                            <img :src="asset_path + 'images/counter/home1-counter-up-4.svg'"
+                                                 alt="img not found">
+                                        </div>
+                                        <h5 dir="ltr"><span class="count">12</span>+</h5>
+                                        <span>{{ trans('Years Of Experience') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            class="rr-btn hero-banner__btn hero-banner__btn--outline d-inline-block d-lg-none"
+                            @click="scrollToSection('home-explore')"
+                        >
+                            <span><i class="fa-thin fa-chevrons-down fa-lg "></i></span>
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+              <section
+            v-if="clientsWithMinLength.length"
+            class="trusted-by__area section-space overflow-hidden py-0 mt-5"
+        >
+            <div class="container">
+<!--                <div class="blog-top heading-space2 justify-content-center mb-40">-->
+<!--                    <div class="latest-blog__title-wrapper text-center">-->
+<!--                        <h6 class="subtitle wow fadeInLeft animated" data-wow-delay=".2s">-->
+<!--                            {{ trans('Trusted by') }}-->
+<!--                        </h6>-->
+<!--                        <h2 class="title wow fadeInLeft animated" data-wow-delay=".4s">-->
+<!--                            {{ trans('Trusted by leading brands') }}-->
+<!--                        </h2>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+                <div class="swiper trusted-by__slider">
+                    <div class="swiper-wrapper align-items-center">
+                        <div
+                            v-for="client in clientsWithMinLength"
+                            :key="client.id + '-' + client._repeatKey"
+                            class="swiper-slide trusted-by__slide"
+                        >
+                            <div class="trusted-by__item">
+                                <div class="trusted-by__logo-wrapper">
+                                    <a
+                                        v-if="client.link"
+                                        :href="client.link"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="trusted-by__logo-link"
+                                    >
+                                        <img
+                                            :src="storage_path + client.image"
+                                            :alt="translatedClientName(client)"
+                                            class="trusted-by__logo"
+                                            loading="lazy"
+                                        />
+                                    </a>
+                                    <div v-else class="trusted-by__logo-link">
+                                        <img
+                                            :src="storage_path + client.image"
+                                            :alt="translatedClientName(client)"
+                                            class="trusted-by__logo"
+                                            loading="lazy"
+                                        />
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- If we need navigation buttons -->
-                <div class="banner__navigation d-none d-lg-block">
-                    <button class="banner__button-next">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M19 10H1" stroke="#001D08" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                            <path d="M10 1L1 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-
-                    <button class="banner__button-prev">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M1 10H19" stroke="#001D08" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                            <path d="M10 1L19 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
             </div>
         </section>
 
-
         <!-- services-5__area start -->
-        <section class="services-5__area section-space position-relative" v-if="services.length">
+        <section id="home-explore" class="services-5__area section-space position-relative" v-if="services.length">
             <div class="container custom-container">
                 <!-- Services section title (matching Blog Posts design) -->
                 <div class="blog-top heading-space2 justify-content-center mb-40">
@@ -93,7 +251,7 @@
                                     </div>
                                 </div>
                                 <div class="services__item__text text-center">
-                                    <h4 class="services__item__title">
+                                    <h2 class="services__item__title">
                                         <Link
                                             v-if="service.slug"
                                             :href="route('services.show', service.slug)"
@@ -103,7 +261,7 @@
                                         <span v-else>
                                             {{ service.title?.[locale] || service.title }}
                                         </span>
-                                    </h4>
+                                    </h2>
                                     <span v-if="service.items_count">
                                         {{ service.items_count }} {{ trans('Items') }}
                                     </span>
@@ -114,18 +272,41 @@
                 </div>
             </div>
 
-            <!-- If we need navigation buttons -->
-            <div class="banner__navigation banner__navigation-3 services-5__navigation mt-5">
+            <!-- If we need navigation buttons (services slider) -->
+            <div class="banner__navigation banner__navigation-3 services-5__navigation mt-10">
+                <!-- NEXT button -->
                 <button class="banner__button-next services-5__button services-5__button-next">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- In Arabic (RTL) show right-pointing arrow for next -->
+                    <svg v-if="locale === 'ar'" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 10H19" stroke="#001D08" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <path d="M10 1L19 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                    <!-- In English (LTR) keep original design: left-pointing arrow for next -->
+                    <svg v-else width="20" height="20" viewBox="0 0 20 20" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
                         <path d="M19 10H1" stroke="#001D08" stroke-width="2" stroke-linecap="round"
                               stroke-linejoin="round"/>
                         <path d="M10 1L1 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round"
                               stroke-linejoin="round"/>
                     </svg>
                 </button>
+
+                <!-- PREV button -->
                 <button class="banner__button-prev services-5__button services-5__button-prev">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- In Arabic (RTL) show left-pointing arrow for prev -->
+                    <svg v-if="locale === 'ar'" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 10H1" stroke="#001D08" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <path d="M10 1L1 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                    <!-- In English (LTR) keep original design: right-pointing arrow for prev -->
+                    <svg v-else width="20" height="20" viewBox="0 0 20 20" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
                         <path d="M1 10H19" stroke="#001D08" stroke-width="2" stroke-linecap="round"
                               stroke-linejoin="round"/>
                         <path d="M10 1L19 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round"
@@ -134,62 +315,60 @@
                 </button>
             </div>
         </section>
-
-
- <div class="latest-cta2__area section-space"
-     :style="{ backgroundImage: `url('${storage_path + settings.hero_img}')` }">
-</div>
-
-        <!-- Brand area start -->
-        <PartnersBrand />
-        <!-- Brand area end -->
-
-
-        <section class="latest-counter__area section-space latest-counter-bg d-none d-sm-block">
-            <div class="container">
+        <section class="latest-about2__area section-space overflow-hidden">
+            <div class="container p-relative z-index-1">
+                <div class="latest-about2__all-shape">
+                    <div class="latest-about2__all-shape-bg-shape">
+                        <img class="upDown-bottom" :src="asset_path + 'images/about-us/about2-bg-shape.svg'"
+                             alt="img not found">
+                    </div>
+                    <div class="latest-about2__all-shape-circle-shape">
+                        <img class="zooming" :src="asset_path + 'images/about-us/logo-thump.svg'"
+                             alt="img not found">
+                    </div>
+                </div>
                 <div class="row">
-                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
-                        <div class="latest-counter__counter-box wow fadeInLeft animated" data-wow-delay="1s">
-                            <div class="latest-counter__content text-center">
-                                <div class="latest-counter__content__counter-img mt-40">
-                                    <img :src="asset_path + 'images/counter/home1-counter-up-1.svg'"
-                                         alt="img not found">
-                                </div>
-                                <h5 dir="ltr"><span class="count">1500</span>+</h5>
-                                <span>{{ trans('Satisfied Customer') }}</span>
+                    <div class="col-xl-6 col-lg-6">
+                        <div class="latest-about2__content">
+                            <h6 class="latest-about2__content-subtitle">{{ trans('About Us') }}</h6>
+                            <h2 class="latest-about2__content-title">
+                                {{ trans('More than 12 years of experience in the field') }}</h2>
+                            <div class="latest-about2__content-description">
+                                <p>
+                                    {{
+                                        trans('Sham Vision is one of the leading companies in Syria, with more than 10 years of experience in providing comprehensive and innovative solutions that meet the needs of the advertising and publicity sector. The company has branches in Damascus, Aleppo, and the Idlib region, providing all printing and advertising supplies, including raw materials, inks, and the latest specialized machinery. Thanks to its exclusive agencies from leading Chinese companies, the company guarantees high-quality products at competitive prices. The organization continuously strives to enhance its leadership by expanding its network and focusing on innovation and quality in its services')
+                                    }}</p>
                             </div>
+
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
-                        <div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1.2s">
-                            <div class="latest-counter__content__counter-img">
-                                <img :src="asset_path + 'images/counter/home1-counter-up-2.svg'" alt="img not found">
+                    <div class="col-lg-6 mt-3">
+                        <div class="latest-about2__media">
+                            <div class="latest-about2__media-img1 mt-10">
+                                <img :src="storage_path  + settings.about_us_img1" class="img-fluid"
+                                     alt="img not found">
                             </div>
-                            <h5 dir="ltr"><span class="count">10000</span>+</h5>
-                            <span>{{ trans('Completed Projects') }}</span>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
-                        <div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1.4s">
-                            <div class="latest-counter__content__counter-img man-icon">
-                                <img :src="asset_path + 'images/counter/home1-counter-up-3.svg'" alt="img not found">
-                            </div>
-                            <h5 dir="ltr"><span class="count">260</span>+</h5>
-                            <span>{{ trans('Experienced Team') }}</span>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
-                        <div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1.6s">
-                            <div class="latest-counter__content__counter-img ellipse-icon">
-                                <img :src="asset_path + 'images/counter/home1-counter-up-4.svg'" alt="img not found">
-                            </div>
-                            <h5 dir="ltr"><span class="count">10</span>+</h5>
-                            <span>{{ trans('Years Of Experience') }}</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- Trusted by (Clients slider) -->
+
+<!--        <div class="latest-cta2__area section-space d-none d-md-block" v-show="settings.hero_img"-->
+<!--             :style="{ backgroundImage: `url('${storage_path + settings.hero_img}')` }">-->
+<!--        </div>-->
+
+             <!-- FAQs area start -->
+        <FaqSection :faqs="faqs"/>
+        <!-- FAQs area end -->
+        <!-- Brand area start -->
+        <PartnersBrand/>
+        <!-- Brand area end -->
+
+
+
         <!-- blog-news area start -->
         <section class="latest-blog__area section-space overflow-hidden latest-blog-bg mt-0">
             <div class="container">
@@ -322,6 +501,7 @@
         <!--            </div>-->
         <!--        </section>-->
         <!--        &lt;!&ndash; latest-newsletter area end &ndash;&gt;-->
+
     </app-layout>
 </template>
 
@@ -339,6 +519,8 @@ const locale = computed(() => page.props.locale)
 const posts = computed(() => page.props.posts || [])
 const services = computed(() => page.props.services || [])
 const slides = computed(() => page.props.slides || [])
+const clients = computed(() => page.props.clients || [])
+const faqs = computed(() => page.props.faqs || [])
 
 const translateField = (value) => {
     if (!value) {
@@ -390,6 +572,33 @@ const formatDate = (dateString, type = 'full') => {
     }
     return date.toLocaleDateString();
 }
+
+// Smooth scroll to section by id (used for "Explore More" button)
+const scrollToSection = (id) => {
+    if (typeof window === 'undefined') return;
+
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    const start = window.pageYOffset;
+    const offset = start + rect.top - 80; // adjust for header
+    const duration = 1200; // <-- make longer for slower scroll
+    const startTime = performance.now();
+
+    const animate = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // smooth easing
+
+        window.scrollTo(0, start + (offset - start) * eased);
+
+        if (progress < 1) {
+            requestAnimationFrame(animate);
+        }
+    };
+
+    requestAnimationFrame(animate);
+};
 
 // Handle subscribe form submission
 const handleSubscribe = (e) => {
@@ -457,6 +666,33 @@ const arrowIcon = computed(() => {
         ? 'fa-solid fa-arrow-left'
         : 'fa-solid fa-arrow-right';
 });
+
+// Clients slider helpers
+const translatedClientName = (client) => translateField(client.name)
+
+// Ensure at least 5 items in slider by repeating clients array if needed
+const clientsWithMinLength = computed(() => {
+    const raw = clients.value || []
+    if (!raw.length) return []
+
+    const min = 5
+    const result = []
+    let repeatKey = 0
+
+    while (result.length < min) {
+        for (const c of raw) {
+            result.push({
+                ...c,
+                _repeatKey: repeatKey,
+            })
+            if (result.length >= min) break
+        }
+        repeatKey++
+        if (repeatKey > 5) break // safety guard
+    }
+
+    return result
+})
 
 onMounted(() => {
     nextTick(() => {
@@ -618,6 +854,41 @@ onMounted(() => {
                     },
                 });
             }
+
+            // Initialize Trusted by (clients) Swiper
+            const clientsEl = document.querySelector('.trusted-by__slider');
+            if (clientsEl && !clientsEl.swiper && clientsWithMinLength.value.length) {
+                const count = clientsWithMinLength.value.length;
+                new window.Swiper('.trusted-by__slider', {
+                    slidesPerView: 5,
+                    spaceBetween: 30,
+                    loop: count > 5,
+                    autoplay: count > 5 ? {
+                        delay: 2200,
+                        disableOnInteraction: false,
+                    } : false,
+                    breakpoints: {
+                        1400: {
+                            slidesPerView: 5,
+                        },
+                        1200: {
+                            slidesPerView: 4,
+                        },
+                        992: {
+                            slidesPerView: 3,
+                        },
+                        768: {
+                            slidesPerView: 3,
+                        },
+                        576: {
+                            slidesPerView: 2,
+                        },
+                        0: {
+                            slidesPerView: 2,
+                        },
+                    },
+                });
+            }
         }
     });
 });
@@ -629,6 +900,8 @@ onMounted(() => {
 
 import AppLayout from '@/Layouts/App.vue';
 import PartnersBrand from '@/Components/PartnersBrand.vue'
+import FaqSection from '@/Components/FaqSection.vue'
+
 export default {
     components: {
         AppLayout
@@ -638,6 +911,107 @@ export default {
 </script>
 
 <style scoped>
+/* Hero banner styles */
+.hero-banner__area {
+    min-height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #fff;
+    height: 100vh;
+}
+
+.hero-banner__bg {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-banner__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-banner__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.80), rgba(0, 0, 0, 0.45));
+}
+
+.hero-banner__title {
+    padding: 80px 50px 20px;
+    position: relative;
+    color: #fff;
+    font-weight: 700;
+}
+
+.hero-banner__subtitle {
+    position: relative;
+    color: #ffffff;
+    max-width: 800px;
+    margin: 0 auto 1.3rem;
+   font-size: 2rem;
+}
+
+.hero-banner__cta {
+    position: relative;
+    gap: 14px;
+}
+
+.hero-banner__btn {
+    border-radius: 999px;
+    padding: 0.85rem 1.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.98rem;
+}
+
+
+.hero-banner__btn--outline {
+    background-color: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+}
+
+.hero-banner__btn--outline:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.hero-banner__stats {
+    position: relative;
+    margin-top: 2.5rem;
+}
+
+.hero-banner__stats .latest-counter__counter-box,
+.hero-banner__stats .latest-counter__content {
+
+    border-radius: 18px;
+    padding: 18px 14px;
+}
+
+
+.hero-banner__stats .latest-counter__content span {
+    color: #ffffff;
+}
+
+@media (max-width: 991.98px) {
+    .hero-banner__area {
+        min-height: 70vh;
+    }
+
+    .hero-banner__btn--outline {
+        margin-top: 50px;
+    }
+
+    .hero-banner__title {
+        margin-top: 0;
+    }
+}
+
 /* Add styles specific to the Index page here */
 .rr-btn:disabled {
     opacity: 0.6;
@@ -671,5 +1045,72 @@ input[type="email"].error {
 .search.custom-search button {
     flex: 0 0 auto;
     white-space: nowrap;
+}
+
+/* Trusted by (clients) slider */
+.trusted-by__area {
+    padding-top: 0;
+    padding-bottom: 80px;
+}
+
+.trusted-by__slider {
+    padding: 10px 0 20px;
+}
+
+.trusted-by__slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.trusted-by__item {
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.trusted-by__item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.trusted-by__logo-wrapper {
+    max-width: 120px;
+    max-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.trusted-by__logo-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.trusted-by__logo {
+    max-width: 100%;
+    max-height: 60px;
+    object-fit: contain;
+    filter: grayscale(35%);
+    opacity: 0.9;
+    transition: all 0.2s ease;
+}
+
+.trusted-by__item:hover .trusted-by__logo {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+@media (max-width: 991.98px) {
+    .trusted-by__area {
+        padding-bottom: 60px;
+    }
 }
 </style>

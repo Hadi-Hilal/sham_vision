@@ -18,7 +18,7 @@
         </span>
 
         <div
-            class="menu-sub menu-sub-accordion {{ isset($active['websiteConfigurations']) || isset($active['seo']) || isset($active['branches']) ? 'show' : '' }}">
+            class="menu-sub menu-sub-accordion {{ isset($active['websiteConfigurations']) || isset($active['seo']) || isset($active['branches']) || isset($active['clients']) || isset($active['faqs']) ? 'show' : '' }}">
             <div class="menu-item">
                 <a class="menu-link {{ isset($active['websiteConfigurations']) ? 'active' : '' }}"
                    href="{{ route('admin.settings.index') }}">
@@ -38,6 +38,20 @@
                    href="{{ route('admin.branches.index') }}">
                     <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
                     <span class="menu-title">{{ __('Branches') }}</span>
+                </a>
+            </div>
+            <div class="menu-item">
+                <a class="menu-link {{ isset($active['clients']) ? 'active' : '' }}"
+                   href="{{ route('admin.clients.index') }}">
+                    <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                    <span class="menu-title">{{ __('Clients') }}</span>
+                </a>
+            </div>
+            <div class="menu-item">
+                <a class="menu-link {{ isset($active['faqs']) ? 'active' : '' }}"
+                   href="{{ route('admin.faqs.index') }}">
+                    <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                    <span class="menu-title">{{ __('FAQs') }}</span>
                 </a>
             </div>
         </div>

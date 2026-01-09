@@ -62,20 +62,20 @@ const asset_path = computed(() => page.props.asset_path || '')
 const partners = [
     {
         url: 'https://shamexstore.com',
-        src: 'images/partners/Shamex.png',
+        src: 'images/partners/shamex.png',
         alt: 'Shamex',
         delay: '.1s',
 
     },
     {
-        url: 'https://shamexstore.com',
-        src: 'images/partners/Sham_Media.png',
+        url: 'http://sham-media.net',
+        src: 'images/partners/sham_media.png',
         alt: 'Sham Media',
         delay: '.2s',
     },
     {
         url: 'https://ali-pasha.com',
-        src: 'images/partners/Ali_Pasha.png',
+        src: 'images/partners/ali_pasha.png',
         alt: 'Ali Pasa',
         delay: '.3s',
     },
@@ -118,6 +118,17 @@ onMounted(() => {
     })
 })
 </script>
+
+
+
+
+
+
+
+
+
+
+
 
 
 

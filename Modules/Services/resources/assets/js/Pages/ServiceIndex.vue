@@ -4,7 +4,7 @@
     </Head>
     <app-layout>
         <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg">
-            <div class="banner-home__middel-shape inner-top-shape"></div>
+
             <div class="container">
                 <div class="row align-items-center justify-content-between">
                     <div class="col-12">
@@ -12,7 +12,7 @@
                             <div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5">
                                 <h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s">{{ trans("Our Services") }}</h1>
                             </div>
-                            <div class="breadcrumb__menu wow fadeIn animated" data-wow-delay=".5s">
+                            <div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s">
                                 <nav>
                                     <ul>
                                         <li><span><Link :href="route('home')">{{ trans("Home") }}</Link></span></li>
@@ -41,11 +41,7 @@
                                     </div>
                                     <div class="latest-blog__item-text">
                                         <div class="latest-blog__item-text-meta d-flex">
-                                            <span v-if="service && service.category">
-                                                <Link :href="route('services.index', { category: service.category.slug })">
-                                                    <i class="fa-regular fa-tag"></i> {{ getCategoryName(service.category) }}
-                                                </Link>
-                                            </span>
+
                                         </div>
 
                                         <div class="latest-blog__item-text-bottom">
@@ -182,10 +178,6 @@ export default {
 </script>
 
 <style scoped>
-.latest-blog__item-media {
-    border-top-left-radius: 75px;
-
-}
 .latest-blog__item-media a img {
     width: 100%;
     height: 325px;
@@ -211,5 +203,6 @@ export default {
     cursor: not-allowed;
     pointer-events: none;
 }
+
 </style>
 

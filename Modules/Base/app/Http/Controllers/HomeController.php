@@ -5,7 +5,9 @@ namespace Modules\Base\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Cache;
 use Inertia\Inertia;
+use Modules\Base\Models\Faq;
 use Modules\Cms\Models\Blog;
+use Modules\Base\Models\Client;
 use Modules\Services\Models\Service;
 use Modules\Slides\Models\Slide;
 
@@ -26,10 +28,21 @@ class HomeController extends Controller {
                 ->latest()
                 ->get();
         });
+
+        $clients = Cache::rememberForever('clients_home', function () {
+            return Client::latest()->take(20)->get(['id', 'image', 'name', 'link', 'created_at']);
+        });
+
+        $faqs = Cache::rememberForever('faqs_home', function () {
+            return Faq::orderBy('rank')->latest()->take(6)->get(['id', 'question', 'answer', 'rank']);
+        });
+
         return Inertia::render('Base::Index', [
-            'posts' => $posts,
+            'posts'    => $posts,
             'services' => $services,
-            'slides' => $slides,
+            'slides'   => $slides,
+            'clients'  => $clients,
+            'faqs'     => $faqs,
         ]);
     }
 }

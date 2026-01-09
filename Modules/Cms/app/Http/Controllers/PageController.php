@@ -5,6 +5,7 @@ namespace Modules\Cms\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Inertia\Inertia;
 use Modules\Base\Support\Meta;
+use Modules\Base\Models\Client;
 use Modules\Cms\Models\Page;
 
 class PageController extends Controller {
@@ -33,5 +34,19 @@ class PageController extends Controller {
     public function about_us() {
 
         return $this->inertia('Cms::AboutUs');
+    }
+
+    public function our_clients() {
+        $clients = Client::orderBy('created_at', 'desc')
+            ->get(['id', 'image', 'name', 'link']);
+
+        $meta = (new Meta())
+            ->title('Our Clients')
+            ->description('A selection of partners and brands who trust Sham Vision with their advertising and printing needs.')
+            ->toArray();
+
+        return $this->inertia('Cms::OurClients', [
+            'clients' => $clients,
+        ], $meta);
     }
 }

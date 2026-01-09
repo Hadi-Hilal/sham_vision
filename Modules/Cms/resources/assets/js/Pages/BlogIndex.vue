@@ -12,7 +12,7 @@
                             <div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5">
                                 <h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s">{{ trans("Blogs") }}</h1>
                             </div>
-                            <div class="breadcrumb__menu wow fadeIn animated" data-wow-delay=".5s">
+                            <div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s">
                                 <nav>
                                     <ul>
                                         <li><span><Link :href="route('home')" >{{ trans("Home") }}</Link></span></li>
@@ -75,7 +75,7 @@
                         :href="blogs.links[0].url"
                         class="page-link"
                     >
-                        <i class="fa-solid fa-angles-left"></i>
+                        <i :class="locale === 'ar' ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left'"></i>
                     </Link>
                     <template v-for="(link, index) in blogs.links" :key="index">
                         <Link
@@ -91,7 +91,7 @@
                         :href="blogs.links[blogs.links.length - 1].url"
                         class="page-link"
                     >
-                        <i class="fa-solid fa-angles-right"></i>
+                        <i :class="locale === 'ar' ? 'fa-solid fa-angles-left' : 'fa-solid fa-angles-right'"></i>
                     </Link>
                 </div>
             </div>

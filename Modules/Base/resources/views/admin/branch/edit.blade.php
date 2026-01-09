@@ -50,6 +50,27 @@
                 <input type="text" class="form-control form-control-solid" name="phone" value="{{ old('phone', $branch->getTranslation('phone', app()->getLocale(), false)) }}" placeholder="{{__('Phone')}}"/>
             </div>
         </div>
+
+        <div class="row mb-8">
+            <div class="col-xl-3">
+                <div class="fs-6 fw-bold mt-2 mb-3"><i class="bi bi-geo-alt text-primary mx-1 "></i>{{__('Location (OpenStreetMap)')}}</div>
+            </div>
+            <div class="col-xl-9 fv-row">
+                <div class="row">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label">{{__('Latitude')}}</label>
+                        <input type="text" step="0.0000001" class="form-control form-control-solid" name="lat" value="{{ old('lat', $branch->lat) }}" placeholder="34.8021"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">{{__('Longitude')}}</label>
+                        <input type="text" step="0.0000001" class="form-control form-control-solid" name="lng" value="{{ old('lng', $branch->lng) }}" placeholder="38.9968"/>
+                    </div>
+                </div>
+                <div class="text-muted mt-2">
+                    {{__('Tip: open OpenStreetMap, right-click the location, and copy the coordinates.')}}
+                </div>
+            </div>
+        </div>
     </x-admin.create-card>
 </x-admin-layout>
 

@@ -44,9 +44,9 @@
 
     <header>
         <div id="header-sticky" class="header__area header-2 header-1">
-            <div class="container">
+            <div class="container-fluid">
                 <div class="mega__menu-wrapper p-relative">
-                    <div class="header__main">
+                    <div class="header__main px-5">
                         <div class="header__left">
                             <div class="header__logo">
                                 <Link :href="route('home')">
@@ -64,16 +64,34 @@
                                         <ul>
 
                                             <li :class="{ active: isActive('home') }">
-
                                                 <Link
-                                                    :href="route('home')">
+                                                    :href="route('home')"
+                                                    class="main-nav-home main-nav-link"
+                                                >
 
-                                                    {{ trans("Home") }}
+                                                    <span class="main-nav-home-text">
+                                                        {{ trans("Home") }}
+                                                    </span>
                                                 </Link>
                                             </li>
 
-                                            <li class="has-dropdown" :class="{ active: isActive('services') }">
-                                                <Link :href="route('services.index')">{{ trans('Our Services') }}</Link>
+                                            <li :class="{ active: isActive('about-us') }">
+                                                <Link
+                                                    :href="route('about-us')"
+                                                    class="main-nav-link"
+                                                >
+                                                    {{ trans("About Us") }}
+                                                </Link>
+                                            </li>
+
+
+                                            <li class="has-dropdown" :class="{ active: isActive('services.index') }">
+                                                <Link
+                                                    :href="route('services.index')"
+                                                    class="main-nav-link"
+                                                >
+                                                    {{ trans('Our Services') }}
+                                                </Link>
                                                 <ul class="submenu">
 
                                                     <li v-for="service in servicesList" :key="service.id">
@@ -83,73 +101,98 @@
                                                     </li>
                                                     <li class="services-megamenu__view-all">
                                                         <Link :href="route('services.index')">
-                                                            {{ trans('View All Services') }}
+                                                            <strong>{{ trans('View All Services') }}</strong>
                                                         </Link>
                                                     </li>
 
 
                                                 </ul>
                                             </li>
-                                            <li class="has-dropdown" >
+                                            <li class="has-dropdown  d-none d-lg-inline">
                                                 <Link href="#">{{ trans('Our Partners') }}</Link>
-                                                <ul class="submenu">
-                                                    <li class="column services-megamenu__logos">
+                                                <ul class="submenu partners-menu-cards">
+                                                    <div class="services-megamenu__logos">
                                                         <div
                                                             v-for="card in serviceCards"
                                                             :key="card.alt"
-                                                            class="service-card-data m-3"
+                                                            class="service-card-data"
                                                             @click="openExternal(card.url)"
                                                         >
-                                                            <img
-                                                                class="img-fluid"
-                                                                :src="asset_path + card.src"
-                                                                :alt="card.alt"
-                                                            >
-                                                            <p>{{card.textKey}}</p>
+                                                            <div class="service-card-inner">
+                                                                <div class="service-card-front">
+                                                                    <img
+                                                                        class="img-fluid"
+                                                                        :src="asset_path + card.src"
+                                                                        :alt="card.alt"
+                                                                    >
+                                                                </div>
+                                                                <div class="service-card-back">
+                                                                    <p>{{ card.textKey }}</p>
+                                                                </div>
+                                                            </div>
                                                         </div>
-                                                    </li>
+                                                    </div>
                                                 </ul>
                                             </li>
-                                            <li class="has-dropdown" :class="pages.length === 0 ? 'd-none' : ''">
-                                                <Link :href="pages.length ? route('page.view' , pages[0].slug) : '#'">
-                                                    {{ trans('Pages') }}
-                                                </Link>
-                                                <ul class="submenu">
-                                                    <li v-for="page in pages" :key="page.id">
-                                                        <Link :href="route('page.view' , page.slug)">
-                                                            {{ page.title[locale] }}
-                                                        </Link>
-                                                    </li>
-                                                </ul>
-                                            </li>
-<!--                                            <li :class="{ active: isActive('blogs') }">-->
-<!--                                                <Link-->
+                                            <!--                                            <li class="has-dropdown" :class="pages.length === 0 ? 'd-none' : ''">-->
+                                            <!--                                                <Link-->
+                                            <!--                                                    :href="pages.length ? route('page.view' , pages[0].slug) : '#'"-->
+                                            <!--                                                    class="main-nav-link"-->
+                                            <!--                                                >-->
+                                            <!--                                                    {{ trans('Pages') }}-->
+                                            <!--                                                </Link>-->
+                                            <!--                                                <ul class="submenu">-->
+                                            <!--                                                    <li v-for="page in pages" :key="page.id">-->
+                                            <!--                                                        <Link :href="route('page.view' , page.slug)">-->
+                                            <!--                                                            {{ page.title[locale] }}-->
+                                            <!--                                                        </Link>-->
+                                            <!--                                                    </li>-->
+                                            <!--                                                </ul>-->
+                                            <!--                                            </li>-->
+                                            <!--                                            <li :class="{ active: isActive('blogs') }">-->
+                                            <!--                                                <Link-->
 
-<!--                                                    :href="route('blogs.index')">-->
-<!--                                                    {{ trans("Blogs") }}-->
-<!--                                                </Link>-->
-<!--                                            </li>-->
+                                            <!--                                                    :href="route('blogs.index')">-->
+                                            <!--                                                    {{ trans("Blogs") }}-->
+                                            <!--                                                </Link>-->
+                                            <!--                                            </li>-->
 
-                                            <li :class="{ active: isActive('about-us') }">
+
+                                            <li :class="{ active: isActive('our-clients') }">
                                                 <Link
-
-                                                    :href="route('about-us')">
-                                                    {{ trans("About Us") }}
+                                                    :href="route('our-clients')"
+                                                    class="main-nav-link"
+                                                >
+                                                    {{ trans('Our Clients') }}
                                                 </Link>
                                             </li>
 
+                                            <li>
+                                                <a
+                                                    href="https://jobs.shamadvertising.com"
+                                                    class="main-nav-link" target="_blank"
+                                                >
+                                                    {{ trans("Our Jobs") }}
+                                                </a>
+                                            </li>
 
                                             <li :class="{ active: isActive('contact-us') }">
                                                 <Link
-
-                                                    :href="route('contact-us')">
+                                                    :href="route('contact-us')"
+                                                    class="main-nav-link"
+                                                >
                                                     {{ trans("Contact Us") }}
                                                 </Link>
                                             </li>
 
-                                            <li v-if="auth?.type === 'admin'">
-                                                <a :href="route('admin.dashboard.index')"
-                                                   class="nav-link">{{ trans("Dashboard") }}</a>
+                                            <li v-if="auth?.type === 'admin'"
+                                                :class="{ active: isActive('admin.dashboard.index') }">
+                                                <a
+                                                    :href="route('admin.dashboard.index')"
+                                                    class="nav-link main-nav-link"
+                                                >
+                                                    {{ trans("Dashboard") }}
+                                                </a>
                                             </li>
 
                                         </ul>
@@ -223,6 +266,33 @@
         <slot/>
     </main>
 
+    <!-- Cookie consent banner -->
+    <div
+        v-if="showCookieBanner"
+        class="cookie-banner"
+        :class="{'cookie-banner-rtl': locale === 'ar'}"
+    >
+        <div class="cookie-banner__text">
+            {{ trans('We use cookies to improve your experience. By using our site, you agree to our cookie policy.') }}
+        </div>
+        <div class="cookie-banner__actions">
+            <button
+                type="button"
+                class="cookie-banner__btn cookie-banner__btn-accept"
+                @click="acceptCookies"
+            >
+                {{ trans('Accept') }}
+            </button>
+            <button
+                type="button"
+                class="cookie-banner__btn cookie-banner__btn-decline"
+                @click="hideCookieBanner"
+            >
+                {{ trans('Close') }}
+            </button>
+        </div>
+    </div>
+
     <div class="s-soft">
         <a :href="settings.facebook" target="_blank" class="s-item bg-facebook"
            aria-label="facebook">
@@ -236,12 +306,16 @@
         </a>
     </div>
     <!-- Footer area start -->
+
     <footer>
         <section class="footer__area-common background overflow-hidden position-relative z-1">
             <div class="container">
                 <div class="row mb-minus-40 footer-wrap">
-                    <div class="col-lg-3">
+                    <div class="col-md-3">
                         <div class="footer__widget footer__widget-item-1">
+                            <div class="footer__widget-title">
+                                <h4>{{ trans('Follow Us') }}</h4>
+                            </div>
                             <div class="footer__logo">
                                 <Link
                                     :href="route('home')">
@@ -262,7 +336,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-4 col-md-3 col-sm-6">
+                    <div class="col-lg-4 col-md-5 col-sm-6">
                         <div class="footer__widget footer__widget-item-2">
                             <div class="footer__widget-title">
                                 <h4>{{ trans('About Us') }}</h4>
@@ -273,7 +347,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="col-md-3 col-sm-6">
                         <div class="footer__widget footer__widget-item-3">
                             <div class="footer__widget-title">
                                 <h4>{{ trans('Quick Links') }}</h4>
@@ -282,6 +356,9 @@
                                 <ul class="text-white">
                                     <Link :href="route('services.index')">
                                         <i :class="iconDirection"></i> {{ trans("Our Services") }}
+                                    </Link>
+                                    <Link :href="route('our-clients')">
+                                        <i :class="iconDirection"></i> {{ trans("Our Clients") }}
                                     </Link>
                                     <Link :href="route('blogs.index')">
                                         <i :class="iconDirection"></i> {{ trans("Blogs") }}
@@ -327,10 +404,11 @@
                                 style="color: #cc4444">{{ seo.website_name }}</strong></p>
                         </div>
 
-                        <div class=" ">
+                        <div class=" footer__copyright">
                             <p class="text-white">{{ trans('Developed By') }} 🤍 <a class="fw-bold"
                                                                                    style="color: #cc4444"
-                                                                                   href="/">
+                                                                                   target="_blank"
+                                                                                   href="http://sham-media.net">
                                 {{ trans('Sham Media') }}</a>
                             </p>
 
@@ -352,6 +430,7 @@ import {Link, usePage} from '@inertiajs/vue3'
 
 const sidebarToggleRef = ref(null)
 const barIconRef = ref(null)
+const showCookieBanner = ref(false)
 
 const page = usePage()
 
@@ -369,21 +448,21 @@ const pages = computed(() => page.props.pages)
 const serviceCards = [
     {
         url: 'https://ali-pasha.com',
-        src: 'images/partners/Ali_Pasha.png',
+        src: 'images/partners/ali_pasha.png',
         alt: 'Ali Pasha',
-        textKey: 'Start online shopping',
+        textKey: trans('Start online shopping'),
     },
     {
         url: 'https://shamexstore.com',
-        src: 'images/partners/Shamex.png',
+        src: 'images/partners/shamex.png',
         alt: 'Shamex',
-        textKey: 'Start your business',
+        textKey: trans('Start your business'),
     },
     {
-        url: 'https://sham-media.com',
-        src: 'images/partners/Sham_Media.png',
+        url: 'http://sham-media.net',
+        src: 'images/partners/sham_media.png',
         alt: 'Sham Media',
-        textKey: 'Start your digital excellence',
+        textKey: trans('Start your digital excellence'),
     },
 ]
 
@@ -425,6 +504,31 @@ const iconDirection = computed(() => {
         ? 'fa-solid fa-angle-left'
         : 'fa-solid fa-angle-right';
 });
+
+const COOKIE_CONSENT_KEY = 'cookie_consent_status';
+
+const initCookieBanner = () => {
+    if (typeof window === 'undefined') return;
+    try {
+        const stored = window.localStorage.getItem(COOKIE_CONSENT_KEY);
+        showCookieBanner.value = stored !== 'accepted';
+    } catch (e) {
+        showCookieBanner.value = true;
+    }
+};
+
+const acceptCookies = () => {
+    try {
+        window.localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
+    } catch (e) {
+        // ignore write errors
+    }
+    showCookieBanner.value = false;
+};
+
+const hideCookieBanner = () => {
+    showCookieBanner.value = false;
+};
 
 const toggleMobileMenu = (e) => {
 
@@ -489,6 +593,9 @@ onMounted(async () => {
         bodyOverlay.classList.remove('opened')
         bodyOverlay.style.pointerEvents = 'none'
     }
+
+    // Initialize cookie banner visibility based on previous consent
+    initCookieBanner();
 
     // Wait for next tick to ensure DOM is fully rendered
     await nextTick();
@@ -592,7 +699,7 @@ body {
 
 .header__area.header-1,
 .header__area.header-2 {
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0, 0, 0, 0.15);
     backdrop-filter: blur(8px);
 }
 
@@ -690,36 +797,67 @@ body {
 
 .services-megamenu__logos {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: stretch;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .service-card-data {
-    background-color: #ffffff;
-    border-radius: 15px;
-    padding: 6px 8px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    perspective: 1000px;
     cursor: pointer;
-    text-align: center;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.service-card-data img {
-    height: 150px;
+.service-card-inner {
+    position: relative;
+    width: 200px;
+    height: 120px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.6s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    background-color: #ffffff;
+}
+
+.service-card-data:hover .service-card-inner {
+    transform: rotateY(180deg);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+}
+
+.service-card-front,
+.service-card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.service-card-front {
+    background-color: #ffffff;
+}
+
+.service-card-back {
+    background-color: #cc3333;
+
+    transform: rotateY(180deg);
+}
+
+.service-card-front img {
+    max-height: 100%;
+    max-width: 100%;
     object-fit: contain;
 }
 
-.service-card-data p {
-    margin-top: 10px;
-    margin-bottom: 0;
-    font-size: 14px;
-    color: #333333;
-}
-
-.service-card-data:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+.service-card-back p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
 }
 
 .services-megamenu__list ul {
@@ -747,4 +885,109 @@ body {
     margin-top: 10px;
     font-weight: 600;
 }
+
+.main-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.main-menu li > .main-nav-link::before {
+    content: '|';
+    color: #ffffff;
+    font-weight: 500;
+    margin-right: 10px;
+    opacity: 0;
+    transform: translateY(-1px);
+    transition: opacity 0.2s ease;
+}
+
+html[dir='rtl'] .main-menu li > .main-nav-link::before {
+    margin-right: 0;
+    margin-left: 12px;
+}
+
+.main-menu li.active > .main-nav-link::before {
+    opacity: 1;
+}
+
+.partners-menu-cards {
+    padding: 24px !important;
+
+}
+
+.cookie-banner {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    max-width: 600px;
+    width: calc(100% - 32px);
+    background: rgba(0, 0, 0, 0.92);
+    color: #ffffff;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+    z-index: 1100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font-size: 14px;
+}
+
+.cookie-banner__text {
+    flex: 1 1 220px;
+}
+
+.cookie-banner__actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.cookie-banner__btn {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cookie-banner__btn-accept {
+    background-color: #cc3333;
+    color: #ffffff;
+}
+
+.cookie-banner__btn-accept:hover {
+    background-color: #e04444;
+}
+
+.cookie-banner__btn-decline {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.cookie-banner__btn-decline:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.cookie-banner-rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+.cookie-banner-rtl .cookie-banner__actions {
+    flex-direction: row-reverse;
+}
+
+@media (max-width: 991px) {
+    .cookie-banner {
+        display: none;
+    }
+}
+
 </style>

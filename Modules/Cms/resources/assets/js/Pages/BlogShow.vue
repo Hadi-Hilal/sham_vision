@@ -10,7 +10,7 @@
                     <div class="col-12">
                         <div class="breadcrumb__content text-center">
                             <div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5">
-                                <h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s">{{
+                                <h1 class="breadcrumb__title wow fadeIn animated d-none d-md-block" data-wow-delay=".1s">{{
                                         blog.title
                                     }}</h1>
                             </div>
@@ -144,7 +144,7 @@
                             </div>
 
                             <div v-if="previousPost || nextPost"
-                                 class="next-prev-post position-relative d-flex justify-content-between mt-60 mb-80">
+                                 class="next-prev-post position-relative justify-content-between mt-60 mb-80 d-none d-md-flex">
                                 <div class="line-border"></div>
                                 <div v-if="previousPost" class="prev-post post-wrap">
                                     <Link :href="route('blogs.show', previousPost.slug)" class="btn">

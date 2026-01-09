@@ -5,381 +5,376 @@
     <app-layout>
 
 
-    <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg ">
-        <div class="banner-home__middel-shape inner-top-shape"></div>
-        <div class="container">
-            <div class="row align-items-center justify-content-between">
-                <div class="col-12">
-                    <div class="breadcrumb__content text-center">
-                        <div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5">
-                            <h1 class="breadcrumb__title color-white wow fadeIn animated" data-wow-delay=".1s">{{ trans("Contact Us") }}</h1>
-                        </div>
-                        <div class="breadcrumb__menu wow fadeIn animated" data-wow-delay=".5s">
-                            <nav>
-                                <ul>
-                                    <li><span><a href="/">{{ trans("Home") }}</a></span></li>
-                                    <li class="active"><span>{{ trans("Contact Us") }}</span></li>
-                                </ul>
-                            </nav>
+        <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg">
+            <div class="container">
+                <div class="row align-items-center justify-content-center m-auto">
+                    <div class="col-12">
+                        <div class="breadcrumb__content text-center">
+                            <div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5">
+                                <h1 class="breadcrumb__title color-white wow fadeIn animated" data-wow-delay=".1s">
+                                    {{ trans("Contact Us") }}</h1>
+                            </div>
+                            <div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s">
+                                <nav>
+                                    <ul>
+                                        <li><span><a href="/">{{ trans("Home") }}</a></span></li>
+                                        <li class="active"><span>{{ trans("Contact Us") }}</span></li>
+                                    </ul>
+                                </nav>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!--contact-us-start-->
-    <section class="contact-us__area mt-25 overflow-hidden">
-        <div class="container">
-            <div class="row">
-                <div class="col-xl-8">
-                    <div class="contact-us__form-wrapper mb-30 mb-xs-25">
-                        <h3 class="section__title mb-10 wow fadeInLeft animated" data-wow-delay=".3s">{{ trans("Send a message") }}</h3>
-                        <p class="mb-40 mb-sm-25 mb-xs-20 wow fadeInLeft animated" data-wow-delay=".5s">{{ trans("Fill out the form below and we'll get back to you as soon as possible") }}</p>
+        <!--contact-us-start-->
+        <section class="contact-us__area mt-25 overflow-hidden">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-7">
 
-                        <form @submit.prevent="handleSubmit" class="contact-us__form">
-                            <div class="row wow fadeInLeft animated" data-wow-delay=".9s">
-                                <div class="col-sm-6">
-                                    <div class="contact-us__input">
-                                        <label :for="'name'" class="form-label">
-                                            {{ trans('Name') }} <span class="text-danger">*</span>
-                                        </label>
-                                        <input
-                                            v-model="contactForm.name"
-                                            name="name"
-                                            id="name"
-                                            type="text"
-                                            :placeholder="trans('Name')"
-                                            :class="{ 'error': contactForm.errors.name }"
-                                            :disabled="contactForm.processing"
-                                            required>
-                                        <div v-if="contactForm.errors.name" class="text-danger mt-1 small">
-                                            {{ contactForm.errors.name }}
+                        <div class="contact-us__form-wrapper mb-30 mb-xs-25">
+                            <h3 class="section__title mb-10 wow fadeInLeft animated" data-wow-delay=".3s">
+                                {{ trans("Send a message") }}</h3>
+                            <p class="mb-40 mb-sm-25 mb-xs-20 wow fadeInLeft animated" data-wow-delay=".5s">
+                                {{ trans("Fill out the form below and we'll get back to you as soon as possible") }}</p>
+
+                            <form @submit.prevent="handleSubmit" class="contact-us__form">
+                                <div class="row wow fadeInLeft animated" data-wow-delay=".9s">
+                                    <div class="col-sm-6">
+                                        <div class="contact-us__input">
+                                            <label :for="'name'" class="form-label">
+                                                {{ trans('Name') }} <span class="text-danger">*</span>
+                                            </label>
+                                            <input
+                                                v-model="contactForm.name"
+                                                name="name"
+                                                id="name"
+                                                type="text"
+                                                :placeholder="trans('Name')"
+                                                :class="{ 'error': contactForm.errors.name }"
+                                                :disabled="contactForm.processing"
+                                                required>
+                                            <div v-if="contactForm.errors.name" class="text-danger mt-1 small">
+                                                {{ contactForm.errors.name }}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="contact-us__input">
-                                        <label :for="'email'" class="form-label">
-                                            {{ trans('Email') }} <span class="text-danger">*</span>
-                                        </label>
-                                        <input
-                                            v-model="contactForm.email"
-                                            name="email"
-                                            id="email"
-                                            type="email"
-                                            :placeholder="trans('Email')"
-                                            :class="{ 'error': contactForm.errors.email }"
-                                            :disabled="contactForm.processing"
-                                            required>
-                                        <div v-if="contactForm.errors.email" class="text-danger mt-1 small">
-                                            {{ contactForm.errors.email }}
+                                    <div class="col-sm-6">
+                                        <div class="contact-us__input">
+                                            <label :for="'email'" class="form-label">
+                                                {{ trans('Email') }} <span class="text-danger">*</span>
+                                            </label>
+                                            <input
+                                                v-model="contactForm.email"
+                                                name="email"
+                                                id="email"
+                                                type="email"
+                                                :placeholder="trans('Email')"
+                                                :class="{ 'error': contactForm.errors.email }"
+                                                :disabled="contactForm.processing"
+                                                required>
+                                            <div v-if="contactForm.errors.email" class="text-danger mt-1 small">
+                                                {{ contactForm.errors.email }}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="contact-us__input">
-                                        <label :for="'mobile'" class="form-label">
-                                            {{ trans('Phone') }} <span class="text-danger">*</span>
-                                        </label>
-                                        <input
-                                            v-model="contactForm.mobile"
-                                            name="mobile"
-                                            id="mobile"
-                                            type="text"
-                                            :placeholder="trans('Phone')"
-                                            :class="{ 'error': contactForm.errors.mobile }"
-                                            :disabled="contactForm.processing"
-                                            required>
-                                        <div v-if="contactForm.errors.mobile" class="text-danger mt-1 small">
-                                            {{ contactForm.errors.mobile }}
+                                    <div class="col-sm-6">
+                                        <div class="contact-us__input">
+                                            <label :for="'mobile'" class="form-label">
+                                                {{ trans('Phone') }} <span class="text-danger">*</span>
+                                            </label>
+                                            <input
+                                                v-model="contactForm.mobile"
+                                                name="mobile"
+                                                id="mobile"
+                                                type="text"
+                                                :placeholder="trans('Phone')"
+                                                :class="{ 'error': contactForm.errors.mobile }"
+                                                :disabled="contactForm.processing"
+                                                required>
+                                            <div v-if="contactForm.errors.mobile" class="text-danger mt-1 small">
+                                                {{ contactForm.errors.mobile }}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="contact-us__input">
-                                        <label :for="'subject'" class="form-label">
-                                            {{ trans('Subject') }} <span class="text-danger">*</span>
-                                        </label>
-                                        <input
-                                            v-model="contactForm.subject"
-                                            name="subject"
-                                            id="subject"
-                                            type="text"
-                                            :placeholder="trans('Subject')"
-                                            :class="{ 'error': contactForm.errors.subject }"
-                                            :disabled="contactForm.processing"
-                                            required>
-                                        <div v-if="contactForm.errors.subject" class="text-danger mt-1 small">
-                                            {{ contactForm.errors.subject }}
+                                    <div class="col-sm-6">
+                                        <div class="contact-us__input">
+                                            <label :for="'subject'" class="form-label">
+                                                {{ trans('Subject') }} <span class="text-danger">*</span>
+                                            </label>
+                                            <input
+                                                v-model="contactForm.subject"
+                                                name="subject"
+                                                id="subject"
+                                                type="text"
+                                                :placeholder="trans('Subject')"
+                                                :class="{ 'error': contactForm.errors.subject }"
+                                                :disabled="contactForm.processing"
+                                                required>
+                                            <div v-if="contactForm.errors.subject" class="text-danger mt-1 small">
+                                                {{ contactForm.errors.subject }}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="contact-us__textarea">
-                                        <label :for="'message'" class="form-label">
-                                            {{ trans('Message') }} <span class="text-danger">*</span>
-                                        </label>
-                                        <textarea
-                                            v-model="contactForm.message"
-                                            name="message"
-                                            id="message"
-                                            cols="30"
-                                            rows="10"
-                                            :placeholder="trans('Message')"
-                                            :class="{ 'error': contactForm.errors.message }"
-                                            :disabled="contactForm.processing"
-                                            required></textarea>
-                                        <div v-if="contactForm.errors.message" class="text-danger mt-1 small">
-                                            {{ contactForm.errors.message }}
+                                    <div class="col-12">
+                                        <div class="contact-us__textarea">
+                                            <label :for="'message'" class="form-label">
+                                                {{ trans('Message') }} <span class="text-danger">*</span>
+                                            </label>
+                                            <textarea
+                                                v-model="contactForm.message"
+                                                name="message"
+                                                id="message"
+                                                cols="30"
+                                                rows="10"
+                                                :placeholder="trans('Message')"
+                                                :class="{ 'error': contactForm.errors.message }"
+                                                :disabled="contactForm.processing"
+                                                required></textarea>
+                                            <div v-if="contactForm.errors.message" class="text-danger mt-1 small">
+                                                {{ contactForm.errors.message }}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-12">
-                                    <button
-                                        type="submit"
-                                        class="rr-btn mt-30"
-                                        :disabled="contactForm.processing"
-                                        :class="{ 'opacity-50': contactForm.processing }">
+                                    <div class="col-12">
+                                        <button
+                                            type="submit"
+                                            class="rr-btn mt-30"
+                                            :disabled="contactForm.processing"
+                                            :class="{ 'opacity-50': contactForm.processing }">
                                         <span v-if="contactForm.processing">
                                             <i class="fa-solid fa-spinner fa-spin me-2"></i>{{ trans("Sending...") }}
                                         </span>
-                                        <span v-else>
+                                            <span v-else>
                                             <i class="fa-solid fa-paper-plane me-2"></i>{{ trans("Send Message") }}
                                         </span>
-                                    </button>
-                                </div>
-                                <div v-if="submitSuccess" class="col-12 mt-3">
-                                    <div class="alert alert-success">
-                                        {{ trans("Thank you for contacting us! We will get back to you soon.") }}
+                                        </button>
+                                    </div>
+                                    <div v-if="submitSuccess" class="col-12 mt-3">
+                                        <div class="alert alert-success">
+                                            {{ trans("Thank you for contacting us! We will get back to you soon.") }}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </form>
+                            </form>
+                        </div>
                     </div>
-                </div>
-                <div class="col-xl-4">
+                    <div class="col-xl-5">
 
                         <div class="contact-us__widget mb-30 wow fadeInRight animated" data-wow-delay=".3s">
                             <h3 class="contact-us__widget-title mb-20">
                                 <i class="fa-solid fa-map-location-dot me-2"></i> {{ trans("Our Branches") }}
                             </h3>
-                            <div class="contact-us__branches-list" v-if="branches && branches.length > 0">
-                                <div class="accordion contact-us__branches-accordion" id="branchesAccordion">
-                                    <div
-                                        v-for="branch in branches"
-                                        :key="branch.id"
-                                        class="accordion-item contact-us__branch-item"
-                                    >
-                                        <h3
-                                            class="accordion-header"
-                                            :id="`branch-heading-${branch.id}`"
-                                        >
-                                            <button
-                                                class="accordion-button d-flex justify-content-between"
-                                                type="button"
-                                                @click="toggleBranch(branch.id)"
-                                                :class="{ collapsed: !isBranchOpen(branch.id) }"
-                                                :aria-expanded="isBranchOpen(branch.id)"
-                                                :aria-controls="`branch-collapse-${branch.id}`"
-                                            >
-                                                <span class="branch-name">
-                                                    {{ branch.name[locale] || branch.name }}
-                                                </span>
-                                            </button>
-                                        </h3>
-                                        <div
-                                            :id="`branch-collapse-${branch.id}`"
-                                            class="accordion-collapse collapse"
-                                            :class="{ show: isBranchOpen(branch.id) }"
-                                            :aria-labelledby="`branch-heading-${branch.id}`"
-                                            data-bs-parent="#branchesAccordion"
-                                        >
-                                            <div class="accordion-body">
-                                                <div class="branch-info">
-                                                    <p v-if="branch.city" class="mb-4 d-flex align-items-center">
-                                                        <span class="branch-icon-wrapper me-3">
-                                                            <i class="fa-regular fa-city"></i>
-                                                        </span>
-                                                        <span>
-                                                            <strong>{{ trans("City") }}: </strong> {{ branch.city[locale] || branch.city }}
-                                                        </span>
-                                                    </p>
-                                                    <p v-if="branch.address" class="mb-4 d-flex align-items-center">
-                                                        <span class="branch-icon-wrapper me-3">
-                                                            <i class="fa-regular fa-location-dot"></i>
-                                                        </span>
-                                                        <span>
-                                                            <strong>{{ trans("Address") }}: </strong> {{ branch.address[locale] || branch.address }}
-                                                        </span>
-                                                    </p>
-                                                    <p v-if="branch.phone" class="mb-0 d-flex align-items-center">
-                                                        <span class="branch-icon-wrapper me-3">
-                                                            <i class="fa-regular fa-phone"></i>
-                                                        </span>
-                                                        <span>
-                                                            <strong>{{ trans("Phone") }}: </strong>
-                                                            <a :href="'tel:' + (branch.phone[locale] || branch.phone)">
-                                                                {{ branch.phone[locale] || branch.phone }}
-                                                            </a>
-                                                        </span>
-                                                    </p>
-                                                </div>
-                                                <div class="mt-4">
-                                                    <button
-                                                        type="button"
-                                                        class="rr-btn"
-                                                        style="gap:0"
-                                                        @click="openComplaintModal(branch)"
-                                                    >
-                                                        <i class="fa-solid fa-exclamation-triangle me-2"></i>
-                                                        {{ trans("Submit a complaint on branch") }}
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                            <div v-if="branchesWithCoords && branchesWithCoords.length > 0">
+                                <div class="contact-us__map-shell">
+                                    <div ref="mapEl" class="contact-us__map"></div>
                                 </div>
+
+<!--                                <div class="contact-us__branches-compact">-->
+<!--                                    <div-->
+<!--                                        v-for="branch in branches"-->
+<!--                                        :key="branch.id"-->
+<!--                                        class="contact-us__branch-row"-->
+<!--                                    >-->
+<!--                                        <div class="contact-us__branch-main">-->
+<!--                                            <div class="branch-name">-->
+<!--                                                {{ branch.name?.[locale] || branch.name }}-->
+<!--                                            </div>-->
+<!--                                            <div class="branch-meta text-muted">-->
+<!--                                                <span v-if="branch.city">{{ branch.city?.[locale] || branch.city }}</span>-->
+<!--                                                <span v-if="branch.phone">-->
+<!--                                                    <span class="mx-2">•</span>-->
+<!--                                                    <a :href="'tel:' + (branch.phone?.[locale] || branch.phone)">-->
+<!--                                                        {{ branch.phone?.[locale] || branch.phone }}-->
+<!--                                                    </a>-->
+<!--                                                </span>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+
+<!--                                        <div class="contact-us__branch-actions">-->
+<!--                                            <button-->
+<!--                                                v-if="hasValidCoords(branch)"-->
+<!--                                                type="button"-->
+<!--                                                class="rr-btn rr-btn-secondary rr-btn-sm"-->
+<!--                                                @click="focusBranchOnMap(branch)"-->
+<!--                                            >-->
+<!--                                                <i class="fa-solid fa-location-crosshairs me-2"></i>{{ trans('Show on map') }}-->
+<!--                                            </button>-->
+
+<!--                                            <a-->
+<!--                                                v-if="hasValidCoords(branch)"-->
+<!--                                                class="rr-btn rr-btn-secondary rr-btn-sm"-->
+<!--                                                :href="getOpenStreetMapLink(branch)"-->
+<!--                                                target="_blank"-->
+<!--                                                rel="noopener"-->
+<!--                                            >-->
+<!--                                                <i class="fa-brands fa-openstreetmap me-2"></i>{{ trans('OpenStreetMap') }}-->
+<!--                                            </a>-->
+
+<!--                                            <button-->
+<!--                                                type="button"-->
+<!--                                                class="rr-btn rr-btn-sm"-->
+<!--                                                @click="openComplaintModal(branch)"-->
+<!--                                            >-->
+<!--                                                <i class="fa-solid fa-exclamation-triangle me-2"></i>{{ trans("Complaint") }}-->
+<!--                                            </button>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
                             </div>
                             <div v-else class="text-muted">
-                                <p>{{ trans("No branches available") }}</p>
+                                <p>{{ trans("No branches with coordinates available") }}</p>
                             </div>
                         </div>
+
+                    </div>
+
 
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Complaint Modal -->
-    <div
-        v-if="showComplaintModal"
-        class="modal-overlay"
-        @click.self="closeComplaintModal"
-        @keydown.esc="closeComplaintModal"
-    >
-        <div class="modal-content" @click.stop>
-            <div class="modal-header">
-                <h5 class="modal-title">
-                    <i class="fa-solid fa-exclamation-triangle me-2"></i>
-                    {{ trans("Submit a complaint on branch") }}
-                </h5>
-                <button type="button" class="btn-close" @click="closeComplaintModal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <form @submit.prevent="handleComplaintSubmit" class="contact-us__form">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="contact-us__input">
-                                <label :for="'complaint-branch'" class="form-label">
-                                    {{ trans("Branch") }} <span class="text-danger">*</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    :value="selectedBranch ? (selectedBranch.name[locale] || selectedBranch.name) : ''"
-                                    disabled
-                                >
-                                <input type="hidden" v-model="complaintForm.branch_id">
+        <!-- FAQs on contact page -->
+        <FaqSection :faqs="faqs"/>
+
+        <!-- Complaint Modal -->
+        <div
+            v-if="showComplaintModal"
+            class="modal-overlay"
+            @click.self="closeComplaintModal"
+            @keydown.esc="closeComplaintModal"
+        >
+            <div class="modal-content" @click.stop>
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-exclamation-triangle me-2"></i>
+                        {{ trans("Submit a complaint on branch") }}
+                    </h5>
+                    <button type="button" class="btn-close" @click="closeComplaintModal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form @submit.prevent="handleComplaintSubmit" class="contact-us__form">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="contact-us__input">
+                                    <label :for="'complaint-branch'" class="form-label">
+                                        {{ trans("Branch") }} <span class="text-danger">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        :value="selectedBranch ? (selectedBranch.name[locale] || selectedBranch.name) : ''"
+                                        disabled
+                                    >
+                                    <input type="hidden" v-model="complaintForm.branch_id">
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="col-md-6">
-                            <div class="contact-us__input">
-                                <label :for="'complaint-name'" class="form-label">
-                                    {{ trans("Name") }} <span class="text-danger">*</span>
-                                </label>
-                                <input
-                                    v-model="complaintForm.name"
-                                    type="text"
-                                    :placeholder="trans('Name')"
-                                    :class="{ 'error': complaintForm.errors.name }"
-                                    :disabled="complaintForm.processing"
-                                    required
-                                >
-                                <div v-if="complaintForm.errors.name" class="text-danger mt-1 small">
-                                    {{ complaintForm.errors.name }}
+                            <div class="col-md-6">
+                                <div class="contact-us__input">
+                                    <label :for="'complaint-name'" class="form-label">
+                                        {{ trans("Name") }} <span class="text-danger">*</span>
+                                    </label>
+                                    <input
+                                        v-model="complaintForm.name"
+                                        type="text"
+                                        :placeholder="trans('Name')"
+                                        :class="{ 'error': complaintForm.errors.name }"
+                                        :disabled="complaintForm.processing"
+                                        required
+                                    >
+                                    <div v-if="complaintForm.errors.name" class="text-danger mt-1 small">
+                                        {{ complaintForm.errors.name }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="contact-us__input">
+                                    <label :for="'complaint-mobile'" class="form-label">
+                                        {{ trans("Phone") }} <span class="text-danger">*</span>
+                                    </label>
+                                    <input
+                                        v-model="complaintForm.mobile"
+                                        type="text"
+                                        :placeholder="trans('Phone')"
+                                        :class="{ 'error': complaintForm.errors.mobile }"
+                                        :disabled="complaintForm.processing"
+                                        required
+                                    >
+                                    <div v-if="complaintForm.errors.mobile" class="text-danger mt-1 small">
+                                        {{ complaintForm.errors.mobile }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="contact-us__textarea">
+                                    <label :for="'complaint-description'" class="form-label">
+                                        {{ trans("Description") }} <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea
+                                        v-model="complaintForm.description"
+                                        rows="5"
+                                        :placeholder="trans('Please describe your complaint')"
+                                        :class="{ 'error': complaintForm.errors.description }"
+                                        :disabled="complaintForm.processing"
+                                        required
+                                    ></textarea>
+                                    <div v-if="complaintForm.errors.description" class="text-danger mt-1 small">
+                                        {{ complaintForm.errors.description }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12" v-if="complaintSuccess">
+                                <div class="alert alert-success mb-3">
+                                    {{
+                                        trans("Thank you for submitting your complaint! We will review it and get back to you soon.")
+                                    }}
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-md-6">
-                            <div class="contact-us__input">
-                                <label :for="'complaint-mobile'" class="form-label">
-                                    {{ trans("Phone") }} <span class="text-danger">*</span>
-                                </label>
-                                <input
-                                    v-model="complaintForm.mobile"
-                                    type="text"
-                                    :placeholder="trans('Phone')"
-                                    :class="{ 'error': complaintForm.errors.mobile }"
-                                    :disabled="complaintForm.processing"
-                                    required
-                                >
-                                <div v-if="complaintForm.errors.mobile" class="text-danger mt-1 small">
-                                    {{ complaintForm.errors.mobile }}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12">
-                            <div class="contact-us__textarea">
-                                <label :for="'complaint-description'" class="form-label">
-                                    {{ trans("Description") }} <span class="text-danger">*</span>
-                                </label>
-                                <textarea
-                                    v-model="complaintForm.description"
-                                    rows="5"
-                                    :placeholder="trans('Please describe your complaint')"
-                                    :class="{ 'error': complaintForm.errors.description }"
-                                    :disabled="complaintForm.processing"
-                                    required
-                                ></textarea>
-                                <div v-if="complaintForm.errors.description" class="text-danger mt-1 small">
-                                    {{ complaintForm.errors.description }}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12" v-if="complaintSuccess">
-                            <div class="alert alert-success mb-3">
-                                {{ trans("Thank you for submitting your complaint! We will review it and get back to you soon.") }}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal-footer">
-                        <button
-                            type="button"
-                            class="rr-btn rr-btn-secondary"
-                            @click="closeComplaintModal"
-                            :disabled="complaintForm.processing"
-                        >
-                            {{ trans("Cancel") }}
-                        </button>
-                        <button
-                            type="submit"
-                            class="rr-btn"
-                            :disabled="complaintForm.processing"
-                            :class="{ 'opacity-50': complaintForm.processing }"
-                        >
+                        <div class="modal-footer">
+                            <button
+                                type="button"
+                                class="rr-btn rr-btn-secondary"
+                                @click="closeComplaintModal"
+                                :disabled="complaintForm.processing"
+                            >
+                                {{ trans("Cancel") }}
+                            </button>
+                            <button
+                                type="submit"
+                                class="rr-btn"
+                                :disabled="complaintForm.processing"
+                                :class="{ 'opacity-50': complaintForm.processing }"
+                            >
                             <span v-if="complaintForm.processing">
                                 <i class="fa-solid fa-spinner fa-spin me-2"></i>{{ trans("Submitting...") }}
                             </span>
-                            <span v-else>
+                                <span v-else>
                                 <i class="fa-solid fa-paper-plane me-2"></i>{{ trans("Submit Complaint") }}
                             </span>
-                        </button>
-                    </div>
-                </form>
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
     </app-layout>
 </template>
 
 <script setup>
-import {computed, onMounted, nextTick, ref} from 'vue'
-import {usePage, useForm, router, Head} from '@inertiajs/vue3'
+import {computed, onMounted, onBeforeUnmount, ref, nextTick} from 'vue'
+import {usePage, useForm, Head} from '@inertiajs/vue3'
+import FaqSection from '@/Components/FaqSection.vue'
+import 'leaflet/dist/leaflet.css'
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png'
+import markerIcon from 'leaflet/dist/images/marker-icon.png'
+import markerShadow from 'leaflet/dist/images/marker-shadow.png'
 
 const page = usePage()
 const trans = (key) => page.props.translations[key] || key;
@@ -387,8 +382,142 @@ const seo = computed(() => page.props.seo)
 const asset_path = computed(() => page.props.asset_path || '')
 const locale = computed(() => page.props.locale || 'en')
 const branches = computed(() => page.props.branches || [])
-const openBranchId = ref(null)
+const faqs = computed(() => page.props.faqs || [])
 const submitSuccess = ref(false)
+
+// Branch Locator Map (OpenStreetMap via Leaflet)
+const mapEl = ref(null)
+const osmMap = ref(null)
+const osmMarkers = ref(new Map())
+const isMapReady = ref(false)
+const leafletLib = ref(null)
+
+const hasValidCoords = (b) => {
+    const lat = Number(b?.lat)
+    const lng = Number(b?.lng)
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false
+    // Treat (0,0) as invalid: common placeholder/bad data that pulls the map off Syria.
+    if (lat === 0 && lng === 0) return false
+    return Math.abs(lat) <= 90 && Math.abs(lng) <= 180
+}
+
+const branchesWithCoords = computed(() => (branches.value || []).filter((b) => hasValidCoords(b)))
+
+const getBranchTitle = (b) => {
+    const name = b?.name ? (b.name[locale.value] || b.name) : ''
+    const city = b?.city ? (b.city[locale.value] || b.city) : ''
+    return [name, city].map((x) => String(x || '').trim()).filter(Boolean).join(' — ')
+}
+
+const getOpenStreetMapLink = (b) => {
+    const lat = Number(b?.lat)
+    const lng = Number(b?.lng)
+    return `https://www.openstreetmap.org/?mlat=${encodeURIComponent(lat)}&mlon=${encodeURIComponent(lng)}#map=18/${encodeURIComponent(lat)}/${encodeURIComponent(lng)}`
+}
+
+const getBranchPopupHtml = (b) => {
+    const name = b?.name ? (b.name[locale.value] || b.name) : ''
+    const city = b?.city ? (b.city[locale.value] || b.city) : ''
+    const address = b?.address ? (b.address[locale.value] || b.address) : ''
+    const phone = b?.phone ? (b.phone[locale.value] || b.phone) : ''
+    const lat = Number(b?.lat)
+    const lng = Number(b?.lng)
+
+    const safe = (x) => String(x || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))
+
+    const parts = []
+    if (name) parts.push(`<div style="font-weight:700;margin-bottom:6px;">${safe(name)}</div>`)
+    if (city) parts.push(`<div style="margin-bottom:4px;"><strong>${safe(trans('City'))}:</strong> ${safe(city)}</div>`)
+    if (address) parts.push(`<div style="margin-bottom:4px;"><strong>${safe(trans('Address'))}:</strong> ${safe(address)}</div>`)
+    if (phone) parts.push(`<div style="margin-bottom:8px;"><strong>${safe(trans('Phone'))}:</strong> <a href="tel:${safe(phone)}">${safe(phone)}</a></div>`)
+
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+        const url = getOpenStreetMapLink(b)
+        parts.push(`<div><a target="_blank" rel="noopener" href="${safe(url)}">${safe(trans('Open in OpenStreetMap'))}</a></div>`)
+    }
+
+    return `<div style="min-width:240px;max-width:320px;">${parts.join('')}</div>`
+}
+
+const initBranchMap = async () => {
+    if (typeof window === 'undefined') return
+    if (!mapEl.value) return
+    if (osmMap.value) return
+
+    if (!leafletLib.value) {
+        const leaflet = await import('leaflet')
+        leafletLib.value = leaflet?.default || leaflet
+    }
+    const L = leafletLib.value
+
+    // Fix Leaflet default marker icons under Vite
+    delete L.Icon.Default.prototype._getIconUrl
+    L.Icon.Default.mergeOptions({
+        iconRetinaUrl: markerIcon2x,
+        iconUrl: markerIcon,
+        shadowUrl: markerShadow,
+    })
+
+    // Focus on Syria by default
+    // Approx bounding box for Syria (southWest -> northEast)
+    const syriaBounds = L.latLngBounds([32.0, 35.7], [37.35, 42.4])
+    const defaultCenter = [34.8021, 38.9968]
+
+    osmMap.value = L.map(mapEl.value, {
+        zoomControl: true,
+        attributionControl: true,
+        // Keep the map focused around Syria (prevents drifting too far away)
+        maxBounds: syriaBounds,
+        maxBoundsViscosity: 1.0,
+    }).setView(defaultCenter, 7)
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 7,
+        attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(osmMap.value)
+
+    osmMarkers.value = new Map()
+    const bounds = []
+
+    for (const b of branchesWithCoords.value || []) {
+        if (!hasValidCoords(b)) continue
+        const lat = Number(b.lat)
+        const lng = Number(b.lng)
+        const marker = L.marker([lat, lng], { title: getBranchTitle(b) }).addTo(osmMap.value)
+        marker.bindPopup(getBranchPopupHtml(b), { maxWidth: 360 })
+        osmMarkers.value.set(b.id, marker)
+        bounds.push([lat, lng])
+    }
+
+    if (bounds.length) {
+        // Only zoom to markers if they're in Syria; otherwise keep Syria focus.
+        const allInSyria = bounds.every(([lat, lng]) => syriaBounds.contains([lat, lng]))
+        if (allInSyria) {
+            osmMap.value.fitBounds(bounds, { padding: [40, 40] })
+        } else {
+            osmMap.value.fitBounds(syriaBounds, { padding: [20, 20] })
+        }
+    } else {
+        // If no branch coords are provided yet, zoom to Syria.
+        osmMap.value.fitBounds(syriaBounds, { padding: [20, 20] })
+    }
+
+    isMapReady.value = true
+    setTimeout(() => osmMap.value?.invalidateSize(), 0)
+}
+
+const focusBranchOnMap = (branch) => {
+    if (!isMapReady.value) return
+    if (!branch || !hasValidCoords(branch)) return
+
+    const marker = osmMarkers.value.get(branch.id)
+    if (!marker || !osmMap.value) return
+
+    const lat = Number(branch.lat)
+    const lng = Number(branch.lng)
+    osmMap.value.setView([lat, lng], Math.max(osmMap.value.getZoom() || 0, 15), { animate: true })
+    marker.openPopup()
+}
 
 const contactForm = useForm({
     name: '',
@@ -561,22 +690,21 @@ const handleComplaintSubmit = (e) => {
     return false;
 }
 
-// Branch accordion helpers
-const toggleBranch = (id) => {
-    openBranchId.value = openBranchId.value === id ? null : id
-}
-
-const isBranchOpen = (id) => {
-    return openBranchId.value === id
-}
-
 onMounted(() => {
     nextTick(() => {
-        // Open first branch by default if available
-        if (branches.value && branches.value.length > 0) {
-            openBranchId.value = branches.value[0].id
-        }
+        initBranchMap().catch((e) => console.warn('OpenStreetMap init failed:', e))
     })
+})
+
+onBeforeUnmount(() => {
+    try {
+        osmMap.value?.remove()
+    } catch (e) {
+        // ignore
+    }
+    osmMap.value = null
+    osmMarkers.value = new Map()
+    isMapReady.value = false
 })
 
 </script>
@@ -595,6 +723,49 @@ export default {
 </script>
 
 <style scoped>
+
+.page-banner {
+    position: relative;
+    height: 400px !important;
+
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-attachment: fixed;
+}
+
+.breadcrumb__area {
+    position: relative;
+    height: 400px !important;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.breadcrumb__area .container {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.breadcrumb__area .banner-home__middel-shape {
+    position: relative;
+    z-index: 2;
+}
+
 /* Add styles specific to the Index page here */
 .rr-btn:disabled {
     opacity: 0.6;
@@ -619,7 +790,7 @@ textarea.error {
 
 
 .contact-us__branch-item {
-    padding: 5px;
+    padding: 2px;
 
 }
 
@@ -627,6 +798,56 @@ textarea.error {
     color: #cc4444;
     font-size: 18px;
     font-weight: 600;
+}
+
+.contact-us__map-shell {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.contact-us__map {
+    width: 100%;
+    height: 500px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #f5f5f5;
+}
+
+.contact-us__branches-compact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-us__branch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+}
+
+.contact-us__branch-main .branch-name {
+    color: #cc4444;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.contact-us__branch-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.rr-btn.rr-btn-sm {
+    padding: 10px 14px;
+    font-size: 13px;
 }
 
 .contact-us__branch-item .branch-info {
