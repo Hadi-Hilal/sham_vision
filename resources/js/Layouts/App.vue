@@ -85,7 +85,7 @@
                                             </li>
 
 
-                                            <li class="has-dropdown" :class="{ active: isActive('services.index') }">
+                                            <li class="has-dropdown" :class="{ active: isActive('services.index') || isActive('services.show') }">
                                                 <Link
                                                     :href="route('services.index')"
                                                     class="main-nav-link"
@@ -149,13 +149,14 @@
                                             <!--                                                    </li>-->
                                             <!--                                                </ul>-->
                                             <!--                                            </li>-->
-                                            <!--                                            <li :class="{ active: isActive('blogs') }">-->
-                                            <!--                                                <Link-->
-
-                                            <!--                                                    :href="route('blogs.index')">-->
-                                            <!--                                                    {{ trans("Blogs") }}-->
-                                            <!--                                                </Link>-->
-                                            <!--                                            </li>-->
+<!--                                            <li :class="{ active: isActive('blogs.index') || isActive('blogs.show') }">-->
+<!--                                                <Link-->
+<!--                                                    :href="route('blogs.index')"-->
+<!--                                                    class="main-nav-link"-->
+<!--                                                >-->
+<!--                                                    {{ trans("Blogs") }}-->
+<!--                                                </Link>-->
+<!--                                            </li>-->
 
 
                                             <li :class="{ active: isActive('our-clients') }">
@@ -400,7 +401,7 @@
                 <div class="container">
                     <div class="footer__bottom">
                         <div class="footer__copyright">
-                            <p>{{ trans('All rights are reserved') }} 2025 © <strong
+                            <p>{{ trans('All rights are reserved') }} 2026 © <strong
                                 style="color: #cc4444">{{ seo.website_name }}</strong></p>
                         </div>
 
@@ -728,12 +729,12 @@ body {
     transition: all linear 0.2s;
 }
 
-.s-soft a:first-child {
-    border-radius: 0 5px 0 0;
+[dir='rtl'] .s-soft a {
+    border-radius: 8px 0 0 8px;
 }
 
-.s-soft a:last-child {
-    border-radius: 0 0 5px 0;
+[dir='ltr'] .s-soft a {
+    border-radius: 0 8px 8px 0;
 }
 
 .s-item {
@@ -762,16 +763,20 @@ body {
 }
 
 
+/* Official Facebook Navy Blue */
 .bg-facebook {
-    background-color: #3b5999;
+    background-color: #1877F2;
 }
 
+/* Official Telegram Sky Blue */
 .bg-telegram {
-    background-color: #0088CC;
+    background-color: #24A1DE;
 }
 
+/* Official Instagram Gradient */
+/* Note: Since Instagram uses a gradient, a linear-gradient is more authentic */
 .bg-instagram {
-    background-color: #c32aa3;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
 }
 
 .submenu.columns {
@@ -909,6 +914,8 @@ html[dir='rtl'] .main-menu li > .main-nav-link::before {
 
 .main-menu li.active > .main-nav-link::before {
     opacity: 1;
+    -webkit-animation: flicker-3 2.5s linear infinite both;
+    animation: flicker-3 2.5s linear infinite both;
 }
 
 .partners-menu-cards {

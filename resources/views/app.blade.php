@@ -1,3 +1,8 @@
+<!---
+Site: Sham Vision
+Created At: 01-01-2026
+Developed By: Hadi Hilal
+--->
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" dir="{{app()->getLocale() == 'ar' ? 'rtl' :'ltr'}}">
 <head>
@@ -351,7 +356,7 @@
 <body>
 @inertia
 <div id="shambot-launcher-wrap" aria-label="ShamBot launcher">
-    <div id="shambot-launcher-hint">{{ __('chat.launcher.ask_me') }}</div>
+    <div id="shambot-launcher-hint" class="fade-in">{{ __('chat.launcher.ask_me') }}</div>
     <div id="shambot-launcher" aria-label="Open chat">
         <img src="{{ asset('images/chatbot.png') }}" alt="ShamBot">
     </div>

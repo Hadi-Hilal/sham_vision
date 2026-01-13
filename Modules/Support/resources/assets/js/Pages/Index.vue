@@ -424,19 +424,40 @@ const getBranchPopupHtml = (b) => {
     const lng = Number(b?.lng)
 
     const safe = (x) => String(x || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))
+    const toWhatsAppNumber = (raw) => {
+        // wa.me requires an international number WITHOUT "+" and without spaces/dashes.
+        // Keep digits only; if it starts with 00 -> drop it.
+        let s = String(raw || '').trim()
+        if (!s) return ''
+        s = s.replace(/[^\d+]/g, '')
+        if (s.startsWith('00')) s = s.slice(2)
+        if (s.startsWith('+')) s = s.slice(1)
+        s = s.replace(/\D/g, '')
+        return s
+    }
+    const waNumber = toWhatsAppNumber(phone)
+    const waUrl = waNumber ? `https://wa.me/${encodeURIComponent(waNumber)}` : ''
 
     const parts = []
     if (name) parts.push(`<div style="font-weight:700;margin-bottom:6px;">${safe(name)}</div>`)
     if (city) parts.push(`<div style="margin-bottom:4px;"><strong>${safe(trans('City'))}:</strong> ${safe(city)}</div>`)
     if (address) parts.push(`<div style="margin-bottom:4px;"><strong>${safe(trans('Address'))}:</strong> ${safe(address)}</div>`)
-    if (phone) parts.push(`<div style="margin-bottom:8px;"><strong>${safe(trans('Phone'))}:</strong> <a href="tel:${safe(phone)}">${safe(phone)}</a></div>`)
+    if (phone) {
+        if (waUrl) {
+            parts.push(
+                `<div style="margin-bottom:8px;"><strong>${safe(trans('WhatsApp'))}:</strong> <a target="_blank" rel="noopener" href="${safe(waUrl)}">${safe(phone)}</a></div>`
+            )
+        } else {
+            parts.push(`<div style="margin-bottom:8px;"><strong>${safe(trans('Phone'))}:</strong> ${safe(phone)}</div>`)
+        }
+    }
 
     if (Number.isFinite(lat) && Number.isFinite(lng)) {
         const url = getOpenStreetMapLink(b)
         parts.push(`<div><a target="_blank" rel="noopener" href="${safe(url)}">${safe(trans('Open in OpenStreetMap'))}</a></div>`)
     }
 
-    return `<div style="min-width:240px;max-width:320px;">${parts.join('')}</div>`
+    return `<div style="min-width:320px;max-width:520px;">${parts.join('')}</div>`
 }
 
 const initBranchMap = async () => {
@@ -472,7 +493,7 @@ const initBranchMap = async () => {
     }).setView(defaultCenter, 7)
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 7,
+      //  maxZoom: 5,
         attribution: '&copy; OpenStreetMap contributors',
     }).addTo(osmMap.value)
 
@@ -484,7 +505,7 @@ const initBranchMap = async () => {
         const lat = Number(b.lat)
         const lng = Number(b.lng)
         const marker = L.marker([lat, lng], { title: getBranchTitle(b) }).addTo(osmMap.value)
-        marker.bindPopup(getBranchPopupHtml(b), { maxWidth: 360 })
+        marker.bindPopup(getBranchPopupHtml(b), { maxWidth: 520, minWidth: 320 })
         osmMarkers.value.set(b.id, marker)
         bounds.push([lat, lng])
     }
@@ -515,7 +536,7 @@ const focusBranchOnMap = (branch) => {
 
     const lat = Number(branch.lat)
     const lng = Number(branch.lng)
-    osmMap.value.setView([lat, lng], Math.max(osmMap.value.getZoom() || 0, 15), { animate: true })
+    osmMap.value.setView([lat, lng], Math.max(osmMap.value.getZoom() || 0, 12), { animate: true })
     marker.openPopup()
 }
 
@@ -737,10 +758,6 @@ export default {
     background-attachment: fixed;
 }
 
-.breadcrumb__area {
-    position: relative;
-    height: 400px !important;
-}
 
 .banner-overlay {
     position: absolute;
@@ -812,6 +829,27 @@ textarea.error {
     overflow: hidden;
     border: 1px solid rgba(0, 0, 0, 0.08);
     background: #f5f5f5;
+}
+
+.contact-us__map :deep(.leaflet-popup-content) {
+    margin: 14px 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    min-width: 320px;
+}
+
+.contact-us__map :deep(.leaflet-popup-content-wrapper) {
+    border-radius: 14px;
+}
+
+.contact-us__map :deep(.leaflet-popup-content a) {
+    color: #cc4444;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.contact-us__map :deep(.leaflet-popup-content a:hover) {
+    text-decoration: underline;
 }
 
 .contact-us__branches-compact {

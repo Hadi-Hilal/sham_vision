@@ -78,7 +78,7 @@
                     <div
                         v-for="(client, index) in clients"
                         :key="client.id || index"
-                        class="col-xl-3 col-lg-4 col-md-6"
+                        class="col-sm-6 col-md-4"
                     >
                         <div
                             class="client-card service-card-data wow fadeInUp animated"
@@ -192,6 +192,23 @@ export default {
 
 <style scoped>
 
+/* Reduce breadcrumb height */
+.breadcrumb__area.breadcrumb-space {
+    padding: 80px 0 60px !important;
+}
+
+@media (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px) {
+    .breadcrumb__area.breadcrumb-space {
+        padding: 100px 0 50px !important;
+    }
+}
+
+@media (max-width: 575px) {
+    .breadcrumb__area.breadcrumb-space {
+        padding: 100px 0 50px !important;
+    }
+}
+
 .banner-overlay {
     position: absolute;
     top: 0;
@@ -290,10 +307,9 @@ export default {
 }
 
 .client-card__logo {
+
     max-width: 100%;
-    max-height: 70px;
     object-fit: contain;
-    filter: grayscale(10%);
     transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
     opacity: 0.95;
 }
@@ -329,7 +345,10 @@ export default {
     margin-right: 5px;
     color: #ffb347;
 }
-
+.service-card-inner{
+    width: 100%;
+    height: 200px;
+}
 
 </style>
 

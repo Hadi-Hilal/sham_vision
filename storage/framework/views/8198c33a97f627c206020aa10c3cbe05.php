@@ -30,10 +30,10 @@ unset($__defined_vars); ?>
 <div class="card">
 
     <div class="card-header border-0 pt-6">
-        <?php if($search || $title): ?>
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($search || $title): ?>
 
         <div class="card-title">
-            <?php if($search): ?>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($search): ?>
                 <div class="d-flex align-items-center position-relative my-1">
                     <i class="ki-duotone ki-magnifier fs-3 position-absolute ms-5">
                         <span class="path1"></span>
@@ -43,15 +43,15 @@ unset($__defined_vars); ?>
                            class="form-control form-control-solid w-250px ps-12"
                            placeholder="<?php echo e(__($search)); ?>"/>
                 </div>
-            <?php endif; ?>
-            <?php if($title): ?>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($title): ?>
                 <h2><?php echo e($title); ?></h2>
-            <?php endif; ?>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
         </div>
         <?php elseif(!$search && !$title && $formUrl): ?>
             <div></div>
-          <?php endif; ?>
-        <?php if($formUrl): ?>
+          <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($formUrl): ?>
             <div class="card-toolbar">
 
                 <div class="d-flex justify-content-end" data-kt-comp-table-toolbar="base"></div>
@@ -68,14 +68,14 @@ unset($__defined_vars); ?>
                 </div>
 
             </div>
-        <?php endif; ?>
+        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
     </div>
 
-    <?php if($formUrl): ?>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($formUrl): ?>
         <form method="post" id="delete_all" action="<?php echo e($formUrl); ?>">
             <?php echo csrf_field(); ?>
             <?php echo method_field('DELETE'); ?>
-            <?php endif; ?>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
             <div class="card-body">
                 <table class="table align-middle table-row-dashed fs-6 gy-5 <?php echo e($class ?? null); ?>"
@@ -84,20 +84,20 @@ unset($__defined_vars); ?>
 
                 </table>
             </div>
-            <?php if($formUrl): ?>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($formUrl): ?>
         </form>
-    <?php endif; ?>
-    <?php if(isset($model) && $model instanceof \Illuminate\Pagination\LengthAwarePaginator): ?>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(isset($model) && $model instanceof \Illuminate\Pagination\LengthAwarePaginator): ?>
 
         <div class="card-footer">
             <?php echo $model->withQueryString()->links(); ?>
 
         </div>
-    <?php endif; ?>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 </div>
 
 
-<?php if($dataTable): ?>
+<?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($dataTable): ?>
     <?php $__env->startPush('scripts'); ?>
         <script>
             $(document).ready(function () {
@@ -182,5 +182,5 @@ unset($__defined_vars); ?>
         </script>
 
     <?php $__env->stopPush(); ?>
-<?php endif; ?>
+<?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 <?php /**PATH D:\websites\sham_vision\resources\views/components/admin/table.blade.php ENDPATH**/ ?>

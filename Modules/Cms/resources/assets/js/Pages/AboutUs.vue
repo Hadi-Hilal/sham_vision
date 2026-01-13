@@ -44,8 +44,8 @@
                 <div class="row">
                     <div class="col-xl-6 col-lg-6">
                         <div class="latest-about2__content">
-                            <h6 class="latest-about2__content-subtitle">{{ trans('About Us') }}</h6>
-                            <h2 class="latest-about2__content-title">
+                            <h6 class="latest-about2__content-subtitle wow fadeInLeft animated" data-wow-delay=".2s">{{ trans('About Us') }}</h6>
+                            <h2 class="latest-about2__content-titlewow fadeInRight animated" data-wow-delay=".4s">
                                 {{ trans('More than 12 years of experience in the field') }}</h2>
                             <div class="latest-about2__content-description">
                                 <p>
@@ -59,7 +59,7 @@
                     <div class="col-lg-6 mt-3">
                         <div class="latest-about2__media">
                             <div class="latest-about2__media-img1 mt-10">
-                                <img :src="storage_path  + settings.about_us_img1" class="img-fluid"
+                                <img :src="storage_path  + settings.about_us_img1" class="img-fluid wow fadeInLeft animated" data-wow-delay=".2s"
                                      alt="img not found">
                             </div>
                         </div>
@@ -114,7 +114,7 @@
                 <div class="row justify-content-center">
                     <div class="col-xl-10 col-lg-11">
                         <div class="text-center mb-40">
-                            <h2 class="latest-about2__content-title">
+                            <h2 class="latest-about2__content-title wow fadeIn animated" data-wow-delay=".2s">
                                 {{ trans('Our Values') }}
                             </h2>
                         </div>

@@ -32,7 +32,7 @@ Author: Hadi Hilal
           integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
           crossorigin="anonymous" referrerpolicy="no-referrer"/>
     <!--end::Global Stylesheets Bundle-->
-    <?php if(app()->getLocale() === "ar"): ?>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(app()->getLocale() === "ar"): ?>
         <link href="<?php echo e(asset('admin/plugins/global/plugins.bundle.rtl.css')); ?>" rel="stylesheet" type="text/css"/>
         <link href="<?php echo e(asset('admin/css/style.bundle.rtl.css')); ?>" rel="stylesheet" type="text/css"/>
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,7 @@ Author: Hadi Hilal
     <?php else: ?>
         <link href="<?php echo e(asset('admin/plugins/global/plugins.bundle.css')); ?>" rel="stylesheet" type="text/css"/>
         <link href="<?php echo e(asset('admin/css/style.bundle.css')); ?>" rel="stylesheet" type="text/css"/>
-    <?php endif; ?>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
 
     <?php echo $__env->yieldContent('css'); ?>
@@ -509,16 +509,16 @@ Author: Hadi Hilal
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <script>
-    <?php if(session('success')): ?>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(session('success')): ?>
     toastr.success('<?php echo e(session('success')); ?>');
     <?php elseif(session('error')): ?>
     toastr.error('<?php echo e(session('error')); ?>');
-    <?php endif; ?>
-    <?php if($errors->any()): ?>
-    <?php $__currentLoopData = $errors->all(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $error): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($errors->any()): ?>
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $errors->all(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $error): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
     toastr.error('<?php echo e($error); ?>');
-    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-    <?php endif; ?>
+    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
     // Reusable function for making AJAX requests
     function makeAjaxRequest(url, method, data, dataType = "json", onSuccess) {

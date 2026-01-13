@@ -36,7 +36,7 @@ class ServiceController extends Controller {
                     }
                 }
             });
-            
+
             // Track search keyword
             if (!empty($search)) {
                 $keyword = SearchKeyword::firstOrNew(['keyword' => $search]);
@@ -226,6 +226,7 @@ class ServiceController extends Controller {
                     'id' => $service->id,
                     'title' => $service->title,
                     'slug' => $service->slug,
+                      'description' => $service->description,
                     'image_link' => $service->image_link,
                     'created_at' => $service->created_at->format('d M Y'),
                 ];

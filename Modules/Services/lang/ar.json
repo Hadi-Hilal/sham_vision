@@ -18,5 +18,7 @@
     "View All Services" : "عرض جميع الخدمات",
     "Related Services": "الخدمات ذات الصلة",
     "PREV SERVICE": "الخدمة السابقة",
-    "NEXT SERVICE": "الخدمة التالية"
+    "NEXT SERVICE": "الخدمة التالية",
+    "PREV": "السابق",
+    "NEXT": "التالي"
 }

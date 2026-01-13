@@ -33,3 +33,4 @@ class Faq extends Model
 
 
 
+

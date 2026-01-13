@@ -3,7 +3,9 @@
         <title>{{ getServiceTitle(service) }} | {{ seo.website_name }}</title>
     </Head>
     <app-layout>
-        <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg">
+        <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg"
+          :style="{ backgroundImage: `url(${service.image_link})` }"
+>
             <div class="container">
 
                 <div class="row align-items-center justify-content-center m-auto">
@@ -44,7 +46,7 @@
                     <div class="col-xl-12">
                         <div class="service-details">
                             <div class="service-details__card">
-                                <img :src="service.image_link" alt="" class="img-fluid" style="height: 350px" />
+
 
                                 <div class="service-details__body">
                                     <h2 class="service-details__title">
@@ -67,23 +69,42 @@
 
                             <div
                                 v-if="previousService || nextService"
-                                class="next-prev-post position-relative justify-content-between mt-60 mb-80 d-none d-md-flex"
+                                class="next-prev-post mt-60 mb-80 d-none "
+                                :class="{ 'rtl': locale === 'ar' }"
                             >
-                                <div class="line-border"></div>
-                                <div v-if="previousService" class="prev-post post-wrap">
-                                    <Link :href="getServiceUrl(previousService)" class="btn">
-                                        {{ trans("PREV SERVICE") }}
-                                    </Link>
-                                    <Link :href="getServiceUrl(previousService)" class="post-title d-block">
-                                        {{ getServiceTitle(previousService) }}
+                                <!-- LTR: NEXT on left, PREV on right -->
+                                <!-- RTL: PREV on left, NEXT on right -->
+                                <div v-if="nextService" class="next-post post-wrap">
+                                    <Link :href="getServiceUrl(nextService)" class="btn btn-next">
+                                        <span v-if="locale !== 'ar'" class="btn-text">{{ trans("NEXT") }}</span>
+                                        <span class="btn-icon-circle btn-icon-circle-next">
+                                            <svg v-if="locale === 'ar'" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M12.5 5L7.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M7.5 5L2.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <svg v-else width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M7.5 5L12.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M12.5 5L17.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                        <span v-if="locale === 'ar'" class="btn-text">{{ trans("NEXT") }}</span>
                                     </Link>
                                 </div>
-                                <div v-if="nextService" class="next-post post-wrap">
-                                    <Link :href="getServiceUrl(nextService)" class="btn">
-                                        {{ trans("NEXT SERVICE") }}
-                                    </Link>
-                                    <Link :href="getServiceUrl(nextService)" class="post-title d-block">
-                                        {{ getServiceTitle(nextService) }}
+                                <div v-if="previousService" class="prev-post post-wrap">
+                                    <Link :href="getServiceUrl(previousService)" class="btn btn-prev">
+                                        <span v-if="locale !== 'ar'" class="btn-icon-circle btn-icon-circle-prev">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M12.5 5L7.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M7.5 5L2.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                        <span class="btn-text">{{ trans("PREV") }}</span>
+                                        <span v-if="locale === 'ar'" class="btn-icon-circle btn-icon-circle-prev">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M7.5 5L12.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M12.5 5L17.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
                                     </Link>
                                 </div>
                             </div>
@@ -98,34 +119,9 @@
                             <div class="row">
                                 <div v-for="relatedService in relatedServices" :key="relatedService.id"
                                      class="col-md-4 mb-30">
-                                    <div class="latest-blog__item-slide service-card--compact">
-                                        <div class="latest-blog__item-media">
-                                            <Link :href="getServiceUrl(relatedService)">
-                                                <img :src="relatedService.image_link"
-                                                     :alt="getServiceTitle(relatedService)"
-                                                     class="img-fluid">
-                                            </Link>
-                                        </div>
-                                        <div class="latest-blog__item-text service-card">
-                                            <div class="latest-blog__item-text-meta d-flex justify-content-between align-items-center">
-                                                <span class="service-card__date">
-                                                    {{ relatedService.created_at }}
-                                                </span>
-                                            </div>
-                                            <div class="latest-blog__item-text-bottom">
-                                                <Link :href="getServiceUrl(relatedService)">
-                                                    <h4>{{ getServiceTitle(relatedService) }}</h4>
-                                                </Link>
-                                                <Link
-                                                    :href="getServiceUrl(relatedService)"
-                                                    class="readmore d-flex align-items-center service-card__readmore"
-                                                >
-                                                    {{ trans("Read More") }}
-                                                    <i :class="arrowIcon"></i>
-                                                </Link>
-                                            </div>
-                                        </div>
-                                    </div>
+                                          <div class="latest-blog__item-slide-inner">
+                                <ServiceCard :service="relatedService" variant="grid" />
+                            </div>
                                 </div>
                             </div>
                         </div>
@@ -141,15 +137,16 @@
 import {computed, ref} from 'vue'
 import {usePage, Link, router, Head} from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/App.vue'
+import ServiceCard from '@/Components/ServiceCard.vue'
 
 const page = usePage()
 const trans = (key) => page.props.translations[key] || key;
 const seo = computed(() => page.props.seo)
-const asset_path = computed(() => page.props.asset_path || '')
+
 const locale = computed(() => page.props.locale || 'en')
 const service = computed(() => page.props.service)
 const relatedServices = computed(() => page.props.relatedServices || [])
-const categories = computed(() => page.props.categories || [])
+
 const previousService = computed(() => page.props.previousService)
 const nextService = computed(() => page.props.nextService)
 
@@ -207,27 +204,14 @@ const getServiceDescription = (serviceItem) => {
     return ''
 }
 
-const getCategoryName = (category) => {
-    if (!category || !category.name) {
-        return ''
-    }
-    if (typeof category.name === 'string') {
-        return category.name
-    }
-    if (typeof category.name === 'object') {
-        return category.name[locale.value] ||
-            category.name['en'] ||
-            category.name[Object.keys(category.name)[0]] ||
-            ''
-    }
-    return ''
-}
+
 </script>
 
 <script>
 export default {
     components: {
-        AppLayout
+        AppLayout ,
+           ServiceCard
     }
 };
 </script>

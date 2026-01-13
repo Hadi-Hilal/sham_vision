@@ -32,28 +32,8 @@
                 <div class="row mb-minus-30">
                     <template v-if="services.data && services.data.length > 0">
                         <div v-for="service in services.data" :key="service.id" class="col-lg-4 col-md-6 mb-30">
-                            <div class="swiper-slide latest-blog__item-slide">
-                                <div class="latest-blog__item-slide-inner">
-                                    <div class="latest-blog__item-media">
-                                        <Link :href="getServiceUrl(service)">
-                                            <img :src="service.image_link" :alt="getServiceTitle(service)" class="img-fluid">
-                                        </Link>
-                                    </div>
-                                    <div class="latest-blog__item-text">
-                                        <div class="latest-blog__item-text-meta d-flex">
-
-                                        </div>
-
-                                        <div class="latest-blog__item-text-bottom">
-                                            <Link :href="getServiceUrl(service)">
-                                                <h4>{{ getServiceTitle(service) }}</h4>
-                                            </Link>
-                                            <Link :href="getServiceUrl(service)" class="readmore d-flex align-items-center">
-                                                {{ trans("Read More") }} <i :class="arrowIcon"></i>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="latest-blog__item-slide-inner">
+                                <ServiceCard :service="service" variant="grid" />
                             </div>
                         </div>
                     </template>
@@ -104,12 +84,11 @@ import {computed} from 'vue'
 import { usePage, Link, Head } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/App.vue'
 import PartnersBrand from '@/Components/PartnersBrand.vue'
+import ServiceCard from '@/Components/ServiceCard.vue'
 
 const page = usePage()
 const trans = (key) => page.props.translations[key] || key;
 const seo = computed(() => page.props.seo)
-const asset_path = computed(() => page.props.asset_path || '')
-const locale = computed(() => page.props.locale || 'en')
 // Do NOT mutate page.props.services; return a derived, immutable copy instead
 const services = computed(() => {
     const source = page.props.services || { data: [], links: [], last_page: 1 }
@@ -123,56 +102,15 @@ const services = computed(() => {
     }
 })
 
-// Helper function to safely get service URL
-const getServiceUrl = (service) => {
-    if (!service || !service.slug) {
-        return '#'
-    }
-    try {
-        return route('services.show', service.slug)
-    } catch (e) {
-        return '#'
-    }
-}
 
-// Helper function to get service title (handles translatable)
-const getServiceTitle = (service) => {
-    if (!service || !service.title) {
-        return ''
-    }
-    if (typeof service.title === 'string') {
-        return service.title
-    }
-    if (typeof service.title === 'object') {
-        return service.title[locale.value] || service.title['en'] || service.title[Object.keys(service.title)[0]] || ''
-    }
-    return ''
-}
 
-// Helper function to get category name (handles translatable)
-const getCategoryName = (category) => {
-    if (!category || !category.name) {
-        return ''
-    }
-    if (typeof category.name === 'string') {
-        return category.name
-    }
-    if (typeof category.name === 'object') {
-        return category.name[locale.value] || category.name['en'] || category.name[Object.keys(category.name)[0]] || ''
-    }
-    return ''
-}
-const arrowIcon = computed(() => {
-    return locale.value === 'ar'
-        ? 'fa-solid fa-arrow-left'
-        : 'fa-solid fa-arrow-right';
-});
 </script>
 
 <script>
 export default {
     components: {
-        AppLayout
+        AppLayout,
+        ServiceCard
     }
 };
 </script>

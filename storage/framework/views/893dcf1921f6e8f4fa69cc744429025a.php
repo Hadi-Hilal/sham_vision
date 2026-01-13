@@ -1,3 +1,8 @@
+<!---
+Site: Sham Vision
+Created At: 01-01-2026
+Developed By: Hadi Hilal
+--->
 <!DOCTYPE html>
 <html lang="<?php echo e(app()->getLocale()); ?>" dir="<?php echo e(app()->getLocale() == 'ar' ? 'rtl' :'ltr'); ?>">
 <head>
@@ -352,7 +357,7 @@
 <body>
 <?php if (!isset($__inertiaSsrDispatched)) { $__inertiaSsrDispatched = true; $__inertiaSsrResponse = app(\Inertia\Ssr\Gateway::class)->dispatch($page); }  if ($__inertiaSsrResponse) { echo $__inertiaSsrResponse->body; } else { ?><div id="app" data-page="<?php echo e(json_encode($page)); ?>"></div><?php } ?>
 <div id="shambot-launcher-wrap" aria-label="ShamBot launcher">
-    <div id="shambot-launcher-hint"><?php echo e(__('chat.launcher.ask_me')); ?></div>
+    <div id="shambot-launcher-hint" class="fade-in"><?php echo e(__('chat.launcher.ask_me')); ?></div>
     <div id="shambot-launcher" aria-label="Open chat">
         <img src="<?php echo e(asset('images/chatbot.png')); ?>" alt="ShamBot">
     </div>

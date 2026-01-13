@@ -143,24 +143,42 @@
                                 </div>
                             </div>
 
-                            <div v-if="previousPost || nextPost"
-                                 class="next-prev-post position-relative justify-content-between mt-60 mb-80 d-none d-md-flex">
-                                <div class="line-border"></div>
-                                <div v-if="previousPost" class="prev-post post-wrap">
-                                    <Link :href="route('blogs.show', previousPost.slug)" class="btn">
-                                        {{ trans("PREV POST") }}
-                                    </Link>
-                                    <Link :href="route('blogs.show', previousPost.slug)" class="post-title d-block">
-                                        {{ previousPost.title }}
+                            <div  v-if="previousPost || nextPost"
+                                 class="next-prev-post mt-60 mb-80 d-none "
+                                 :class="{ 'rtl': locale === 'ar' }">
+                                <!-- LTR: NEXT on left, PREV on right -->
+                                <!-- RTL: PREV on left, NEXT on right -->
+                                <div v-if="nextPost" class="next-post post-wrap">
+                                    <Link :href="route('blogs.show', nextPost.slug)" class="btn btn-next">
+                                        <span v-if="locale !== 'ar'" class="btn-text">{{ trans("NEXT") }}</span>
+                                        <span class="btn-icon-circle btn-icon-circle-next">
+                                            <svg v-if="locale === 'ar'" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M12.5 5L7.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M7.5 5L2.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <svg v-else width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M7.5 5L12.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M12.5 5L17.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                        <span v-if="locale === 'ar'" class="btn-text">{{ trans("NEXT") }}</span>
                                     </Link>
                                 </div>
-                                <div v-if="nextPost" class="next-post post-wrap">
-                                    <Link :href="route('blogs.show', nextPost.slug)" class="btn">{{
-                                            trans("NEXT POST")
-                                        }}
-                                    </Link>
-                                    <Link :href="route('blogs.show', nextPost.slug)" class="post-title d-block">
-                                        {{ nextPost.title }}
+                                <div v-if="previousPost" class="prev-post post-wrap">
+                                    <Link :href="route('blogs.show', previousPost.slug)" class="btn btn-prev">
+                                        <span v-if="locale !== 'ar'" class="btn-icon-circle btn-icon-circle-prev">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M12.5 5L7.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M7.5 5L2.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                        <span class="btn-text">{{ trans("PREV") }}</span>
+                                        <span v-if="locale === 'ar'" class="btn-icon-circle btn-icon-circle-prev">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M7.5 5L12.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M12.5 5L17.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
                                     </Link>
                                 </div>
                             </div>
@@ -254,30 +272,15 @@
                     </div>
 
                     <div class="col-12">
-                                                <div v-if="relatedBlogs && relatedBlogs.length > 0" class="related-blogs mt-20 mt-xs-10">
-                            <h4 class="mb-30">{{ trans("Related Blogs") }}:</h4>
+                        <div v-if="relatedBlogs && relatedBlogs.length > 0" class="related-blogs mt-30 mt-xs-10">
+                            <h4 class="mb-30 mt-10">{{ trans("Related Blogs") }}:</h4>
                             <div class="row">
                                 <div v-for="relatedBlog in relatedBlogs" :key="relatedBlog.id" class="col-md-4 mb-30">
-                                    <div class="latest-blog__item-slide">
-                                        <div class="latest-blog__item-media">
-                                            <Link :href="route('blogs.show', relatedBlog.slug)">
-                                                <img :src="relatedBlog.image_link" :alt="relatedBlog.title"
-                                                     class="img-fluid">
-                                            </Link>
-                                        </div>
-                                        <div class="latest-blog__item-text news">
-                                            <div class="latest-blog__item-text-meta d-flex">
-                                                <div class="latest-blog__item-text-meta-calender">
-                                                    <h4>{{ relatedBlog.created_at_day }}</h4>
-                                                    <p>{{ relatedBlog.created_at_month }}</p>
-                                                </div>
-                                            </div>
-                                            <div class="latest-blog__item-text-bottom">
-                                                <Link :href="route('blogs.show', relatedBlog.slug)"><h4>
-                                                    {{ relatedBlog.title }}</h4></Link>
-                                            </div>
-                                        </div>
-                                    </div>
+                                                   <div class="swiper-slide latest-blog__item-slide">
+                                <div class="latest-blog__item-slide-inner">
+                                    <BlogCard :blog="relatedBlog" />
+                                </div>
+                            </div>
                                 </div>
                             </div>
                         </div>
@@ -294,6 +297,7 @@
 import {computed, ref} from 'vue'
 import {usePage, Link, router, Head} from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/App.vue'
+import BlogCard from '@/Components/BlogCard.vue'
 
 const page = usePage()
 const trans = (key) => page.props.translations[key] || key;
@@ -346,7 +350,8 @@ const handleSearch = () => {
 <script>
 export default {
     components: {
-        AppLayout
+        AppLayout ,
+        BlogCard
     }
 };
 </script>

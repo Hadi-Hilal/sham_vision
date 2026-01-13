@@ -64,14 +64,14 @@
             <div class="container h-100">
                 <div class="row align-items-center justify-content-center text-center h-100">
                     <div class="col-xl-10 col-lg-11">
-                        <h1 class="hero-banner__title mt-15">
+                        <h1 class="hero-banner__title mt-15 wow fadeInLeft animated" data-wow-delay=".2s">
                             <span>
                                 {{ trans('Sham Vision…') }} <span
                                 style="color: #CC3333"> {{ trans('Your logo shines with us') }} </span>
                             </span>
                         </h1>
 
-                        <p class="hero-banner__subtitle">
+                        <p class="hero-banner__subtitle wow fadeInRight animated" data-wow-delay=".4s">
                             <span>
                                 {{
                                     trans('We showcase your logo and identity in a professional manner, creating a strong visual presence that reflects you and places your brand where it deserves to be.')
@@ -79,7 +79,7 @@
                             </span>
                         </p>
 
-                        <div class="hero-banner__cta d-flex flex-wrap justify-content-center mb-3">
+                        <div class="hero-banner__cta d-flex flex-wrap justify-content-center mb-3 wow fadeIn animated" data-wow-delay=".6s">
 
                             <Link
                                 :href="route('contact-us')"
@@ -93,16 +93,14 @@
                         <div class="hero-banner__stats d-none d-lg-block">
                             <div class="row g-3 justify-content-center">
                                 <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
-                                    <div class="latest-counter__counter-box wow fadeInLeft animated"
+                                    <div class="latest-counter__content text-center wow fadeInLeft animated"
                                          data-wow-delay="1s">
-                                        <div class="latest-counter__content text-center">
-                                            <div class="latest-counter__content__counter-img">
-                                                <img :src="asset_path + 'images/counter/home1-counter-up-1.svg'"
-                                                     alt="img not found">
-                                            </div>
-                                            <h5 dir="ltr"><span class="count">1500</span>+</h5>
-                                            <span>{{ trans('Satisfied Customer') }}</span>
+                                        <div class="latest-counter__content__counter-img">
+                                            <img :src="asset_path + 'images/counter/home1-counter-up-1.svg'"
+                                                 alt="img not found">
                                         </div>
+                                        <h5 dir="ltr"><span class="count">1500</span>+</h5>
+                                        <span>{{ trans('Satisfied Customer') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
@@ -231,41 +229,8 @@
                             v-for="service in services"
                             :key="service.id || service.slug"
                         >
-                            <div class="services-1__item">
-                                <div class="services__item__thumb-border">
-                                    <div class="services__item__thumb">
-                                        <Link
-                                            v-if="service.slug"
-                                            :href="route('services.show', service.slug)"
-                                        >
-                                            <img
-                                                :src="service.image_link"
-                                                :alt="service.title?.[locale] || service.title"
-                                            >
-                                        </Link>
-                                        <img
-                                            v-else
-                                            :src="service.image_link"
-                                            :alt="service.title?.[locale] || service.title"
-                                        >
-                                    </div>
-                                </div>
-                                <div class="services__item__text text-center">
-                                    <h2 class="services__item__title">
-                                        <Link
-                                            v-if="service.slug"
-                                            :href="route('services.show', service.slug)"
-                                        >
-                                            {{ service.title?.[locale] || service.title }}
-                                        </Link>
-                                        <span v-else>
-                                            {{ service.title?.[locale] || service.title }}
-                                        </span>
-                                    </h2>
-                                    <span v-if="service.items_count">
-                                        {{ service.items_count }} {{ trans('Items') }}
-                                    </span>
-                                </div>
+                           <div class="latest-blog__item-slide-inner">
+                                <ServiceCard :service="service" variant="grid" />
                             </div>
                         </div>
                     </div>
@@ -354,13 +319,7 @@
             </div>
         </section>
 
-        <!-- Trusted by (Clients slider) -->
-
-<!--        <div class="latest-cta2__area section-space d-none d-md-block" v-show="settings.hero_img"-->
-<!--             :style="{ backgroundImage: `url('${storage_path + settings.hero_img}')` }">-->
-<!--        </div>-->
-
-             <!-- FAQs area start -->
+        <!-- FAQs area start -->
         <FaqSection :faqs="faqs"/>
         <!-- FAQs area end -->
         <!-- Brand area start -->
@@ -380,15 +339,29 @@
                             {{ trans('Read Latest News & Blogs') }}</h2>
                     </div>
                     <div class="latest-blog__button-right fadeInRight animated" data-wow-delay=".3s">
-                        <button class="small-btn small-btn-transparent blog__slider-button-prev">
-                            <svg width="10" height="18" viewBox="0 0 10 18" fill="none"
+                        <button class="small-btn small-btn-transparent blog__slider-button-prev" type="button">
+                            <!-- In Arabic (RTL) show right-pointing arrow for prev -->
+                            <svg v-if="locale === 'ar'" width="10" height="18" viewBox="0 0 10 18" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 17L9 9L1 1" stroke="#001D08" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                            <!-- In English (LTR) show left-pointing arrow for prev -->
+                            <svg v-else width="10" height="18" viewBox="0 0 10 18" fill="none"
                                  xmlns="http://www.w3.org/2000/svg">
                                 <path d="M9 17L1 9L9 1" stroke="#001D08" stroke-width="2" stroke-linecap="round"
                                       stroke-linejoin="round"/>
                             </svg>
                         </button>
-                        <button class="small-btn small-btn-transparent blog__slider-button-next">
-                            <svg width="10" height="18" viewBox="0 0 10 18" fill="none"
+                        <button class="small-btn small-btn-transparent blog__slider-button-next" type="button">
+                            <!-- In Arabic (RTL) show left-pointing arrow for next -->
+                            <svg v-if="locale === 'ar'" width="10" height="18" viewBox="0 0 10 18" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 17L1 9L9 1" stroke="#001D08" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                            <!-- In English (LTR) show right-pointing arrow for next -->
+                            <svg v-else width="10" height="18" viewBox="0 0 10 18" fill="none"
                                  xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1 17L9 9L1 1" stroke="#001D08" stroke-width="2" stroke-linecap="round"
                                       stroke-linejoin="round"/>
@@ -399,7 +372,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="latest-blog__item mb-30 wow fadeInLeft animated" data-wow-delay=".8s">
-                            <div class="swiper mySwiper">
+                     <div class="swiper mySwiper">
                                 <div class="swiper-wrapper">
                                     <div v-if="posts.length === 0" class="swiper-slide">
                                         <div class="text-center p-4">
@@ -409,37 +382,7 @@
                                     <div v-for="post in posts" :key="post.id"
                                          class="swiper-slide latest-blog__item-slide pb-30">
                                         <div class="latest-blog__item-slide-inner">
-                                            <div class="latest-blog__item-media">
-                                                <Link :href="route('blogs.show' , post.slug)">
-                                                    <img
-                                                        :src="post.image_link"
-                                                        :alt="post.title" class="img-fluid">
-                                                </Link>
-                                            </div>
-                                            <div class="latest-blog__item-text news">
-                                                <div class="latest-blog__item-text-meta d-flex">
-                                                    <div class="latest-blog__item-text-meta-calender">
-                                                        <h4>{{ formatDate(post.created_at, 'day') }}</h4>
-                                                        <p>{{ formatDate(post.created_at, 'month') }}</p>
-                                                    </div>
-                                                    <span>
-                                                        <Link
-                                                            :href="route('blogs.index', { category: post.category.slug })"><i
-                                                            class="fa-regular fa-tag"></i> {{
-                                                                post.category.name[locale]
-                                                            }}</Link></span>
-                                                </div>
-
-                                                <div class="latest-blog__item-text-bottom">
-                                                    <Link :href="route('blogs.show' , post.slug)"><h4>
-                                                        {{ post.title[locale] }}</h4>
-                                                    </Link>
-                                                    <Link :href="route('blogs.show', post.slug)"
-                                                          class="readmore d-flex align-items-center">
-                                                        {{ trans('Read More') }}
-                                                        <i :class="arrowIcon"></i></Link>
-                                                </div>
-                                            </div>
+                                            <BlogCard :blog="post" />
                                         </div>
                                     </div>
                                 </div>
@@ -450,57 +393,6 @@
             </div>
         </section>
         <!-- blog-news area end -->
-
-
-        <!--        &lt;!&ndash; latest-newsletter area start &ndash;&gt;-->
-        <!--        <section class="latest-newsletter__area section-spaceoverflow-hidden latest-newsletter-bg">-->
-        <!--            <div class="container p-relative">-->
-        <!--                <div class="latest-newsletter__all-shape">-->
-        <!--                    <div class="latest-newsletter__pen-shape">-->
-        <!--                        <img class="zooming" :src="asset_path + 'images//newsletter/pen.svg'" alt="img not found">-->
-        <!--                    </div>-->
-        <!--                    <div class="latest-newsletter__bg-shape">-->
-        <!--                        <img class="upDown" :src="asset_path + 'images//newsletter/bg-Frame.svg'" alt="img not found">-->
-        <!--                    </div>-->
-        <!--                </div>-->
-        <!--                <div class="row">-->
-        <!--                    <div class="col-xl-12">-->
-        <!--                        <div class="latest-newsletter__content text-center">-->
-        <!--                            <h2 class="title wow fadeInLeft animated" data-wow-delay=".4s">-->
-        <!--                                {{ trans('Subscribe To Our Newsletter') }}</h2>-->
-        <!--                            <p class="title wow fadeInLeft animated" data-wow-delay=".1s">-->
-        <!--                                {{ trans('Professional printing services can provide you with high-quality prints that will look great and last a long time. We have the equipment and expertise.') }}</p>-->
-        <!--                            <form @submit.prevent="handleSubscribe"-->
-        <!--                                  class="search custom-search d-flex wow fadeInRight animated" data-wow-delay=".4s">-->
-        <!--                                <input-->
-        <!--                                    type="email"-->
-        <!--                                    v-model="subscribeForm.email"-->
-        <!--                                    :placeholder="trans('Your Email')"-->
-        <!--                                    :class="{ 'error': subscribeForm.errors.email }"-->
-        <!--                                    :disabled="subscribeForm.processing"-->
-        <!--                                    required-->
-        <!--                                    autocomplete="email">-->
-        <!--                                <button-->
-        <!--                                    type="submit"-->
-        <!--                                    class="rr-btn"-->
-        <!--                                    :disabled="subscribeForm.processing || !subscribeForm.email || !subscribeForm.email.trim()"-->
-        <!--                                    :class="{ 'opacity-50': subscribeForm.processing }">-->
-        <!--                                    <span v-if="subscribeForm.processing">{{ trans('Subscribing...') }}</span>-->
-        <!--                                    <span v-else>{{ trans('Subscribe Now') }} <i class="fa fa-send mx-1"></i></span>-->
-        <!--                                </button>-->
-        <!--                            </form>-->
-        <!--                            <div v-if="subscribeForm.errors.email" class="mt-3 text-danger" style="min-height: 20px;">-->
-        <!--                                {{ subscribeForm.errors.email }}-->
-        <!--                            </div>-->
-        <!--                            <div v-if="subscribeSuccess" class="mt-3 text-success" style="min-height: 20px;">-->
-        <!--                                {{ trans('Thank you for subscribing!') }}-->
-        <!--                            </div>-->
-        <!--                        </div>-->
-        <!--                    </div>-->
-        <!--                </div>-->
-        <!--            </div>-->
-        <!--        </section>-->
-        <!--        &lt;!&ndash; latest-newsletter area end &ndash;&gt;-->
 
     </app-layout>
 </template>
@@ -670,12 +562,12 @@ const arrowIcon = computed(() => {
 // Clients slider helpers
 const translatedClientName = (client) => translateField(client.name)
 
-// Ensure at least 5 items in slider by repeating clients array if needed
+// Ensure at least 10 items in slider by repeating clients array if needed
 const clientsWithMinLength = computed(() => {
     const raw = clients.value || []
     if (!raw.length) return []
 
-    const min = 5
+    const min = 10
     const result = []
     let repeatKey = 0
 
@@ -688,7 +580,7 @@ const clientsWithMinLength = computed(() => {
             if (result.length >= min) break
         }
         repeatKey++
-        if (repeatKey > 5) break // safety guard
+        if (repeatKey > 10) break // safety guard
     }
 
     return result
@@ -820,7 +712,7 @@ onMounted(() => {
             }
 
             // Initialize Blog Swiper - Show 3 slides
-            const blogEl = document.querySelector('.mySwiper');
+           const blogEl = document.querySelector('.mySwiper');
             if (blogEl && !blogEl.swiper) {
                 const postsCount = posts.value.length;
                 new window.Swiper('.mySwiper', {
@@ -861,12 +753,12 @@ onMounted(() => {
                 const count = clientsWithMinLength.value.length;
                 new window.Swiper('.trusted-by__slider', {
                     slidesPerView: 5,
-                    spaceBetween: 30,
-                    loop: count > 5,
-                    autoplay: count > 5 ? {
+                    spaceBetween: 25,
+                    loop: count >= 10,
+                    autoplay: {
                         delay: 2200,
                         disableOnInteraction: false,
-                    } : false,
+                    },
                     breakpoints: {
                         1400: {
                             slidesPerView: 5,
@@ -884,7 +776,7 @@ onMounted(() => {
                             slidesPerView: 2,
                         },
                         0: {
-                            slidesPerView: 2,
+                            slidesPerView: 1,
                         },
                     },
                 });
@@ -901,10 +793,14 @@ onMounted(() => {
 import AppLayout from '@/Layouts/App.vue';
 import PartnersBrand from '@/Components/PartnersBrand.vue'
 import FaqSection from '@/Components/FaqSection.vue'
+import ServiceCard from '@/Components/ServiceCard.vue'
+import BlogCard from '@/Components/BlogCard.vue'
 
 export default {
     components: {
-        AppLayout
+        AppLayout,
+        ServiceCard,
+        BlogCard
     }
 
 };
@@ -1081,8 +977,6 @@ input[type="email"].error {
 }
 
 .trusted-by__logo-wrapper {
-    max-width: 120px;
-    max-height: 70px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1096,9 +990,9 @@ input[type="email"].error {
 
 .trusted-by__logo {
     max-width: 100%;
-    max-height: 60px;
+
     object-fit: contain;
-    filter: grayscale(35%);
+    filter: grayscale(5%);
     opacity: 0.9;
     transition: all 0.2s ease;
 }
@@ -1113,4 +1007,5 @@ input[type="email"].error {
         padding-bottom: 60px;
     }
 }
+
 </style>

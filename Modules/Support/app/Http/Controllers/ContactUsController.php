@@ -3,11 +3,16 @@
 namespace Modules\Support\app\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Cache;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 use Modules\Base\Models\Branch;
 use Modules\Base\Models\Faq;
+use Modules\Support\app\Mail\ComplaintNotification;
+use Modules\Support\app\Mail\ContactFormNotification;
 use Modules\Support\Models\Complaint;
 use Modules\Support\Models\ContactForm;
 use Modules\Support\Models\Subscriber;
@@ -47,7 +52,7 @@ class ContactUsController extends Controller {
                 'message.required' => __('The message field is required.'),
             ]);
 
-            ContactForm::create([
+            $contactForm = ContactForm::create([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
                 'mobile' => $validated['mobile'],
@@ -56,6 +61,17 @@ class ContactUsController extends Controller {
                 'ip_address' => $request->ip(),
                 'blocked' => false,
             ]);
+
+            // Send email notification to all admins
+            try {
+                $admins = User::where('type', 'admin')->get();
+                foreach ($admins as $admin) {
+                    Mail::to($admin->email)->send(new ContactFormNotification($contactForm));
+                }
+            } catch (\Exception $e) {
+                // Log error but don't fail the request
+                Log::error('Failed to send contact form notification email: ' . $e->getMessage());
+            }
 
             session()->flushMessage(true, __('Thank you for contacting us! We will get back to you soon.'));
             return back();
@@ -110,7 +126,7 @@ class ContactUsController extends Controller {
                 'description.required' => __('The description field is required.'),
             ]);
 
-            Complaint::create([
+            $complaint = Complaint::create([
                 'name' => $validated['name'],
                 'mobile' => $validated['mobile'],
                 'branch_id' => $validated['branch_id'],
@@ -119,6 +135,20 @@ class ContactUsController extends Controller {
                 'status' => 'pending',
                 'blocked' => false,
             ]);
+
+            // Load the branch relationship for the email
+            $complaint->load('branch');
+
+            // Send email notification to all admins
+            try {
+                $admins = User::where('type', 'admin')->get();
+                foreach ($admins as $admin) {
+                    Mail::to($admin->email)->send(new ComplaintNotification($complaint));
+                }
+            } catch (\Exception $e) {
+                // Log error but don't fail the request
+                Log::error('Failed to send complaint notification email: ' . $e->getMessage());
+            }
 
             session()->flushMessage(true, __('Thank you for submitting your complaint! We will review it and get back to you soon.'));
             return back();

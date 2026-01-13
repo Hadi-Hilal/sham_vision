@@ -34,28 +34,7 @@
                         <div v-for="blog in blogs.data" :key="blog.id" class="col-lg-4 col-md-6 mb-30">
                             <div class="swiper-slide latest-blog__item-slide">
                                 <div class="latest-blog__item-slide-inner">
-                                    <div class="latest-blog__item-media">
-                                        <Link :href="route('blogs.show', blog.slug)">
-                                            <img :src="blog.image_link" :alt="blog.title" class="img-fluid">
-                                        </Link>
-                                    </div>
-                                    <div class="latest-blog__item-text news">
-                                        <div class="latest-blog__item-text-meta d-flex">
-                                            <div class="latest-blog__item-text-meta-calender">
-                                                <h4>{{ blog.created_at_day }}</h4>
-                                                <p>{{ blog.created_at_month }}</p>
-                                            </div>
-                                            <span>
-                                                <Link :href="route('blogs.index', { category: blog.category.slug })"><i
-                                                        class="fa-regular fa-tag"></i> {{ blog.category.name }}</Link>
-                                            </span>
-                                        </div>
-
-                                        <div class="latest-blog__item-text-bottom">
-                                            <Link :href="route('blogs.show', blog.slug)"><h4>{{ blog.title }}</h4></Link>
-                                            <Link :href="route('blogs.show', blog.slug)" class="readmore d-flex align-items-center">{{ trans("Read More") }} <i :class="arrowIcon"></i></Link>
-                                        </div>
-                                    </div>
+                                    <BlogCard :blog="blog" />
                                 </div>
                             </div>
                         </div>
@@ -69,27 +48,33 @@
                     </template>
                 </div>
 
-                <div v-if="blogs.last_page > 1" class="bottom-button d-flex justify-content-center mt-30">
+                <div v-if="blogs.last_page > 1" class="bottom-button d-flex justify-content-center flex-wrap gap-2 mt-30">
+                    <!-- First/Previous Page Button -->
                     <Link
                         v-if="blogs.links && blogs.links[0] && blogs.links[0].url"
                         :href="blogs.links[0].url"
                         class="page-link"
+                        :aria-label="trans('First Page')"
                     >
                         <i :class="locale === 'ar' ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left'"></i>
                     </Link>
+                    <!-- Page Number Buttons -->
                     <template v-for="(link, index) in blogs.links" :key="index">
                         <Link
                             v-if="link.url && index > 0 && index < blogs.links.length - 1 && parseInt(link.label) <= 3"
                             :href="link.url"
                             :class="['page-link', link.active ? 'active' : '']"
+                            :aria-label="trans('Page') + ' ' + link.label"
                         >
-                            <i :class="`fa-solid fa-${link.label}`"></i>
+                            {{ link.label }}
                         </Link>
                     </template>
+                    <!-- Last/Next Page Button -->
                     <Link
                         v-if="blogs.links && blogs.links[blogs.links.length - 1] && blogs.links[blogs.links.length - 1].url"
                         :href="blogs.links[blogs.links.length - 1].url"
                         class="page-link"
+                        :aria-label="trans('Last Page')"
                     >
                         <i :class="locale === 'ar' ? 'fa-solid fa-angles-left' : 'fa-solid fa-angles-right'"></i>
                     </Link>
@@ -107,6 +92,7 @@ import {computed} from 'vue'
 import { usePage, Link, Head } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/App.vue'
 import PartnersBrand from '@/Components/PartnersBrand.vue'
+import BlogCard from '@/Components/BlogCard.vue'
 
 const page = usePage()
 const trans = (key) => page.props.translations[key] || key;
@@ -124,7 +110,8 @@ const arrowIcon = computed(() => {
 <script>
 export default {
     components: {
-        AppLayout
+        AppLayout,
+        BlogCard
     }
 };
 </script>
@@ -136,25 +123,54 @@ export default {
     color: #ffffff !important;
 }
 
+.bottom-button {
+    gap: 0.5rem;
+}
+
 .page-link {
     padding: 8px 12px;
-    margin: 0 4px;
+    min-width: 40px;
+    text-align: center;
     border: 1px solid #ddd;
     border-radius: 4px;
     text-decoration: none;
     color: #333;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-link:hover {
+    background-color: #f5f5f5;
+    border-color: var(--rr-theme-primary);
+    color: var(--rr-theme-primary);
 }
 
 .page-link.active {
     background-color: var(--rr-theme-primary);
     color: white;
     border-color: var(--rr-theme-primary);
+    font-weight: 600;
 }
 
 .page-link.disabled {
     opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
+}
+
+/* Responsive styles */
+@media (max-width: 576px) {
+    .page-link {
+        padding: 6px 10px;
+        min-width: 36px;
+        font-size: 0.875rem;
+    }
+    
+    .bottom-button {
+        gap: 0.25rem;
+    }
 }
 </style>
 
