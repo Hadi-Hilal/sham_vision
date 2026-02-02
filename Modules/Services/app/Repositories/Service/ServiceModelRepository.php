@@ -20,6 +20,7 @@ class ServiceModelRepository implements ServiceRepository
     {
         return Service::select($columns)
             ->with('category')
+            ->orderBy('ordering')
             ->latest()
             ->paginate(Config::get('core.page_size', 10));
     }

@@ -20,33 +20,6 @@
         @method('PUT')
         <div class="row mb-8">
             <div class="col-xl-3">
-                <div class="fs-6 fw-bold mt-2 mb-3">{{__('Avatar')}} <span class="text-danger">*</span></div>
-            </div>
-            <div class="col-xl-9 fv-row">
-                <div class="image-input image-input-outline " data-kt-image-input="true"
-                     style="background-image: url('{{asset('images/default.jpg')}}')">
-                    <div class="image-input-wrapper w-500px h-250px bgi-position-center"
-                         style="background-size: 75%; background-image: url({{$testimonial->avatar_link}})"></div>
-                    <label class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
-                           data-kt-image-input-action="change" data-bs-toggle="tooltip" title="Change avatar">
-                        <i class="bi bi-pencil-fill fs-7"></i>
-                        <input type="file" name="avatar" accept=".png, .jpg, .jpeg, .gif"/>
-                        <input type="hidden" name="avatar_remove"/>
-                    </label>
-                    <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
-                          data-kt-image-input-action="cancel" data-bs-toggle="tooltip" title="Cancel avatar">
-                        <i class="bi bi-x fs-2"></i>
-                    </span>
-                    <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-white shadow"
-                          data-kt-image-input-action="remove" data-bs-toggle="tooltip" title="Remove avatar">
-                        <i class="bi bi-x fs-2"></i>
-                    </span>
-                </div>
-                <div class="form-text"> 125px * 125px</div>
-            </div>
-        </div>
-        <div class="row mb-8">
-            <div class="col-xl-3">
                 <div class="fs-6 fw-bold mt-2 mb-3">{{__('Name')}} <span class="text-danger">*</span></div>
             </div>
             <div class="col-xl-9 fv-row">
@@ -63,14 +36,6 @@
         </div>
         <div class="row mb-8">
             <div class="col-xl-3">
-                <div class="fs-6 fw-bold mt-2 mb-3">{{__('Url')}}</div>
-            </div>
-            <div class="col-xl-9 fv-row">
-                <input type="url" class="form-control form-control-solid" name="url" value="{{old('url', $testimonial->url)}}" placeholder=""/>
-            </div>
-        </div>
-        <div class="row mb-8">
-            <div class="col-xl-3">
                 <div class="fs-6 fw-bold mt-2 mb-3">{{__('Quote')}} <span class="text-danger">*</span></div>
             </div>
             <div class="col-xl-9 fv-row">
@@ -79,12 +44,25 @@
         </div>
         <div class="row mb-8">
             <div class="col-xl-3">
-                <div class="fs-6 fw-bold mt-2 mb-3">{{__('Published')}}</div>
+                <div class="fs-6 fw-bold mt-2 mb-3">{{__('Rating')}} <span class="text-danger">*</span></div>
             </div>
             <div class="col-xl-9 fv-row">
-                <div class="form-check form-switch form-check-custom form-check-solid me-10">
-                    <input class="form-check-input h-30px w-50px" @checked(old('published', $testimonial->published)) type="checkbox" name="published" id="flexSwitch30x50"/>
-                </div>
+                <input type="number" min="1" max="5" class="form-control form-control-solid"
+                       name="rating" value="{{old('rating', $testimonial->rating)}}" required/>
+            </div>
+        </div>
+        <div class="row mb-8">
+            <div class="col-xl-3">
+                <div class="fs-6 fw-bold mt-2 mb-3">{{__('Status')}}</div>
+            </div>
+            <div class="col-xl-9 fv-row">
+                <select class="form-select form-select-solid" name="status" required>
+                    @foreach(\Modules\Testimonial\Enums\TestimonialStatus::cases() as $status)
+                        <option value="{{ $status->value }}" @selected(old('status', $testimonial->status) === $status->value)>
+                            {{ __($status->value) }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
         </div>
     </x-admin.create-card>

@@ -75,17 +75,8 @@
                                                 </Link>
                                             </li>
 
-                                            <li :class="{ active: isActive('about-us') }">
-                                                <Link
-                                                    :href="route('about-us')"
-                                                    class="main-nav-link"
-                                                >
-                                                    {{ trans("About Us") }}
-                                                </Link>
-                                            </li>
-
-
-                                            <li class="has-dropdown" :class="{ active: isActive('services.index') || isActive('services.show') }">
+                                            <li class="has-dropdown"
+                                                :class="{ active: isActive('services.index') || isActive('services.show') }">
                                                 <Link
                                                     :href="route('services.index')"
                                                     class="main-nav-link"
@@ -108,56 +99,14 @@
 
                                                 </ul>
                                             </li>
-                                            <li class="has-dropdown  d-none d-lg-inline">
-                                                <Link href="#">{{ trans('Our Partners') }}</Link>
-                                                <ul class="submenu partners-menu-cards">
-                                                    <div class="services-megamenu__logos">
-                                                        <div
-                                                            v-for="card in serviceCards"
-                                                            :key="card.alt"
-                                                            class="service-card-data"
-                                                            @click="openExternal(card.url)"
-                                                        >
-                                                            <div class="service-card-inner">
-                                                                <div class="service-card-front">
-                                                                    <img
-                                                                        class="img-fluid"
-                                                                        :src="asset_path + card.src"
-                                                                        :alt="card.alt"
-                                                                    >
-                                                                </div>
-                                                                <div class="service-card-back">
-                                                                    <p>{{ card.textKey }}</p>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </ul>
+                                            <li :class="{ active: isActive('projects.index') || isActive('projects.show') }">
+                                                <Link
+                                                    :href="route('projects.index')"
+                                                    class="main-nav-link"
+                                                >
+                                                    {{ trans('Our Projects') }}
+                                                </Link>
                                             </li>
-                                            <!--                                            <li class="has-dropdown" :class="pages.length === 0 ? 'd-none' : ''">-->
-                                            <!--                                                <Link-->
-                                            <!--                                                    :href="pages.length ? route('page.view' , pages[0].slug) : '#'"-->
-                                            <!--                                                    class="main-nav-link"-->
-                                            <!--                                                >-->
-                                            <!--                                                    {{ trans('Pages') }}-->
-                                            <!--                                                </Link>-->
-                                            <!--                                                <ul class="submenu">-->
-                                            <!--                                                    <li v-for="page in pages" :key="page.id">-->
-                                            <!--                                                        <Link :href="route('page.view' , page.slug)">-->
-                                            <!--                                                            {{ page.title[locale] }}-->
-                                            <!--                                                        </Link>-->
-                                            <!--                                                    </li>-->
-                                            <!--                                                </ul>-->
-                                            <!--                                            </li>-->
-<!--                                            <li :class="{ active: isActive('blogs.index') || isActive('blogs.show') }">-->
-<!--                                                <Link-->
-<!--                                                    :href="route('blogs.index')"-->
-<!--                                                    class="main-nav-link"-->
-<!--                                                >-->
-<!--                                                    {{ trans("Blogs") }}-->
-<!--                                                </Link>-->
-<!--                                            </li>-->
-
 
                                             <li :class="{ active: isActive('our-clients') }">
                                                 <Link
@@ -165,6 +114,51 @@
                                                     class="main-nav-link"
                                                 >
                                                     {{ trans('Our Clients') }}
+                                                </Link>
+                                            </li>
+
+                                            <!--                                            <li class="has-dropdown  d-none d-lg-inline">-->
+                                            <!--                                                <Link href="#">{{ trans('Our Partners') }}</Link>-->
+                                            <!--                                                <ul class="submenu partners-menu-cards">-->
+                                            <!--                                                    <div class="services-megamenu__logos">-->
+                                            <!--                                                        <div-->
+                                            <!--                                                            v-for="card in serviceCards"-->
+                                            <!--                                                            :key="card.alt"-->
+                                            <!--                                                            class="service-card-data"-->
+                                            <!--                                                            @click="openExternal(card.url)"-->
+                                            <!--                                                        >-->
+                                            <!--                                                            <div class="service-card-inner">-->
+                                            <!--                                                                <div class="service-card-front">-->
+                                            <!--                                                                    <img-->
+                                            <!--                                                                        class="img-fluid"-->
+                                            <!--                                                                        :src="asset_path + card.src"-->
+                                            <!--                                                                        :alt="card.alt"-->
+                                            <!--                                                                    >-->
+                                            <!--                                                                </div>-->
+                                            <!--                                                                <div class="service-card-back">-->
+                                            <!--                                                                    <p>{{ card.textKey }}</p>-->
+                                            <!--                                                                </div>-->
+                                            <!--                                                            </div>-->
+                                            <!--                                                        </div>-->
+                                            <!--                                                    </div>-->
+                                            <!--                                                </ul>-->
+                                            <!--                                            </li>-->
+
+                                            <li :class="{ active: isActive('about-us') }">
+                                                <Link
+                                                    :href="route('about-us')"
+                                                    class="main-nav-link"
+                                                >
+                                                    {{ trans("About Us") }}
+                                                </Link>
+                                            </li>
+
+                                            <li :class="{ active: isActive('contact-us') }">
+                                                <Link
+                                                    :href="route('contact-us')"
+                                                    class="main-nav-link"
+                                                >
+                                                    {{ trans("Contact Us") }}
                                                 </Link>
                                             </li>
 
@@ -177,13 +171,20 @@
                                                 </a>
                                             </li>
 
-                                            <li :class="{ active: isActive('contact-us') }">
+                                            <li class="has-dropdown" :class="pages.length === 0 ? 'd-none' : ''">
                                                 <Link
-                                                    :href="route('contact-us')"
+                                                    :href="pages.length ? route('page.view' , pages[0].slug) : '#'"
                                                     class="main-nav-link"
                                                 >
-                                                    {{ trans("Contact Us") }}
+                                                    {{ trans('Pages') }}
                                                 </Link>
+                                                <ul class="submenu">
+                                                    <li v-for="page in pages" :key="page.id">
+                                                        <Link :href="route('page.view' , page.slug)">
+                                                            {{ page.title[locale] }}
+                                                        </Link>
+                                                    </li>
+                                                </ul>
                                             </li>
 
                                             <li v-if="auth?.type === 'admin'"
@@ -358,40 +359,53 @@
                                     <Link :href="route('services.index')">
                                         <i :class="iconDirection"></i> {{ trans("Our Services") }}
                                     </Link>
+                                    <Link :href="route('projects.index')">
+                                        <i :class="iconDirection"></i> {{ trans("Our Projects") }}
+                                    </Link>
+
                                     <Link :href="route('our-clients')">
                                         <i :class="iconDirection"></i> {{ trans("Our Clients") }}
                                     </Link>
                                     <Link :href="route('blogs.index')">
                                         <i :class="iconDirection"></i> {{ trans("Blogs") }}
                                     </Link>
-                                    <!--                                    <Link :href="route('about-us')">-->
-                                    <!--                                        <i :class="iconDirection"></i> {{ trans("About Us") }}-->
-                                    <!--                                    </Link>-->
-                                    <Link :href="route('contact-us')">
-                                        <i :class="iconDirection"></i> {{ trans("Contact Us") }}
+                                  <Link :href="route('testimonials.rate-us')">
+                                        <i :class="iconDirection"></i> {{ trans("Rate Us") }}
                                     </Link>
+
                                 </ul>
                             </div>
                         </div>
                     </div>
 
                     <div class="col-lg-2">
-                        <!--                        <div class="footer__widget footer__widget-item-4">-->
-                        <!--                            <div class="footer__widget-title">-->
-                        <!--                                <h4>{{ trans('Our Partners') }}</h4>-->
-                        <!--                            </div>-->
-                        <!--                            <div class="footer__partners ">-->
-                        <!--                                <img class="img-fluid footer__partner-logo" style="width: 100px"-->
-                        <!--                                     :src="asset_path + 'images/partners/Shamex.png'"-->
-                        <!--                                     alt="Shamex">-->
-                        <!--                                <img class="img-fluid footer__partner-logo"-->
-                        <!--                                     :src="asset_path + 'images/partners/Sham_Media.png'" style="width: 100px"-->
-                        <!--                                     alt="Sham Media">-->
-                        <!--                                <img class="img-fluid footer__partner-logo"-->
-                        <!--                                     :src="asset_path + 'images/partners/Ali_Pasha.png'" style="width: 100px"-->
-                        <!--                                     alt="Ali Pasha">-->
-                        <!--                            </div>-->
-                        <!--                        </div>-->
+                        <div class="footer__widget footer__widget-item-4">
+                            <div class="footer__widget-title">
+                                <h4></h4>
+                            </div>
+                            <div class="footer__link">
+                                <ul class="text-white">
+                                    <Link :href="route('about-us')">
+                                        <i :class="iconDirection"></i> {{ trans("About Us") }}
+                                    </Link>
+
+                                    <Link :href="route('testimonials.index')">
+                                        <i :class="iconDirection"></i> {{ trans("Testimonials") }}
+                                    </Link>
+
+                                    <a
+                                        href="https://jobs.shamadvertising.com"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <i :class="iconDirection"></i> {{ trans("Our Jobs") }}
+                                    </a>
+                                    <Link :href="route('contact-us')">
+                                        <i :class="iconDirection"></i> {{ trans("Contact Us") }}
+                                    </Link>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
 
                 </div>

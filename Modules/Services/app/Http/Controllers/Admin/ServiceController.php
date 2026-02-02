@@ -24,7 +24,7 @@ class ServiceController extends Controller
     public function index()
     {
         $model = $this->serviceRepository->all([
-            'id', 'title', 'slug', 'image', 'status', 'featured', 'visits', 'created_at', 'service_category_id'
+            'id', 'title', 'slug', 'image', 'status', 'featured', 'visits', 'ordering', 'created_at', 'service_category_id'
         ]);
 
         return view('services::admin.service.index', compact('model'));
@@ -49,6 +49,7 @@ class ServiceController extends Controller
             'service_category_id' => $request->input('service_category_id'),
             'status' => $request->input('status') ? ServiceStatus::PUBLISHED : ServiceStatus::ARCHIVED,
             'featured' => $request->boolean('featured'),
+            'ordering' => (int) $request->input('ordering', 0),
         ];
         $this->serviceRepository->store($data);
 
@@ -73,6 +74,7 @@ class ServiceController extends Controller
             'service_category_id' => $request->input('service_category_id'),
             'status' => $request->input('status') ? ServiceStatus::PUBLISHED : ServiceStatus::ARCHIVED,
             'featured' => $request->boolean('featured'),
+            'ordering' => (int) $request->input('ordering', 0),
         ];
         $this->serviceRepository->update($data, $service);
 

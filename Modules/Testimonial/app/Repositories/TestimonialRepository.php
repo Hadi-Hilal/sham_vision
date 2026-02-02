@@ -107,7 +107,9 @@ class TestimonialRepository
         return $this->execute(function () use ($ids) {
             $images = Testimonial::whereIn('id', $ids)->pluck('avatar')->filter()->toArray();
             Testimonial::destroy($ids);
-            $this->deleteFile($images);
+            foreach ($images as $image) {
+                $this->deleteFile($image);
+            }
             session()->flushMessage(true);
 
             return true;

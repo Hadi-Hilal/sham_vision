@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Inertia\Inertia;
 use Modules\Base\Support\Meta;
 use Modules\Base\Models\Client;
+use Modules\Base\Models\ClientCategory;
 use Modules\Cms\Models\Page;
 
 class PageController extends Controller {
@@ -38,7 +39,10 @@ class PageController extends Controller {
 
     public function our_clients() {
         $clients = Client::orderBy('created_at', 'desc')
-            ->get(['id', 'image', 'name', 'link']);
+            ->get(['id', 'image', 'name', 'link', 'client_category_id']);
+
+        $clientCategories = ClientCategory::orderBy('name->'.app()->getLocale())
+            ->get(['id', 'name']);
 
         $meta = (new Meta())
             ->title('Our Clients')
@@ -47,6 +51,7 @@ class PageController extends Controller {
 
         return $this->inertia('Cms::OurClients', [
             'clients' => $clients,
+            'client_categories' => $clientCategories,
         ], $meta);
     }
 }

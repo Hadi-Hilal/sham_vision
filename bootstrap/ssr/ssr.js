@@ -4,7 +4,7 @@ import { usePage, Link, useForm, Head, router, createInertiaApp } from "@inertia
 import createServer from "@inertiajs/vue3/server";
 import { renderToString } from "@vue/server-renderer";
 const COOKIE_CONSENT_KEY = "cookie_consent_status";
-const _sfc_main$j = {
+const _sfc_main$p = {
   __name: "App",
   __ssrInlineRender: true,
   setup(__props) {
@@ -15,13 +15,13 @@ const _sfc_main$j = {
     const trans = (key) => page.props.translations[key] || key;
     const settings = computed(() => page.props.settings);
     const storage_path = computed(() => page.props.storage_path);
-    const asset_path = computed(() => page.props.asset_path || "");
+    computed(() => page.props.asset_path || "");
     const locale = computed(() => page.props.locale);
     const seo = computed(() => page.props.seo);
     const servicesList = computed(() => page.props.servicesList);
     const auth = computed(() => page.props.auth);
-    computed(() => page.props.pages);
-    const serviceCards = [
+    const pages = computed(() => page.props.pages);
+    [
       {
         url: "https://ali-pasha.com",
         src: "images/partners/ali_pasha.png",
@@ -217,23 +217,7 @@ const _sfc_main$j = {
         }),
         _: 1
       }, _parent));
-      _push(`</li><li class="${ssrRenderClass({ active: isActive("about-us") })}">`);
-      _push(ssrRenderComponent(unref(Link), {
-        href: _ctx.route("about-us"),
-        class: "main-nav-link"
-      }, {
-        default: withCtx((_, _push2, _parent2, _scopeId) => {
-          if (_push2) {
-            _push2(`${ssrInterpolate(trans("About Us"))}`);
-          } else {
-            return [
-              createTextVNode(toDisplayString(trans("About Us")), 1)
-            ];
-          }
-        }),
-        _: 1
-      }, _parent));
-      _push(`</li><li class="${ssrRenderClass([{ active: isActive("services.index") }, "has-dropdown"])}">`);
+      _push(`</li><li class="${ssrRenderClass([{ active: isActive("services.index") || isActive("services.show") }, "has-dropdown"])}">`);
       _push(ssrRenderComponent(unref(Link), {
         href: _ctx.route("services.index"),
         class: "main-nav-link"
@@ -283,24 +267,23 @@ const _sfc_main$j = {
         }),
         _: 1
       }, _parent));
-      _push(`</li></ul></li><li class="has-dropdown d-none d-lg-inline">`);
-      _push(ssrRenderComponent(unref(Link), { href: "#" }, {
+      _push(`</li></ul></li><li class="${ssrRenderClass({ active: isActive("projects.index") || isActive("projects.show") })}">`);
+      _push(ssrRenderComponent(unref(Link), {
+        href: _ctx.route("projects.index"),
+        class: "main-nav-link"
+      }, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`${ssrInterpolate(trans("Our Partners"))}`);
+            _push2(`${ssrInterpolate(trans("Our Projects"))}`);
           } else {
             return [
-              createTextVNode(toDisplayString(trans("Our Partners")), 1)
+              createTextVNode(toDisplayString(trans("Our Projects")), 1)
             ];
           }
         }),
         _: 1
       }, _parent));
-      _push(`<ul class="submenu partners-menu-cards"><div class="services-megamenu__logos"><!--[-->`);
-      ssrRenderList(serviceCards, (card) => {
-        _push(`<div class="service-card-data"><div class="service-card-inner"><div class="service-card-front"><img class="img-fluid"${ssrRenderAttr("src", asset_path.value + card.src)}${ssrRenderAttr("alt", card.alt)}></div><div class="service-card-back"><p>${ssrInterpolate(card.textKey)}</p></div></div></div>`);
-      });
-      _push(`<!--]--></div></ul></li><li class="${ssrRenderClass({ active: isActive("our-clients") })}">`);
+      _push(`</li><li class="${ssrRenderClass({ active: isActive("our-clients") })}">`);
       _push(ssrRenderComponent(unref(Link), {
         href: _ctx.route("our-clients"),
         class: "main-nav-link"
@@ -316,7 +299,23 @@ const _sfc_main$j = {
         }),
         _: 1
       }, _parent));
-      _push(`</li><li><a href="https://jobs.shamadvertising.com" class="main-nav-link" target="_blank">${ssrInterpolate(trans("Our Jobs"))}</a></li><li class="${ssrRenderClass({ active: isActive("contact-us") })}">`);
+      _push(`</li><li class="${ssrRenderClass({ active: isActive("about-us") })}">`);
+      _push(ssrRenderComponent(unref(Link), {
+        href: _ctx.route("about-us"),
+        class: "main-nav-link"
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`${ssrInterpolate(trans("About Us"))}`);
+          } else {
+            return [
+              createTextVNode(toDisplayString(trans("About Us")), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`</li><li class="${ssrRenderClass({ active: isActive("contact-us") })}">`);
       _push(ssrRenderComponent(unref(Link), {
         href: _ctx.route("contact-us"),
         class: "main-nav-link"
@@ -332,7 +331,42 @@ const _sfc_main$j = {
         }),
         _: 1
       }, _parent));
-      _push(`</li>`);
+      _push(`</li><li><a href="https://jobs.shamadvertising.com" class="main-nav-link" target="_blank">${ssrInterpolate(trans("Our Jobs"))}</a></li><li class="${ssrRenderClass([pages.value.length === 0 ? "d-none" : "", "has-dropdown"])}">`);
+      _push(ssrRenderComponent(unref(Link), {
+        href: pages.value.length ? _ctx.route("page.view", pages.value[0].slug) : "#",
+        class: "main-nav-link"
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`${ssrInterpolate(trans("Pages"))}`);
+          } else {
+            return [
+              createTextVNode(toDisplayString(trans("Pages")), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`<ul class="submenu"><!--[-->`);
+      ssrRenderList(pages.value, (page2) => {
+        _push(`<li>`);
+        _push(ssrRenderComponent(unref(Link), {
+          href: _ctx.route("page.view", page2.slug)
+        }, {
+          default: withCtx((_, _push2, _parent2, _scopeId) => {
+            if (_push2) {
+              _push2(`${ssrInterpolate(page2.title[locale.value])}`);
+            } else {
+              return [
+                createTextVNode(toDisplayString(page2.title[locale.value]), 1)
+              ];
+            }
+          }),
+          _: 2
+        }, _parent));
+        _push(`</li>`);
+      });
+      _push(`<!--]--></ul></li>`);
       if (((_a = auth.value) == null ? void 0 : _a.type) === "admin") {
         _push(`<li class="${ssrRenderClass({ active: isActive("admin.dashboard.index") })}"><a${ssrRenderAttr("href", _ctx.route("admin.dashboard.index"))} class="nav-link main-nav-link">${ssrInterpolate(trans("Dashboard"))}</a></li>`);
       } else {
@@ -397,6 +431,21 @@ const _sfc_main$j = {
         _: 1
       }, _parent));
       _push(ssrRenderComponent(unref(Link), {
+        href: _ctx.route("projects.index")
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<i class="${ssrRenderClass(iconDirection.value)}"${_scopeId}></i> ${ssrInterpolate(trans("Our Projects"))}`);
+          } else {
+            return [
+              createVNode("i", { class: iconDirection.value }, null, 2),
+              createTextVNode(" " + toDisplayString(trans("Our Projects")), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(ssrRenderComponent(unref(Link), {
         href: _ctx.route("our-clients")
       }, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
@@ -426,6 +475,38 @@ const _sfc_main$j = {
         }),
         _: 1
       }, _parent));
+      _push(`</ul></div></div></div><div class="col-lg-2"><div class="footer__widget footer__widget-item-4"><div class="footer__widget-title"><h4></h4></div><div class="footer__link"><ul class="text-white">`);
+      _push(ssrRenderComponent(unref(Link), {
+        href: _ctx.route("about-us")
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<i class="${ssrRenderClass(iconDirection.value)}"${_scopeId}></i> ${ssrInterpolate(trans("About Us"))}`);
+          } else {
+            return [
+              createVNode("i", { class: iconDirection.value }, null, 2),
+              createTextVNode(" " + toDisplayString(trans("About Us")), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(ssrRenderComponent(unref(Link), {
+        href: _ctx.route("testimonials.index")
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<i class="${ssrRenderClass(iconDirection.value)}"${_scopeId}></i> ${ssrInterpolate(trans("Testimonials"))}`);
+          } else {
+            return [
+              createVNode("i", { class: iconDirection.value }, null, 2),
+              createTextVNode(" " + toDisplayString(trans("Testimonials")), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`<a href="https://jobs.shamadvertising.com" target="_blank" rel="noopener noreferrer"><i class="${ssrRenderClass(iconDirection.value)}"></i> ${ssrInterpolate(trans("Our Jobs"))}</a>`);
       _push(ssrRenderComponent(unref(Link), {
         href: _ctx.route("contact-us")
       }, {
@@ -441,17 +522,17 @@ const _sfc_main$j = {
         }),
         _: 1
       }, _parent));
-      _push(`</ul></div></div></div><div class="col-lg-2"></div></div></div><div class="footer__bottom-wrapper footer__bottom-home-1-bg"><div class="container"><div class="footer__bottom"><div class="footer__copyright"><p>${ssrInterpolate(trans("All rights are reserved"))} 2025 © <strong style="${ssrRenderStyle({ "color": "#cc4444" })}">${ssrInterpolate(seo.value.website_name)}</strong></p></div><div class="footer__copyright"><p class="text-white">${ssrInterpolate(trans("Developed By"))} 🤍 <a class="fw-bold" style="${ssrRenderStyle({ "color": "#cc4444" })}" target="_blank" href="http://sham-media.net">${ssrInterpolate(trans("Sham Media"))}</a></p></div></div></div></div></section></footer><!--]-->`);
+      _push(`</ul></div></div></div></div></div><div class="footer__bottom-wrapper footer__bottom-home-1-bg"><div class="container"><div class="footer__bottom"><div class="footer__copyright"><p>${ssrInterpolate(trans("All rights are reserved"))} 2026 © <strong style="${ssrRenderStyle({ "color": "#cc4444" })}">${ssrInterpolate(seo.value.website_name)}</strong></p></div><div class="footer__copyright"><p class="text-white">${ssrInterpolate(trans("Developed By"))} 🤍 <a class="fw-bold" style="${ssrRenderStyle({ "color": "#cc4444" })}" target="_blank" href="http://sham-media.net">${ssrInterpolate(trans("Sham Media"))}</a></p></div></div></div></div></section></footer><!--]-->`);
     };
   }
 };
-const _sfc_setup$j = _sfc_main$j.setup;
-_sfc_main$j.setup = (props, ctx) => {
+const _sfc_setup$p = _sfc_main$p.setup;
+_sfc_main$p.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("resources/js/Layouts/App.vue");
-  return _sfc_setup$j ? _sfc_setup$j(props, ctx) : void 0;
+  return _sfc_setup$p ? _sfc_setup$p(props, ctx) : void 0;
 };
-const _sfc_main$i = {
+const _sfc_main$o = {
   __name: "PartnersBrand",
   __ssrInlineRender: true,
   setup(__props) {
@@ -522,11 +603,11 @@ const _sfc_main$i = {
     };
   }
 };
-const _sfc_setup$i = _sfc_main$i.setup;
-_sfc_main$i.setup = (props, ctx) => {
+const _sfc_setup$o = _sfc_main$o.setup;
+_sfc_main$o.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("resources/js/Components/PartnersBrand.vue");
-  return _sfc_setup$i ? _sfc_setup$i(props, ctx) : void 0;
+  return _sfc_setup$o ? _sfc_setup$o(props, ctx) : void 0;
 };
 const _export_sfc = (sfc, props) => {
   const target = sfc.__vccOpts || sfc;
@@ -535,7 +616,7 @@ const _export_sfc = (sfc, props) => {
   }
   return target;
 };
-const _sfc_main$h = {
+const _sfc_main$n = {
   __name: "FaqSection",
   __ssrInlineRender: true,
   props: {
@@ -578,19 +659,384 @@ const _sfc_main$h = {
     };
   }
 };
-const _sfc_setup$h = _sfc_main$h.setup;
-_sfc_main$h.setup = (props, ctx) => {
+const _sfc_setup$n = _sfc_main$n.setup;
+_sfc_main$n.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("resources/js/Components/FaqSection.vue");
-  return _sfc_setup$h ? _sfc_setup$h(props, ctx) : void 0;
+  return _sfc_setup$n ? _sfc_setup$n(props, ctx) : void 0;
 };
-const FaqSection = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["__scopeId", "data-v-edbffea2"]]);
-const __default__$c = {
-  components: {
-    AppLayout: _sfc_main$j
+const FaqSection = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["__scopeId", "data-v-edbffea2"]]);
+const _sfc_main$m = {
+  __name: "ServiceCard",
+  __ssrInlineRender: true,
+  props: {
+    service: {
+      type: Object,
+      required: true
+    },
+    variant: {
+      type: String,
+      default: "grid",
+      // 'grid' or 'slider'
+      validator: (value) => ["grid", "slider"].includes(value)
+    }
+  },
+  setup(__props) {
+    const props = __props;
+    const page = usePage();
+    const trans = (key) => page.props.translations[key] || key;
+    const locale = computed(() => page.props.locale || "en");
+    const cardClass = computed(() => {
+      if (props.variant === "slider") {
+        return "services-1__item";
+      }
+      return "";
+    });
+    const truncate = (text, length) => {
+      if (!text) return "";
+      return text.length > length ? text.substring(0, length) + "..." : text;
+    };
+    const arrowIcon = computed(() => {
+      return locale.value === "ar" ? "fa-solid fa-arrow-left" : "fa-solid fa-arrow-right";
+    });
+    const getServiceUrl = (service) => {
+      if (!service || !service.slug) {
+        return "#";
+      }
+      try {
+        return route("services.show", service.slug);
+      } catch (e) {
+        return "#";
+      }
+    };
+    const getServiceTitle = (service) => {
+      if (!service || !service.title) {
+        return "";
+      }
+      if (typeof service.title === "string") {
+        return service.title;
+      }
+      if (typeof service.title === "object") {
+        return service.title[locale.value] || service.title["en"] || service.title[Object.keys(service.title)[0]] || "";
+      }
+      return "";
+    };
+    const getServiceDesc = (service) => {
+      if (!service || !service.description) {
+        return "";
+      }
+      if (typeof service.description === "string") {
+        return service.description;
+      }
+      if (typeof service.description === "object") {
+        return service.description[locale.value] || service.description["en"] || service.description[Object.keys(service.description)[0]] || "";
+      }
+      return "";
+    };
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<div${ssrRenderAttrs(mergeProps({
+        class: ["service-card", cardClass.value]
+      }, _attrs))} data-v-6bbd2d6c>`);
+      if (__props.variant === "slider") {
+        _push(`<div data-v-6bbd2d6c><div class="services__item__thumb-border" data-v-6bbd2d6c><div class="services__item__thumb" data-v-6bbd2d6c>`);
+        if (__props.service.slug) {
+          _push(ssrRenderComponent(unref(Link), {
+            href: getServiceUrl(__props.service)
+          }, {
+            default: withCtx((_, _push2, _parent2, _scopeId) => {
+              if (_push2) {
+                _push2(`<img${ssrRenderAttr("src", __props.service.image_link)}${ssrRenderAttr("alt", getServiceTitle(__props.service))} data-v-6bbd2d6c${_scopeId}>`);
+              } else {
+                return [
+                  createVNode("img", {
+                    src: __props.service.image_link,
+                    alt: getServiceTitle(__props.service)
+                  }, null, 8, ["src", "alt"])
+                ];
+              }
+            }),
+            _: 1
+          }, _parent));
+        } else {
+          _push(`<img${ssrRenderAttr("src", __props.service.image_link)}${ssrRenderAttr("alt", getServiceTitle(__props.service))} data-v-6bbd2d6c>`);
+        }
+        _push(`</div></div><div class="services__item__text text-center" data-v-6bbd2d6c><h2 class="services__item__title" data-v-6bbd2d6c>`);
+        if (__props.service.slug) {
+          _push(ssrRenderComponent(unref(Link), {
+            href: getServiceUrl(__props.service)
+          }, {
+            default: withCtx((_, _push2, _parent2, _scopeId) => {
+              if (_push2) {
+                _push2(`${ssrInterpolate(getServiceTitle(__props.service))}`);
+              } else {
+                return [
+                  createTextVNode(toDisplayString(getServiceTitle(__props.service)), 1)
+                ];
+              }
+            }),
+            _: 1
+          }, _parent));
+        } else {
+          _push(`<span data-v-6bbd2d6c>${ssrInterpolate(getServiceTitle(__props.service))}</span>`);
+        }
+        _push(`</h2>`);
+        if (__props.service.items_count) {
+          _push(`<span data-v-6bbd2d6c>${ssrInterpolate(__props.service.items_count)} ${ssrInterpolate(trans("Items"))}</span>`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`</div></div>`);
+      } else {
+        _push(`<!--[--><div class="latest-blog__item-media" data-v-6bbd2d6c>`);
+        _push(ssrRenderComponent(unref(Link), {
+          href: getServiceUrl(__props.service)
+        }, {
+          default: withCtx((_, _push2, _parent2, _scopeId) => {
+            if (_push2) {
+              _push2(`<img${ssrRenderAttr("src", __props.service.image_link)}${ssrRenderAttr("alt", getServiceTitle(__props.service))} class="img-fluid" data-v-6bbd2d6c${_scopeId}>`);
+            } else {
+              return [
+                createVNode("img", {
+                  src: __props.service.image_link,
+                  alt: getServiceTitle(__props.service),
+                  class: "img-fluid"
+                }, null, 8, ["src", "alt"])
+              ];
+            }
+          }),
+          _: 1
+        }, _parent));
+        _push(`</div><div class="latest-blog__item-text" data-v-6bbd2d6c><div class="latest-blog__item-text-bottom services-text" data-v-6bbd2d6c>`);
+        _push(ssrRenderComponent(unref(Link), {
+          href: getServiceUrl(__props.service)
+        }, {
+          default: withCtx((_, _push2, _parent2, _scopeId) => {
+            if (_push2) {
+              _push2(`<h4 class="mt-3" data-v-6bbd2d6c${_scopeId}>${ssrInterpolate(getServiceTitle(__props.service))}</h4>`);
+            } else {
+              return [
+                createVNode("h4", { class: "mt-3" }, toDisplayString(getServiceTitle(__props.service)), 1)
+              ];
+            }
+          }),
+          _: 1
+        }, _parent));
+        _push(`<p data-v-6bbd2d6c>${ssrInterpolate(truncate(getServiceDesc(__props.service), 60))}</p>`);
+        _push(ssrRenderComponent(unref(Link), {
+          href: getServiceUrl(__props.service),
+          class: "readmore d-flex align-items-center"
+        }, {
+          default: withCtx((_, _push2, _parent2, _scopeId) => {
+            if (_push2) {
+              _push2(`${ssrInterpolate(trans("Read More"))} <i class="${ssrRenderClass(arrowIcon.value)}" data-v-6bbd2d6c${_scopeId}></i>`);
+            } else {
+              return [
+                createTextVNode(toDisplayString(trans("Read More")) + " ", 1),
+                createVNode("i", { class: arrowIcon.value }, null, 2)
+              ];
+            }
+          }),
+          _: 1
+        }, _parent));
+        _push(`</div></div><!--]-->`);
+      }
+      _push(`</div>`);
+    };
   }
 };
-const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
+const _sfc_setup$m = _sfc_main$m.setup;
+_sfc_main$m.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("resources/js/Components/ServiceCard.vue");
+  return _sfc_setup$m ? _sfc_setup$m(props, ctx) : void 0;
+};
+const ServiceCard = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-6bbd2d6c"]]);
+const _sfc_main$l = {
+  __name: "BlogCard",
+  __ssrInlineRender: true,
+  props: {
+    blog: {
+      type: Object,
+      required: true
+    }
+  },
+  setup(__props) {
+    const page = usePage();
+    const trans = (key) => page.props.translations[key] || key;
+    const locale = computed(() => page.props.locale || "en");
+    const arrowIcon = computed(() => {
+      return locale.value === "ar" ? "fa-solid fa-arrow-left" : "fa-solid fa-arrow-right";
+    });
+    const formatDate = (dateString, type = "full") => {
+      if (!dateString) return "";
+      const date = new Date(dateString);
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      if (type === "day") {
+        return date.getDate().toString().padStart(2, "0");
+      } else if (type === "month") {
+        return months[date.getMonth()];
+      }
+      return date.toLocaleDateString();
+    };
+    const getBlogDay = (blog) => {
+      if (blog.created_at_day) {
+        return blog.created_at_day;
+      }
+      if (blog.created_at) {
+        return formatDate(blog.created_at, "day");
+      }
+      return "";
+    };
+    const getBlogMonth = (blog) => {
+      if (blog.created_at_month) {
+        return blog.created_at_month;
+      }
+      if (blog.created_at) {
+        return formatDate(blog.created_at, "month");
+      }
+      return "";
+    };
+    const truncate = (text, length) => {
+      if (!text) return "";
+      return text.length > length ? text.substring(0, length) + "..." : text;
+    };
+    const getBlogUrl = (blog) => {
+      if (!blog || !blog.slug) {
+        return "#";
+      }
+      try {
+        return route("blogs.show", blog.slug);
+      } catch (e) {
+        return "#";
+      }
+    };
+    const getBlogTitle = (blog) => {
+      if (!blog || !blog.title) {
+        return "";
+      }
+      if (typeof blog.title === "string") {
+        return blog.title;
+      }
+      if (typeof blog.title === "object") {
+        return blog.title[locale.value] || blog.title["en"] || blog.title[Object.keys(blog.title)[0]] || "";
+      }
+      return "";
+    };
+    const getBlogCategory = (blog) => {
+      if (!blog || !blog.category) {
+        return "";
+      }
+      const category = blog.category;
+      if (typeof category.name === "string") {
+        return category.name;
+      }
+      if (typeof category.name === "object") {
+        return category.name[locale.value] || category.name["en"] || category.name[Object.keys(category.name)[0]] || "";
+      }
+      return "";
+    };
+    const getCategoryUrl = (blog) => {
+      if (!blog || !blog.category || !blog.category.slug) {
+        return "#";
+      }
+      try {
+        return route("blogs.index", { category: blog.category.slug });
+      } catch (e) {
+        return "#";
+      }
+    };
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<div${ssrRenderAttrs(mergeProps({ class: "blog-card" }, _attrs))} data-v-7306828e><div class="latest-blog__item-media" data-v-7306828e>`);
+      _push(ssrRenderComponent(unref(Link), {
+        href: getBlogUrl(__props.blog)
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<img${ssrRenderAttr("src", __props.blog.image_link)}${ssrRenderAttr("alt", getBlogTitle(__props.blog))} class="img-fluid" data-v-7306828e${_scopeId}>`);
+          } else {
+            return [
+              createVNode("img", {
+                src: __props.blog.image_link,
+                alt: getBlogTitle(__props.blog),
+                class: "img-fluid"
+              }, null, 8, ["src", "alt"])
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`</div><div class="latest-blog__item-text news" data-v-7306828e><div class="latest-blog__item-text-meta d-flex" data-v-7306828e><div class="latest-blog__item-text-meta-calender" data-v-7306828e><h4 data-v-7306828e>${ssrInterpolate(getBlogDay(__props.blog))}</h4><p data-v-7306828e>${ssrInterpolate(getBlogMonth(__props.blog))}</p></div>`);
+      if (getBlogCategory(__props.blog)) {
+        _push(`<span data-v-7306828e>`);
+        _push(ssrRenderComponent(unref(Link), {
+          href: getCategoryUrl(__props.blog)
+        }, {
+          default: withCtx((_, _push2, _parent2, _scopeId) => {
+            if (_push2) {
+              _push2(`<i class="fa-regular fa-tag" data-v-7306828e${_scopeId}></i> ${ssrInterpolate(getBlogCategory(__props.blog))}`);
+            } else {
+              return [
+                createVNode("i", { class: "fa-regular fa-tag" }),
+                createTextVNode(" " + toDisplayString(getBlogCategory(__props.blog)), 1)
+              ];
+            }
+          }),
+          _: 1
+        }, _parent));
+        _push(`</span>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</div><div class="latest-blog__item-text-bottom" data-v-7306828e>`);
+      _push(ssrRenderComponent(unref(Link), {
+        href: getBlogUrl(__props.blog)
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<h4 data-v-7306828e${_scopeId}>${ssrInterpolate(truncate(getBlogTitle(__props.blog), 55))}</h4>`);
+          } else {
+            return [
+              createVNode("h4", null, toDisplayString(truncate(getBlogTitle(__props.blog), 55)), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(ssrRenderComponent(unref(Link), {
+        href: getBlogUrl(__props.blog),
+        class: "readmore d-flex align-items-center"
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`${ssrInterpolate(trans("Read More"))} <i class="${ssrRenderClass(arrowIcon.value)}" data-v-7306828e${_scopeId}></i>`);
+          } else {
+            return [
+              createTextVNode(toDisplayString(trans("Read More")) + " ", 1),
+              createVNode("i", { class: arrowIcon.value }, null, 2)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`</div></div></div>`);
+    };
+  }
+};
+const _sfc_setup$l = _sfc_main$l.setup;
+_sfc_main$l.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("resources/js/Components/BlogCard.vue");
+  return _sfc_setup$l ? _sfc_setup$l(props, ctx) : void 0;
+};
+const BlogCard = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["__scopeId", "data-v-7306828e"]]);
+const __default__$f = {
+  components: {
+    AppLayout: _sfc_main$p,
+    ServiceCard,
+    BlogCard
+  }
+};
+const _sfc_main$k = /* @__PURE__ */ Object.assign(__default__$f, {
   __name: "Index",
   __ssrInlineRender: true,
   setup(__props) {
@@ -606,6 +1052,8 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
     computed(() => page.props.slides || []);
     const clients = computed(() => page.props.clients || []);
     const faqs = computed(() => page.props.faqs || []);
+    const testimonials = computed(() => page.props.testimonials || []);
+    const projects = computed(() => page.props.projects || []);
     const translateField = (value) => {
       if (!value) {
         return "";
@@ -625,17 +1073,6 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
     useForm({
       email: ""
     });
-    const formatDate = (dateString, type = "full") => {
-      if (!dateString) return "";
-      const date = new Date(dateString);
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      if (type === "day") {
-        return date.getDate().toString().padStart(2, "0");
-      } else if (type === "month") {
-        return months[date.getMonth()];
-      }
-      return date.toLocaleDateString();
-    };
     const scrollToSection = (id) => {
       if (typeof window === "undefined") return;
       const el = document.getElementById(id);
@@ -655,14 +1092,14 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
       };
       requestAnimationFrame(animate);
     };
-    const arrowIcon = computed(() => {
+    computed(() => {
       return locale.value === "ar" ? "fa-solid fa-arrow-left" : "fa-solid fa-arrow-right";
     });
     const translatedClientName = (client) => translateField(client.name);
     const clientsWithMinLength = computed(() => {
       const raw = clients.value || [];
       if (!raw.length) return [];
-      const min = 5;
+      const min = 10;
       const result = [];
       let repeatKey = 0;
       while (result.length < min) {
@@ -674,7 +1111,7 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
           if (result.length >= min) break;
         }
         repeatKey++;
-        if (repeatKey > 5) break;
+        if (repeatKey > 10) break;
       }
       return result;
     });
@@ -826,12 +1263,12 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
             const count = clientsWithMinLength.value.length;
             new window.Swiper(".trusted-by__slider", {
               slidesPerView: 5,
-              spaceBetween: 30,
-              loop: count > 5,
-              autoplay: count > 5 ? {
+              spaceBetween: 25,
+              loop: count >= 10,
+              autoplay: {
                 delay: 2200,
                 disableOnInteraction: false
-              } : false,
+              },
               breakpoints: {
                 1400: {
                   slidesPerView: 5
@@ -849,7 +1286,7 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
                   slidesPerView: 2
                 },
                 0: {
-                  slidesPerView: 2
+                  slidesPerView: 1
                 }
               }
             });
@@ -862,7 +1299,7 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
       _push(ssrRenderComponent(unref(Head), null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<title data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("Home"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
+            _push2(`<title data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Home"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
           } else {
             return [
               createVNode("title", null, toDisplayString(trans("Home")) + " | " + toDisplayString(seo.value.website_name), 1)
@@ -871,10 +1308,10 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<section class="hero-banner__area position-relative overflow-hidden" data-v-f2cb91dd${_scopeId}><div class="hero-banner__bg" aria-hidden="true" data-v-f2cb91dd${_scopeId}><video class="hero-banner__video" autoplay muted loop playsinline data-v-f2cb91dd${_scopeId}><source${ssrRenderAttr("src", `${asset_path.value}/images/home.mp4`)} type="video/mp4" data-v-f2cb91dd${_scopeId}></video></div><div class="hero-banner__overlay" data-v-f2cb91dd${_scopeId}></div><div class="container h-100" data-v-f2cb91dd${_scopeId}><div class="row align-items-center justify-content-center text-center h-100" data-v-f2cb91dd${_scopeId}><div class="col-xl-10 col-lg-11" data-v-f2cb91dd${_scopeId}><h1 class="hero-banner__title mt-15" data-v-f2cb91dd${_scopeId}><span data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("Sham Vision…"))} <span style="${ssrRenderStyle({ "color": "#CC3333" })}" data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("Your logo shines with us"))}</span></span></h1><p class="hero-banner__subtitle" data-v-f2cb91dd${_scopeId}><span data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("We showcase your logo and identity in a professional manner, creating a strong visual presence that reflects you and places your brand where it deserves to be."))}</span></p><div class="hero-banner__cta d-flex flex-wrap justify-content-center mb-3" data-v-f2cb91dd${_scopeId}>`);
+            _push2(`<section class="hero-banner__area position-relative overflow-hidden" data-v-1cd18eb5${_scopeId}><div class="hero-banner__bg" aria-hidden="true" data-v-1cd18eb5${_scopeId}><video class="hero-banner__video" autoplay muted loop playsinline data-v-1cd18eb5${_scopeId}><source${ssrRenderAttr("src", `${asset_path.value}/images/home.mp4`)} type="video/mp4" data-v-1cd18eb5${_scopeId}></video></div><div class="hero-banner__overlay" data-v-1cd18eb5${_scopeId}></div><div class="container h-100" data-v-1cd18eb5${_scopeId}><div class="row align-items-center justify-content-center text-center h-100" data-v-1cd18eb5${_scopeId}><div class="col-xl-10 col-lg-11" data-v-1cd18eb5${_scopeId}><h1 class="hero-banner__title mt-15 wow fadeInLeft animated" data-wow-delay=".2s" data-v-1cd18eb5${_scopeId}><span data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Sham Vision…"))} <span style="${ssrRenderStyle({ "color": "#CC3333" })}" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Your logo shines with us"))}</span></span></h1><p class="hero-banner__subtitle wow fadeInRight animated" data-wow-delay=".4s" data-v-1cd18eb5${_scopeId}><span data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("We showcase your logo and identity in a professional manner, creating a strong visual presence that reflects you and places your brand where it deserves to be."))}</span></p><div class="hero-banner__cta d-flex flex-wrap justify-content-center mb-3 wow fadeIn animated" data-wow-delay=".6s" data-v-1cd18eb5${_scopeId}>`);
             _push2(ssrRenderComponent(unref(Link), {
               href: _ctx.route("contact-us"),
               class: "rr-btn"
@@ -890,15 +1327,15 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
               }),
               _: 1
             }, _parent2, _scopeId));
-            _push2(`</div><div class="hero-banner__stats d-none d-lg-block" data-v-f2cb91dd${_scopeId}><div class="row g-3 justify-content-center" data-v-f2cb91dd${_scopeId}><div class="col-xl-3 col-lg-3 col-md-6 col-sm-6" data-v-f2cb91dd${_scopeId}><div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1s" data-v-f2cb91dd${_scopeId}><div class="latest-counter__content__counter-img" data-v-f2cb91dd${_scopeId}><img${ssrRenderAttr("src", asset_path.value + "images/counter/home1-counter-up-1.svg")} alt="img not found" data-v-f2cb91dd${_scopeId}></div><h5 dir="ltr" data-v-f2cb91dd${_scopeId}><span class="count" data-v-f2cb91dd${_scopeId}>1500</span>+</h5><span data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("Satisfied Customer"))}</span></div></div><div class="col-xl-3 col-lg-3 col-md-6 col-sm-6" data-v-f2cb91dd${_scopeId}><div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1.2s" data-v-f2cb91dd${_scopeId}><div class="latest-counter__content__counter-img" data-v-f2cb91dd${_scopeId}><img${ssrRenderAttr("src", asset_path.value + "images/counter/home1-counter-up-2.svg")} alt="img not found" data-v-f2cb91dd${_scopeId}></div><h5 dir="ltr" data-v-f2cb91dd${_scopeId}><span class="count" data-v-f2cb91dd${_scopeId}>10000</span>+</h5><span data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("Completed Projects"))}</span></div></div><div class="col-xl-3 col-lg-3 col-md-6 col-sm-6" data-v-f2cb91dd${_scopeId}><div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1.4s" data-v-f2cb91dd${_scopeId}><div class="latest-counter__content__counter-img man-icon" data-v-f2cb91dd${_scopeId}><img${ssrRenderAttr("src", asset_path.value + "images/counter/home1-counter-up-3.svg")} alt="img not found" data-v-f2cb91dd${_scopeId}></div><h5 dir="ltr" data-v-f2cb91dd${_scopeId}><span class="count" data-v-f2cb91dd${_scopeId}>260</span>+</h5><span data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("Experienced Team"))}</span></div></div><div class="col-xl-3 col-lg-3 col-md-6 col-sm-6" data-v-f2cb91dd${_scopeId}><div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1.6s" data-v-f2cb91dd${_scopeId}><div class="latest-counter__content__counter-img ellipse-icon" data-v-f2cb91dd${_scopeId}><img${ssrRenderAttr("src", asset_path.value + "images/counter/home1-counter-up-4.svg")} alt="img not found" data-v-f2cb91dd${_scopeId}></div><h5 dir="ltr" data-v-f2cb91dd${_scopeId}><span class="count" data-v-f2cb91dd${_scopeId}>12</span>+</h5><span data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("Years Of Experience"))}</span></div></div></div></div><button type="button" class="rr-btn hero-banner__btn hero-banner__btn--outline d-inline-block d-lg-none" data-v-f2cb91dd${_scopeId}><span data-v-f2cb91dd${_scopeId}><i class="fa-thin fa-chevrons-down fa-lg" data-v-f2cb91dd${_scopeId}></i></span></button></div></div></div></section>`);
+            _push2(`</div><div class="hero-banner__stats d-none d-lg-block" data-v-1cd18eb5${_scopeId}><div class="row g-3 justify-content-center" data-v-1cd18eb5${_scopeId}><div class="col-xl-3 col-lg-3 col-md-6 col-sm-6" data-v-1cd18eb5${_scopeId}><div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1s" data-v-1cd18eb5${_scopeId}><div class="latest-counter__content__counter-img" data-v-1cd18eb5${_scopeId}><img${ssrRenderAttr("src", asset_path.value + "images/counter/home1-counter-up-1.svg")} alt="img not found" data-v-1cd18eb5${_scopeId}></div><h5 dir="ltr" data-v-1cd18eb5${_scopeId}><span class="count" data-v-1cd18eb5${_scopeId}>1500</span>+</h5><span data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Satisfied Customer"))}</span></div></div><div class="col-xl-3 col-lg-3 col-md-6 col-sm-6" data-v-1cd18eb5${_scopeId}><div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1.2s" data-v-1cd18eb5${_scopeId}><div class="latest-counter__content__counter-img" data-v-1cd18eb5${_scopeId}><img${ssrRenderAttr("src", asset_path.value + "images/counter/home1-counter-up-2.svg")} alt="img not found" data-v-1cd18eb5${_scopeId}></div><h5 dir="ltr" data-v-1cd18eb5${_scopeId}><span class="count" data-v-1cd18eb5${_scopeId}>10000</span>+</h5><span data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Completed Projects"))}</span></div></div><div class="col-xl-3 col-lg-3 col-md-6 col-sm-6" data-v-1cd18eb5${_scopeId}><div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1.4s" data-v-1cd18eb5${_scopeId}><div class="latest-counter__content__counter-img man-icon" data-v-1cd18eb5${_scopeId}><img${ssrRenderAttr("src", asset_path.value + "images/counter/home1-counter-up-3.svg")} alt="img not found" data-v-1cd18eb5${_scopeId}></div><h5 dir="ltr" data-v-1cd18eb5${_scopeId}><span class="count" data-v-1cd18eb5${_scopeId}>260</span>+</h5><span data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Experienced Team"))}</span></div></div><div class="col-xl-3 col-lg-3 col-md-6 col-sm-6" data-v-1cd18eb5${_scopeId}><div class="latest-counter__content text-center wow fadeInLeft animated" data-wow-delay="1.6s" data-v-1cd18eb5${_scopeId}><div class="latest-counter__content__counter-img ellipse-icon" data-v-1cd18eb5${_scopeId}><img${ssrRenderAttr("src", asset_path.value + "images/counter/home1-counter-up-4.svg")} alt="img not found" data-v-1cd18eb5${_scopeId}></div><h5 dir="ltr" data-v-1cd18eb5${_scopeId}><span class="count" data-v-1cd18eb5${_scopeId}>12</span>+</h5><span data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Years Of Experience"))}</span></div></div></div></div><button type="button" class="rr-btn hero-banner__btn hero-banner__btn--outline d-inline-block d-lg-none" data-v-1cd18eb5${_scopeId}><span data-v-1cd18eb5${_scopeId}><i class="fa-thin fa-chevrons-down fa-lg" data-v-1cd18eb5${_scopeId}></i></span></button></div></div></div></section>`);
             if (clientsWithMinLength.value.length) {
-              _push2(`<section class="trusted-by__area section-space overflow-hidden py-0 mt-5" data-v-f2cb91dd${_scopeId}><div class="container" data-v-f2cb91dd${_scopeId}><div class="swiper trusted-by__slider" data-v-f2cb91dd${_scopeId}><div class="swiper-wrapper align-items-center" data-v-f2cb91dd${_scopeId}><!--[-->`);
+              _push2(`<section class="trusted-by__area section-space overflow-hidden py-0 mt-5" data-v-1cd18eb5${_scopeId}><div class="container" data-v-1cd18eb5${_scopeId}><div class="swiper trusted-by__slider" data-v-1cd18eb5${_scopeId}><div class="swiper-wrapper align-items-center" data-v-1cd18eb5${_scopeId}><!--[-->`);
               ssrRenderList(clientsWithMinLength.value, (client) => {
-                _push2(`<div class="swiper-slide trusted-by__slide" data-v-f2cb91dd${_scopeId}><div class="trusted-by__item" data-v-f2cb91dd${_scopeId}><div class="trusted-by__logo-wrapper" data-v-f2cb91dd${_scopeId}>`);
+                _push2(`<div class="swiper-slide trusted-by__slide" data-v-1cd18eb5${_scopeId}><div class="trusted-by__item" data-v-1cd18eb5${_scopeId}><div class="trusted-by__logo-wrapper" data-v-1cd18eb5${_scopeId}>`);
                 if (client.link) {
-                  _push2(`<a${ssrRenderAttr("href", client.link)} target="_blank" rel="noopener" class="trusted-by__logo-link" data-v-f2cb91dd${_scopeId}><img${ssrRenderAttr("src", storage_path.value + client.image)}${ssrRenderAttr("alt", translatedClientName(client))} class="trusted-by__logo" loading="lazy" data-v-f2cb91dd${_scopeId}></a>`);
+                  _push2(`<a${ssrRenderAttr("href", client.link)} target="_blank" rel="noopener" class="trusted-by__logo-link" data-v-1cd18eb5${_scopeId}><img${ssrRenderAttr("src", storage_path.value + client.image)}${ssrRenderAttr("alt", translatedClientName(client))} class="trusted-by__logo" loading="lazy" data-v-1cd18eb5${_scopeId}></a>`);
                 } else {
-                  _push2(`<div class="trusted-by__logo-link" data-v-f2cb91dd${_scopeId}><img${ssrRenderAttr("src", storage_path.value + client.image)}${ssrRenderAttr("alt", translatedClientName(client))} class="trusted-by__logo" loading="lazy" data-v-f2cb91dd${_scopeId}></div>`);
+                  _push2(`<div class="trusted-by__logo-link" data-v-1cd18eb5${_scopeId}><img${ssrRenderAttr("src", storage_path.value + client.image)}${ssrRenderAttr("alt", translatedClientName(client))} class="trusted-by__logo" loading="lazy" data-v-1cd18eb5${_scopeId}></div>`);
                 }
                 _push2(`</div></div></div>`);
               });
@@ -907,154 +1344,153 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
               _push2(`<!---->`);
             }
             if (services.value.length) {
-              _push2(`<section id="home-explore" class="services-5__area section-space position-relative" data-v-f2cb91dd${_scopeId}><div class="container custom-container" data-v-f2cb91dd${_scopeId}><div class="blog-top heading-space2 justify-content-center mb-40" data-v-f2cb91dd${_scopeId}><div class="latest-blog__title-wrapper text-center" data-v-f2cb91dd${_scopeId}><h6 class="subtitle wow fadeInLeft animated" data-wow-delay=".2s" data-v-f2cb91dd${_scopeId}><i class="fa fa-briefcase mx-1" data-v-f2cb91dd${_scopeId}></i> ${ssrInterpolate(trans("Our Services"))}</h6><h2 class="title wow fadeInLeft animated" data-wow-delay=".4s" data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("Discover What We Offer"))}</h2></div></div><div class="swiper services-5__active" data-v-f2cb91dd${_scopeId}><div class="swiper-wrapper" data-v-f2cb91dd${_scopeId}><!--[-->`);
+              _push2(`<section id="home-explore" class="services-5__area section-space position-relative" data-v-1cd18eb5${_scopeId}><div class="container custom-container" data-v-1cd18eb5${_scopeId}><div class="blog-top heading-space2 justify-content-center mb-40" data-v-1cd18eb5${_scopeId}><div class="latest-blog__title-wrapper text-center" data-v-1cd18eb5${_scopeId}><h6 class="subtitle wow fadeInLeft animated" data-wow-delay=".2s" data-v-1cd18eb5${_scopeId}><i class="fa fa-briefcase mx-1" data-v-1cd18eb5${_scopeId}></i> ${ssrInterpolate(trans("Our Services"))}</h6><h2 class="title wow fadeInLeft animated" data-wow-delay=".4s" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Discover What We Offer"))}</h2></div></div><div class="swiper services-5__active" data-v-1cd18eb5${_scopeId}><div class="swiper-wrapper" data-v-1cd18eb5${_scopeId}><!--[-->`);
               ssrRenderList(services.value, (service) => {
-                var _a, _b;
-                _push2(`<div class="swiper-slide" data-v-f2cb91dd${_scopeId}><div class="services-1__item" data-v-f2cb91dd${_scopeId}><div class="services__item__thumb-border" data-v-f2cb91dd${_scopeId}><div class="services__item__thumb" data-v-f2cb91dd${_scopeId}>`);
-                if (service.slug) {
-                  _push2(ssrRenderComponent(unref(Link), {
-                    href: _ctx.route("services.show", service.slug)
-                  }, {
-                    default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                      var _a2, _b2;
-                      if (_push3) {
-                        _push3(`<img${ssrRenderAttr("src", service.image_link)}${ssrRenderAttr("alt", ((_a2 = service.title) == null ? void 0 : _a2[locale.value]) || service.title)} data-v-f2cb91dd${_scopeId2}>`);
-                      } else {
-                        return [
-                          createVNode("img", {
-                            src: service.image_link,
-                            alt: ((_b2 = service.title) == null ? void 0 : _b2[locale.value]) || service.title
-                          }, null, 8, ["src", "alt"])
-                        ];
-                      }
-                    }),
-                    _: 2
-                  }, _parent2, _scopeId));
-                } else {
-                  _push2(`<img${ssrRenderAttr("src", service.image_link)}${ssrRenderAttr("alt", ((_a = service.title) == null ? void 0 : _a[locale.value]) || service.title)} data-v-f2cb91dd${_scopeId}>`);
-                }
-                _push2(`</div></div><div class="services__item__text text-center" data-v-f2cb91dd${_scopeId}><h2 class="services__item__title" data-v-f2cb91dd${_scopeId}>`);
-                if (service.slug) {
-                  _push2(ssrRenderComponent(unref(Link), {
-                    href: _ctx.route("services.show", service.slug)
-                  }, {
-                    default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                      var _a2, _b2;
-                      if (_push3) {
-                        _push3(`${ssrInterpolate(((_a2 = service.title) == null ? void 0 : _a2[locale.value]) || service.title)}`);
-                      } else {
-                        return [
-                          createTextVNode(toDisplayString(((_b2 = service.title) == null ? void 0 : _b2[locale.value]) || service.title), 1)
-                        ];
-                      }
-                    }),
-                    _: 2
-                  }, _parent2, _scopeId));
-                } else {
-                  _push2(`<span data-v-f2cb91dd${_scopeId}>${ssrInterpolate(((_b = service.title) == null ? void 0 : _b[locale.value]) || service.title)}</span>`);
-                }
-                _push2(`</h2>`);
-                if (service.items_count) {
-                  _push2(`<span data-v-f2cb91dd${_scopeId}>${ssrInterpolate(service.items_count)} ${ssrInterpolate(trans("Items"))}</span>`);
-                } else {
-                  _push2(`<!---->`);
-                }
-                _push2(`</div></div></div>`);
+                _push2(`<div class="swiper-slide" data-v-1cd18eb5${_scopeId}><div class="latest-blog__item-slide-inner" data-v-1cd18eb5${_scopeId}>`);
+                _push2(ssrRenderComponent(ServiceCard, {
+                  service,
+                  variant: "grid"
+                }, null, _parent2, _scopeId));
+                _push2(`</div></div>`);
               });
-              _push2(`<!--]--></div></div></div><div class="banner__navigation banner__navigation-3 services-5__navigation mt-10" data-v-f2cb91dd${_scopeId}><button class="banner__button-next services-5__button services-5__button-next" data-v-f2cb91dd${_scopeId}>`);
+              _push2(`<!--]--></div></div></div><div class="banner__navigation banner__navigation-3 services-5__navigation mt-10" data-v-1cd18eb5${_scopeId}><button class="banner__button-next services-5__button services-5__button-next" data-v-1cd18eb5${_scopeId}>`);
               if (locale.value === "ar") {
-                _push2(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-f2cb91dd${_scopeId}><path d="M1 10H19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-f2cb91dd${_scopeId}></path><path d="M10 1L19 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-f2cb91dd${_scopeId}></path></svg>`);
+                _push2(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-1cd18eb5${_scopeId}><path d="M1 10H19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path><path d="M10 1L19 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path></svg>`);
               } else {
-                _push2(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-f2cb91dd${_scopeId}><path d="M19 10H1" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-f2cb91dd${_scopeId}></path><path d="M10 1L1 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-f2cb91dd${_scopeId}></path></svg>`);
+                _push2(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-1cd18eb5${_scopeId}><path d="M19 10H1" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path><path d="M10 1L1 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path></svg>`);
               }
-              _push2(`</button><button class="banner__button-prev services-5__button services-5__button-prev" data-v-f2cb91dd${_scopeId}>`);
+              _push2(`</button><button class="banner__button-prev services-5__button services-5__button-prev" data-v-1cd18eb5${_scopeId}>`);
               if (locale.value === "ar") {
-                _push2(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-f2cb91dd${_scopeId}><path d="M19 10H1" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-f2cb91dd${_scopeId}></path><path d="M10 1L1 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-f2cb91dd${_scopeId}></path></svg>`);
+                _push2(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-1cd18eb5${_scopeId}><path d="M19 10H1" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path><path d="M10 1L1 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path></svg>`);
               } else {
-                _push2(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-f2cb91dd${_scopeId}><path d="M1 10H19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-f2cb91dd${_scopeId}></path><path d="M10 1L19 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-f2cb91dd${_scopeId}></path></svg>`);
+                _push2(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-1cd18eb5${_scopeId}><path d="M1 10H19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path><path d="M10 1L19 10L10 19" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path></svg>`);
               }
               _push2(`</button></div></section>`);
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<section class="latest-about2__area section-space overflow-hidden" data-v-f2cb91dd${_scopeId}><div class="container p-relative z-index-1" data-v-f2cb91dd${_scopeId}><div class="latest-about2__all-shape" data-v-f2cb91dd${_scopeId}><div class="latest-about2__all-shape-bg-shape" data-v-f2cb91dd${_scopeId}><img class="upDown-bottom"${ssrRenderAttr("src", asset_path.value + "images/about-us/about2-bg-shape.svg")} alt="img not found" data-v-f2cb91dd${_scopeId}></div><div class="latest-about2__all-shape-circle-shape" data-v-f2cb91dd${_scopeId}><img class="zooming"${ssrRenderAttr("src", asset_path.value + "images/about-us/logo-thump.svg")} alt="img not found" data-v-f2cb91dd${_scopeId}></div></div><div class="row" data-v-f2cb91dd${_scopeId}><div class="col-xl-6 col-lg-6" data-v-f2cb91dd${_scopeId}><div class="latest-about2__content" data-v-f2cb91dd${_scopeId}><h6 class="latest-about2__content-subtitle" data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("About Us"))}</h6><h2 class="latest-about2__content-title" data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("More than 12 years of experience in the field"))}</h2><div class="latest-about2__content-description" data-v-f2cb91dd${_scopeId}><p data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("Sham Vision is one of the leading companies in Syria, with more than 10 years of experience in providing comprehensive and innovative solutions that meet the needs of the advertising and publicity sector. The company has branches in Damascus, Aleppo, and the Idlib region, providing all printing and advertising supplies, including raw materials, inks, and the latest specialized machinery. Thanks to its exclusive agencies from leading Chinese companies, the company guarantees high-quality products at competitive prices. The organization continuously strives to enhance its leadership by expanding its network and focusing on innovation and quality in its services"))}</p></div></div></div><div class="col-lg-6 mt-3" data-v-f2cb91dd${_scopeId}><div class="latest-about2__media" data-v-f2cb91dd${_scopeId}><div class="latest-about2__media-img1 mt-10" data-v-f2cb91dd${_scopeId}><img${ssrRenderAttr("src", storage_path.value + settings.value.about_us_img1)} class="img-fluid" alt="img not found" data-v-f2cb91dd${_scopeId}></div></div></div></div></div></section>`);
+            _push2(`<section class="latest-about2__area section-space overflow-hidden" data-v-1cd18eb5${_scopeId}><div class="container p-relative z-index-1" data-v-1cd18eb5${_scopeId}><div class="latest-about2__all-shape" data-v-1cd18eb5${_scopeId}><div class="latest-about2__all-shape-bg-shape" data-v-1cd18eb5${_scopeId}><img class="upDown-bottom"${ssrRenderAttr("src", asset_path.value + "images/about-us/about2-bg-shape.svg")} alt="img not found" data-v-1cd18eb5${_scopeId}></div><div class="latest-about2__all-shape-circle-shape" data-v-1cd18eb5${_scopeId}><img class="zooming"${ssrRenderAttr("src", asset_path.value + "images/about-us/logo-thump.svg")} alt="img not found" data-v-1cd18eb5${_scopeId}></div></div><div class="row" data-v-1cd18eb5${_scopeId}><div class="col-xl-6 col-lg-6" data-v-1cd18eb5${_scopeId}><div class="latest-about2__content" data-v-1cd18eb5${_scopeId}><h6 class="latest-about2__content-subtitle" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("About Us"))}</h6><h2 class="latest-about2__content-title" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("More than 12 years of experience in the field"))}</h2><div class="latest-about2__content-description" data-v-1cd18eb5${_scopeId}><p data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Sham Vision is one of the leading companies in Syria, with more than 10 years of experience in providing comprehensive and innovative solutions that meet the needs of the advertising and publicity sector. The company has branches in Damascus, Aleppo, and the Idlib region, providing all printing and advertising supplies, including raw materials, inks, and the latest specialized machinery. Thanks to its exclusive agencies from leading Chinese companies, the company guarantees high-quality products at competitive prices. The organization continuously strives to enhance its leadership by expanding its network and focusing on innovation and quality in its services"))}</p></div></div></div><div class="col-lg-6 mt-3" data-v-1cd18eb5${_scopeId}><div class="latest-about2__media" data-v-1cd18eb5${_scopeId}><div class="latest-about2__media-img1 mt-10" data-v-1cd18eb5${_scopeId}><img${ssrRenderAttr("src", storage_path.value + settings.value.about_us_img1)} class="img-fluid" alt="img not found" data-v-1cd18eb5${_scopeId}></div></div></div></div></div></section>`);
+            if (projects.value.length) {
+              _push2(`<section class="latest-feature2__area section-space-top" data-v-1cd18eb5${_scopeId}><div class="container" data-v-1cd18eb5${_scopeId}><div class="row mb-minus-30" data-v-1cd18eb5${_scopeId}><!--[-->`);
+              ssrRenderList(projects.value.slice(0, 2), (project, index) => {
+                _push2(`<div class="col-xl-3 col-lg-6 col-md-6" data-v-1cd18eb5${_scopeId}><div class="latest-feature2__media mb-30" data-v-1cd18eb5${_scopeId}><div class="overlay" data-v-1cd18eb5${_scopeId}></div><span class="number-top" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(index + 1)}</span><div class="overlay-heading" data-v-1cd18eb5${_scopeId}>`);
+                _push2(ssrRenderComponent(unref(Link), {
+                  href: _ctx.route("projects.show", project.slug)
+                }, {
+                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                    if (_push3) {
+                      _push3(`<h6 data-v-1cd18eb5${_scopeId2}>${ssrInterpolate(translateField(project.title))}</h6>`);
+                    } else {
+                      return [
+                        createVNode("h6", null, toDisplayString(translateField(project.title)), 1)
+                      ];
+                    }
+                  }),
+                  _: 2
+                }, _parent2, _scopeId));
+                _push2(`</div><div data-v-1cd18eb5${_scopeId}><img${ssrRenderAttr("src", project.image_link)}${ssrRenderAttr("alt", translateField(project.title))} data-v-1cd18eb5${_scopeId}></div></div></div>`);
+              });
+              _push2(`<!--]-->`);
+              if (projects.value.length) {
+                _push2(`<div class="col-xl-6 col-lg-6" data-v-1cd18eb5${_scopeId}><div class="latest-feature2__content mb-30" data-v-1cd18eb5${_scopeId}><h6 class="latest-feature2__content-sub-title" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Projects"))}</h6><h2 class="latest-feature2__content-title" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Our Projects"))}</h2><div class="latest-feature2__content-description" data-v-1cd18eb5${_scopeId}><p data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Discover more of our recent work crafted for clients across industries."))}</p></div><div class="latest-feature2__content-btn" data-v-1cd18eb5${_scopeId}>`);
+                _push2(ssrRenderComponent(unref(Link), {
+                  href: _ctx.route("projects.index"),
+                  class: "rr-btn"
+                }, {
+                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                    if (_push3) {
+                      _push3(`${ssrInterpolate(trans("View All Projects"))}`);
+                    } else {
+                      return [
+                        createTextVNode(toDisplayString(trans("View All Projects")), 1)
+                      ];
+                    }
+                  }),
+                  _: 1
+                }, _parent2, _scopeId));
+                _push2(`</div></div></div>`);
+              } else {
+                _push2(`<!---->`);
+              }
+              _push2(`<!--[-->`);
+              ssrRenderList(projects.value.slice(2, 6), (project, index) => {
+                _push2(`<div class="col-xl-3 col-lg-4 col-md-6" data-v-1cd18eb5${_scopeId}><div class="latest-feature2__media mb-30" data-v-1cd18eb5${_scopeId}><div class="overlay" data-v-1cd18eb5${_scopeId}></div><span class="number-top" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(index + 3)}</span><div class="overlay-heading" data-v-1cd18eb5${_scopeId}>`);
+                _push2(ssrRenderComponent(unref(Link), {
+                  href: _ctx.route("projects.show", project.slug)
+                }, {
+                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                    if (_push3) {
+                      _push3(`<h6 data-v-1cd18eb5${_scopeId2}>${ssrInterpolate(translateField(project.title))}</h6>`);
+                    } else {
+                      return [
+                        createVNode("h6", null, toDisplayString(translateField(project.title)), 1)
+                      ];
+                    }
+                  }),
+                  _: 2
+                }, _parent2, _scopeId));
+                _push2(`</div><div data-v-1cd18eb5${_scopeId}><img${ssrRenderAttr("src", project.image_link)}${ssrRenderAttr("alt", translateField(project.title))} data-v-1cd18eb5${_scopeId}></div></div></div>`);
+              });
+              _push2(`<!--]--></div></div></section>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            if (testimonials.value.length) {
+              _push2(`<section class="testimonial__area section-space overflow-hidden" data-v-1cd18eb5${_scopeId}><div class="container" data-v-1cd18eb5${_scopeId}><div class="blog-top heading-space2 justify-content-center mb-40" data-v-1cd18eb5${_scopeId}><div class="latest-blog__title-wrapper text-center" data-v-1cd18eb5${_scopeId}><h6 class="subtitle wow fadeInLeft animated" data-wow-delay=".2s" data-v-1cd18eb5${_scopeId}><i class="fa fa-comments mx-1" data-v-1cd18eb5${_scopeId}></i> ${ssrInterpolate(trans("Testimonials"))}</h6><h2 class="title wow fadeInLeft animated" data-wow-delay=".4s" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("What our clients say"))}</h2></div></div><div class="row mb-minus-30" data-v-1cd18eb5${_scopeId}><!--[-->`);
+              ssrRenderList(testimonials.value.slice(0, 6), (testimonial) => {
+                _push2(`<div class="col-lg-4 col-md-6 mb-30" data-v-1cd18eb5${_scopeId}><div class="testimonial-card" data-v-1cd18eb5${_scopeId}><div class="testimonial-card__quote" data-v-1cd18eb5${_scopeId}> “${ssrInterpolate(translateField(testimonial.quote))}” </div><div class="testimonial-card__author" data-v-1cd18eb5${_scopeId}><img${ssrRenderAttr("src", testimonial.avatar_link || asset_path.value + "images/blank.png")}${ssrRenderAttr("alt", translateField(testimonial.name))} loading="lazy" data-v-1cd18eb5${_scopeId}><div data-v-1cd18eb5${_scopeId}><h4 data-v-1cd18eb5${_scopeId}>${ssrInterpolate(translateField(testimonial.name))}</h4><span data-v-1cd18eb5${_scopeId}>${ssrInterpolate(translateField(testimonial.position))}</span></div></div>`);
+                if (testimonial.url) {
+                  _push2(`<a${ssrRenderAttr("href", testimonial.url)} class="testimonial-card__link" target="_blank" rel="noopener" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Visit website"))}</a>`);
+                } else {
+                  _push2(`<!---->`);
+                }
+                _push2(`</div></div>`);
+              });
+              _push2(`<!--]--></div><div class="text-center mt-20" data-v-1cd18eb5${_scopeId}>`);
+              _push2(ssrRenderComponent(unref(Link), {
+                href: _ctx.route("testimonials.index"),
+                class: "rr-btn"
+              }, {
+                default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                  if (_push3) {
+                    _push3(`${ssrInterpolate(trans("View All Testimonials"))}`);
+                  } else {
+                    return [
+                      createTextVNode(toDisplayString(trans("View All Testimonials")), 1)
+                    ];
+                  }
+                }),
+                _: 1
+              }, _parent2, _scopeId));
+              _push2(`</div></div></section>`);
+            } else {
+              _push2(`<!---->`);
+            }
             _push2(ssrRenderComponent(FaqSection, { faqs: faqs.value }, null, _parent2, _scopeId));
-            _push2(ssrRenderComponent(_sfc_main$i, null, null, _parent2, _scopeId));
-            _push2(`<section class="latest-blog__area section-space overflow-hidden latest-blog-bg mt-0" data-v-f2cb91dd${_scopeId}><div class="container" data-v-f2cb91dd${_scopeId}><div class="blog-top heading-space2" data-v-f2cb91dd${_scopeId}><div class="latest-blog__title-wrapper" data-v-f2cb91dd${_scopeId}><h6 class="subtitle wow fadeInLeft animated" data-wow-delay=".2s" data-v-f2cb91dd${_scopeId}><i class="fa fa-newspaper mx-1" data-v-f2cb91dd${_scopeId}></i> ${ssrInterpolate(trans("Blog Posts"))}</h6><h2 class="title wow fadeInLeft animated" data-wow-delay=".4s" data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("Read Latest News & Blogs"))}</h2></div><div class="latest-blog__button-right fadeInRight animated" data-wow-delay=".3s" data-v-f2cb91dd${_scopeId}><button class="small-btn small-btn-transparent blog__slider-button-prev" data-v-f2cb91dd${_scopeId}><svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-f2cb91dd${_scopeId}><path d="M9 17L1 9L9 1" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-f2cb91dd${_scopeId}></path></svg></button><button class="small-btn small-btn-transparent blog__slider-button-next" data-v-f2cb91dd${_scopeId}><svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-f2cb91dd${_scopeId}><path d="M1 17L9 9L1 1" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-f2cb91dd${_scopeId}></path></svg></button></div></div><div class="row" data-v-f2cb91dd${_scopeId}><div class="col-12" data-v-f2cb91dd${_scopeId}><div class="latest-blog__item mb-30 wow fadeInLeft animated" data-wow-delay=".8s" data-v-f2cb91dd${_scopeId}><div class="swiper mySwiper" data-v-f2cb91dd${_scopeId}><div class="swiper-wrapper" data-v-f2cb91dd${_scopeId}>`);
+            _push2(ssrRenderComponent(_sfc_main$o, null, null, _parent2, _scopeId));
+            _push2(`<section class="latest-blog__area section-space overflow-hidden latest-blog-bg mt-0" data-v-1cd18eb5${_scopeId}><div class="container" data-v-1cd18eb5${_scopeId}><div class="blog-top heading-space2" data-v-1cd18eb5${_scopeId}><div class="latest-blog__title-wrapper" data-v-1cd18eb5${_scopeId}><h6 class="subtitle wow fadeInLeft animated" data-wow-delay=".2s" data-v-1cd18eb5${_scopeId}><i class="fa fa-newspaper mx-1" data-v-1cd18eb5${_scopeId}></i> ${ssrInterpolate(trans("Blog Posts"))}</h6><h2 class="title wow fadeInLeft animated" data-wow-delay=".4s" data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("Read Latest News & Blogs"))}</h2></div><div class="latest-blog__button-right fadeInRight animated" data-wow-delay=".3s" data-v-1cd18eb5${_scopeId}><button class="small-btn small-btn-transparent blog__slider-button-prev" type="button" data-v-1cd18eb5${_scopeId}>`);
+            if (locale.value === "ar") {
+              _push2(`<svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-1cd18eb5${_scopeId}><path d="M1 17L9 9L1 1" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path></svg>`);
+            } else {
+              _push2(`<svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-1cd18eb5${_scopeId}><path d="M9 17L1 9L9 1" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path></svg>`);
+            }
+            _push2(`</button><button class="small-btn small-btn-transparent blog__slider-button-next" type="button" data-v-1cd18eb5${_scopeId}>`);
+            if (locale.value === "ar") {
+              _push2(`<svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-1cd18eb5${_scopeId}><path d="M9 17L1 9L9 1" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path></svg>`);
+            } else {
+              _push2(`<svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-1cd18eb5${_scopeId}><path d="M1 17L9 9L1 1" stroke="#001D08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-1cd18eb5${_scopeId}></path></svg>`);
+            }
+            _push2(`</button></div></div><div class="row" data-v-1cd18eb5${_scopeId}><div class="col-12" data-v-1cd18eb5${_scopeId}><div class="latest-blog__item mb-30 wow fadeInLeft animated" data-wow-delay=".8s" data-v-1cd18eb5${_scopeId}><div class="swiper mySwiper" data-v-1cd18eb5${_scopeId}><div class="swiper-wrapper" data-v-1cd18eb5${_scopeId}>`);
             if (posts.value.length === 0) {
-              _push2(`<div class="swiper-slide" data-v-f2cb91dd${_scopeId}><div class="text-center p-4" data-v-f2cb91dd${_scopeId}><p data-v-f2cb91dd${_scopeId}>${ssrInterpolate(trans("No blog posts available at the moment."))}</p></div></div>`);
+              _push2(`<div class="swiper-slide" data-v-1cd18eb5${_scopeId}><div class="text-center p-4" data-v-1cd18eb5${_scopeId}><p data-v-1cd18eb5${_scopeId}>${ssrInterpolate(trans("No blog posts available at the moment."))}</p></div></div>`);
             } else {
               _push2(`<!---->`);
             }
             _push2(`<!--[-->`);
             ssrRenderList(posts.value, (post) => {
-              _push2(`<div class="swiper-slide latest-blog__item-slide pb-30" data-v-f2cb91dd${_scopeId}><div class="latest-blog__item-slide-inner" data-v-f2cb91dd${_scopeId}><div class="latest-blog__item-media" data-v-f2cb91dd${_scopeId}>`);
-              _push2(ssrRenderComponent(unref(Link), {
-                href: _ctx.route("blogs.show", post.slug)
-              }, {
-                default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                  if (_push3) {
-                    _push3(`<img${ssrRenderAttr("src", post.image_link)}${ssrRenderAttr("alt", post.title)} class="img-fluid" data-v-f2cb91dd${_scopeId2}>`);
-                  } else {
-                    return [
-                      createVNode("img", {
-                        src: post.image_link,
-                        alt: post.title,
-                        class: "img-fluid"
-                      }, null, 8, ["src", "alt"])
-                    ];
-                  }
-                }),
-                _: 2
-              }, _parent2, _scopeId));
-              _push2(`</div><div class="latest-blog__item-text news" data-v-f2cb91dd${_scopeId}><div class="latest-blog__item-text-meta d-flex" data-v-f2cb91dd${_scopeId}><div class="latest-blog__item-text-meta-calender" data-v-f2cb91dd${_scopeId}><h4 data-v-f2cb91dd${_scopeId}>${ssrInterpolate(formatDate(post.created_at, "day"))}</h4><p data-v-f2cb91dd${_scopeId}>${ssrInterpolate(formatDate(post.created_at, "month"))}</p></div><span data-v-f2cb91dd${_scopeId}>`);
-              _push2(ssrRenderComponent(unref(Link), {
-                href: _ctx.route("blogs.index", { category: post.category.slug })
-              }, {
-                default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                  if (_push3) {
-                    _push3(`<i class="fa-regular fa-tag" data-v-f2cb91dd${_scopeId2}></i> ${ssrInterpolate(post.category.name[locale.value])}`);
-                  } else {
-                    return [
-                      createVNode("i", { class: "fa-regular fa-tag" }),
-                      createTextVNode(" " + toDisplayString(post.category.name[locale.value]), 1)
-                    ];
-                  }
-                }),
-                _: 2
-              }, _parent2, _scopeId));
-              _push2(`</span></div><div class="latest-blog__item-text-bottom" data-v-f2cb91dd${_scopeId}>`);
-              _push2(ssrRenderComponent(unref(Link), {
-                href: _ctx.route("blogs.show", post.slug)
-              }, {
-                default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                  if (_push3) {
-                    _push3(`<h4 data-v-f2cb91dd${_scopeId2}>${ssrInterpolate(post.title[locale.value])}</h4>`);
-                  } else {
-                    return [
-                      createVNode("h4", null, toDisplayString(post.title[locale.value]), 1)
-                    ];
-                  }
-                }),
-                _: 2
-              }, _parent2, _scopeId));
-              _push2(ssrRenderComponent(unref(Link), {
-                href: _ctx.route("blogs.show", post.slug),
-                class: "readmore d-flex align-items-center"
-              }, {
-                default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                  if (_push3) {
-                    _push3(`${ssrInterpolate(trans("Read More"))} <i class="${ssrRenderClass(arrowIcon.value)}" data-v-f2cb91dd${_scopeId2}></i>`);
-                  } else {
-                    return [
-                      createTextVNode(toDisplayString(trans("Read More")) + " ", 1),
-                      createVNode("i", { class: arrowIcon.value }, null, 2)
-                    ];
-                  }
-                }),
-                _: 2
-              }, _parent2, _scopeId));
-              _push2(`</div></div></div></div>`);
+              _push2(`<div class="swiper-slide latest-blog__item-slide pb-30" data-v-1cd18eb5${_scopeId}><div class="latest-blog__item-slide-inner" data-v-1cd18eb5${_scopeId}>`);
+              _push2(ssrRenderComponent(BlogCard, { blog: post }, null, _parent2, _scopeId));
+              _push2(`</div></div>`);
             });
             _push2(`<!--]--></div></div></div></div></div></div></section>`);
           } else {
@@ -1081,16 +1517,25 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
                 createVNode("div", { class: "container h-100" }, [
                   createVNode("div", { class: "row align-items-center justify-content-center text-center h-100" }, [
                     createVNode("div", { class: "col-xl-10 col-lg-11" }, [
-                      createVNode("h1", { class: "hero-banner__title mt-15" }, [
+                      createVNode("h1", {
+                        class: "hero-banner__title mt-15 wow fadeInLeft animated",
+                        "data-wow-delay": ".2s"
+                      }, [
                         createVNode("span", null, [
                           createTextVNode(toDisplayString(trans("Sham Vision…")) + " ", 1),
                           createVNode("span", { style: { "color": "#CC3333" } }, toDisplayString(trans("Your logo shines with us")), 1)
                         ])
                       ]),
-                      createVNode("p", { class: "hero-banner__subtitle" }, [
+                      createVNode("p", {
+                        class: "hero-banner__subtitle wow fadeInRight animated",
+                        "data-wow-delay": ".4s"
+                      }, [
                         createVNode("span", null, toDisplayString(trans("We showcase your logo and identity in a professional manner, creating a strong visual presence that reflects you and places your brand where it deserves to be.")), 1)
                       ]),
-                      createVNode("div", { class: "hero-banner__cta d-flex flex-wrap justify-content-center mb-3" }, [
+                      createVNode("div", {
+                        class: "hero-banner__cta d-flex flex-wrap justify-content-center mb-3 wow fadeIn animated",
+                        "data-wow-delay": ".6s"
+                      }, [
                         createVNode(unref(Link), {
                           href: _ctx.route("contact-us"),
                           class: "rr-btn"
@@ -1260,52 +1705,15 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
                   createVNode("div", { class: "swiper services-5__active" }, [
                     createVNode("div", { class: "swiper-wrapper" }, [
                       (openBlock(true), createBlock(Fragment, null, renderList(services.value, (service) => {
-                        var _a, _b;
                         return openBlock(), createBlock("div", {
                           class: "swiper-slide",
                           key: service.id || service.slug
                         }, [
-                          createVNode("div", { class: "services-1__item" }, [
-                            createVNode("div", { class: "services__item__thumb-border" }, [
-                              createVNode("div", { class: "services__item__thumb" }, [
-                                service.slug ? (openBlock(), createBlock(unref(Link), {
-                                  key: 0,
-                                  href: _ctx.route("services.show", service.slug)
-                                }, {
-                                  default: withCtx(() => {
-                                    var _a2;
-                                    return [
-                                      createVNode("img", {
-                                        src: service.image_link,
-                                        alt: ((_a2 = service.title) == null ? void 0 : _a2[locale.value]) || service.title
-                                      }, null, 8, ["src", "alt"])
-                                    ];
-                                  }),
-                                  _: 2
-                                }, 1032, ["href"])) : (openBlock(), createBlock("img", {
-                                  key: 1,
-                                  src: service.image_link,
-                                  alt: ((_a = service.title) == null ? void 0 : _a[locale.value]) || service.title
-                                }, null, 8, ["src", "alt"]))
-                              ])
-                            ]),
-                            createVNode("div", { class: "services__item__text text-center" }, [
-                              createVNode("h2", { class: "services__item__title" }, [
-                                service.slug ? (openBlock(), createBlock(unref(Link), {
-                                  key: 0,
-                                  href: _ctx.route("services.show", service.slug)
-                                }, {
-                                  default: withCtx(() => {
-                                    var _a2;
-                                    return [
-                                      createTextVNode(toDisplayString(((_a2 = service.title) == null ? void 0 : _a2[locale.value]) || service.title), 1)
-                                    ];
-                                  }),
-                                  _: 2
-                                }, 1032, ["href"])) : (openBlock(), createBlock("span", { key: 1 }, toDisplayString(((_b = service.title) == null ? void 0 : _b[locale.value]) || service.title), 1))
-                              ]),
-                              service.items_count ? (openBlock(), createBlock("span", { key: 0 }, toDisplayString(service.items_count) + " " + toDisplayString(trans("Items")), 1)) : createCommentVNode("", true)
-                            ])
+                          createVNode("div", { class: "latest-blog__item-slide-inner" }, [
+                            createVNode(ServiceCard, {
+                              service,
+                              variant: "grid"
+                            }, null, 8, ["service"])
                           ])
                         ]);
                       }), 128))
@@ -1451,8 +1859,157 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
                   ])
                 ])
               ]),
+              projects.value.length ? (openBlock(), createBlock("section", {
+                key: 2,
+                class: "latest-feature2__area section-space-top"
+              }, [
+                createVNode("div", { class: "container" }, [
+                  createVNode("div", { class: "row mb-minus-30" }, [
+                    (openBlock(true), createBlock(Fragment, null, renderList(projects.value.slice(0, 2), (project, index) => {
+                      return openBlock(), createBlock("div", {
+                        key: project.id,
+                        class: "col-xl-3 col-lg-6 col-md-6"
+                      }, [
+                        createVNode("div", { class: "latest-feature2__media mb-30" }, [
+                          createVNode("div", { class: "overlay" }),
+                          createVNode("span", { class: "number-top" }, toDisplayString(index + 1), 1),
+                          createVNode("div", { class: "overlay-heading" }, [
+                            createVNode(unref(Link), {
+                              href: _ctx.route("projects.show", project.slug)
+                            }, {
+                              default: withCtx(() => [
+                                createVNode("h6", null, toDisplayString(translateField(project.title)), 1)
+                              ]),
+                              _: 2
+                            }, 1032, ["href"])
+                          ]),
+                          createVNode("div", null, [
+                            createVNode("img", {
+                              src: project.image_link,
+                              alt: translateField(project.title)
+                            }, null, 8, ["src", "alt"])
+                          ])
+                        ])
+                      ]);
+                    }), 128)),
+                    projects.value.length ? (openBlock(), createBlock("div", {
+                      key: 0,
+                      class: "col-xl-6 col-lg-6"
+                    }, [
+                      createVNode("div", { class: "latest-feature2__content mb-30" }, [
+                        createVNode("h6", { class: "latest-feature2__content-sub-title" }, toDisplayString(trans("Projects")), 1),
+                        createVNode("h2", { class: "latest-feature2__content-title" }, toDisplayString(trans("Our Projects")), 1),
+                        createVNode("div", { class: "latest-feature2__content-description" }, [
+                          createVNode("p", null, toDisplayString(trans("Discover more of our recent work crafted for clients across industries.")), 1)
+                        ]),
+                        createVNode("div", { class: "latest-feature2__content-btn" }, [
+                          createVNode(unref(Link), {
+                            href: _ctx.route("projects.index"),
+                            class: "rr-btn"
+                          }, {
+                            default: withCtx(() => [
+                              createTextVNode(toDisplayString(trans("View All Projects")), 1)
+                            ]),
+                            _: 1
+                          }, 8, ["href"])
+                        ])
+                      ])
+                    ])) : createCommentVNode("", true),
+                    (openBlock(true), createBlock(Fragment, null, renderList(projects.value.slice(2, 6), (project, index) => {
+                      return openBlock(), createBlock("div", {
+                        key: project.id,
+                        class: "col-xl-3 col-lg-4 col-md-6"
+                      }, [
+                        createVNode("div", { class: "latest-feature2__media mb-30" }, [
+                          createVNode("div", { class: "overlay" }),
+                          createVNode("span", { class: "number-top" }, toDisplayString(index + 3), 1),
+                          createVNode("div", { class: "overlay-heading" }, [
+                            createVNode(unref(Link), {
+                              href: _ctx.route("projects.show", project.slug)
+                            }, {
+                              default: withCtx(() => [
+                                createVNode("h6", null, toDisplayString(translateField(project.title)), 1)
+                              ]),
+                              _: 2
+                            }, 1032, ["href"])
+                          ]),
+                          createVNode("div", null, [
+                            createVNode("img", {
+                              src: project.image_link,
+                              alt: translateField(project.title)
+                            }, null, 8, ["src", "alt"])
+                          ])
+                        ])
+                      ]);
+                    }), 128))
+                  ])
+                ])
+              ])) : createCommentVNode("", true),
+              testimonials.value.length ? (openBlock(), createBlock("section", {
+                key: 3,
+                class: "testimonial__area section-space overflow-hidden"
+              }, [
+                createVNode("div", { class: "container" }, [
+                  createVNode("div", { class: "blog-top heading-space2 justify-content-center mb-40" }, [
+                    createVNode("div", { class: "latest-blog__title-wrapper text-center" }, [
+                      createVNode("h6", {
+                        class: "subtitle wow fadeInLeft animated",
+                        "data-wow-delay": ".2s"
+                      }, [
+                        createVNode("i", { class: "fa fa-comments mx-1" }),
+                        createTextVNode(" " + toDisplayString(trans("Testimonials")), 1)
+                      ]),
+                      createVNode("h2", {
+                        class: "title wow fadeInLeft animated",
+                        "data-wow-delay": ".4s"
+                      }, toDisplayString(trans("What our clients say")), 1)
+                    ])
+                  ]),
+                  createVNode("div", { class: "row mb-minus-30" }, [
+                    (openBlock(true), createBlock(Fragment, null, renderList(testimonials.value.slice(0, 6), (testimonial) => {
+                      return openBlock(), createBlock("div", {
+                        key: testimonial.id,
+                        class: "col-lg-4 col-md-6 mb-30"
+                      }, [
+                        createVNode("div", { class: "testimonial-card" }, [
+                          createVNode("div", { class: "testimonial-card__quote" }, " “" + toDisplayString(translateField(testimonial.quote)) + "” ", 1),
+                          createVNode("div", { class: "testimonial-card__author" }, [
+                            createVNode("img", {
+                              src: testimonial.avatar_link || asset_path.value + "images/blank.png",
+                              alt: translateField(testimonial.name),
+                              loading: "lazy"
+                            }, null, 8, ["src", "alt"]),
+                            createVNode("div", null, [
+                              createVNode("h4", null, toDisplayString(translateField(testimonial.name)), 1),
+                              createVNode("span", null, toDisplayString(translateField(testimonial.position)), 1)
+                            ])
+                          ]),
+                          testimonial.url ? (openBlock(), createBlock("a", {
+                            key: 0,
+                            href: testimonial.url,
+                            class: "testimonial-card__link",
+                            target: "_blank",
+                            rel: "noopener"
+                          }, toDisplayString(trans("Visit website")), 9, ["href"])) : createCommentVNode("", true)
+                        ])
+                      ]);
+                    }), 128))
+                  ]),
+                  createVNode("div", { class: "text-center mt-20" }, [
+                    createVNode(unref(Link), {
+                      href: _ctx.route("testimonials.index"),
+                      class: "rr-btn"
+                    }, {
+                      default: withCtx(() => [
+                        createTextVNode(toDisplayString(trans("View All Testimonials")), 1)
+                      ]),
+                      _: 1
+                    }, 8, ["href"])
+                  ])
+                ])
+              ])) : createCommentVNode("", true),
               createVNode(FaqSection, { faqs: faqs.value }, null, 8, ["faqs"]),
-              createVNode(_sfc_main$i),
+              createVNode(_sfc_main$o),
               createVNode("section", { class: "latest-blog__area section-space overflow-hidden latest-blog-bg mt-0" }, [
                 createVNode("div", { class: "container" }, [
                   createVNode("div", { class: "blog-top heading-space2" }, [
@@ -1473,8 +2030,27 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
                       class: "latest-blog__button-right fadeInRight animated",
                       "data-wow-delay": ".3s"
                     }, [
-                      createVNode("button", { class: "small-btn small-btn-transparent blog__slider-button-prev" }, [
-                        (openBlock(), createBlock("svg", {
+                      createVNode("button", {
+                        class: "small-btn small-btn-transparent blog__slider-button-prev",
+                        type: "button"
+                      }, [
+                        locale.value === "ar" ? (openBlock(), createBlock("svg", {
+                          key: 0,
+                          width: "10",
+                          height: "18",
+                          viewBox: "0 0 10 18",
+                          fill: "none",
+                          xmlns: "http://www.w3.org/2000/svg"
+                        }, [
+                          createVNode("path", {
+                            d: "M1 17L9 9L1 1",
+                            stroke: "#001D08",
+                            "stroke-width": "2",
+                            "stroke-linecap": "round",
+                            "stroke-linejoin": "round"
+                          })
+                        ])) : (openBlock(), createBlock("svg", {
+                          key: 1,
                           width: "10",
                           height: "18",
                           viewBox: "0 0 10 18",
@@ -1490,8 +2066,27 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
                           })
                         ]))
                       ]),
-                      createVNode("button", { class: "small-btn small-btn-transparent blog__slider-button-next" }, [
-                        (openBlock(), createBlock("svg", {
+                      createVNode("button", {
+                        class: "small-btn small-btn-transparent blog__slider-button-next",
+                        type: "button"
+                      }, [
+                        locale.value === "ar" ? (openBlock(), createBlock("svg", {
+                          key: 0,
+                          width: "10",
+                          height: "18",
+                          viewBox: "0 0 10 18",
+                          fill: "none",
+                          xmlns: "http://www.w3.org/2000/svg"
+                        }, [
+                          createVNode("path", {
+                            d: "M9 17L1 9L9 1",
+                            stroke: "#001D08",
+                            "stroke-width": "2",
+                            "stroke-linecap": "round",
+                            "stroke-linejoin": "round"
+                          })
+                        ])) : (openBlock(), createBlock("svg", {
+                          key: 1,
                           width: "10",
                           height: "18",
                           viewBox: "0 0 10 18",
@@ -1531,59 +2126,7 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
                                 class: "swiper-slide latest-blog__item-slide pb-30"
                               }, [
                                 createVNode("div", { class: "latest-blog__item-slide-inner" }, [
-                                  createVNode("div", { class: "latest-blog__item-media" }, [
-                                    createVNode(unref(Link), {
-                                      href: _ctx.route("blogs.show", post.slug)
-                                    }, {
-                                      default: withCtx(() => [
-                                        createVNode("img", {
-                                          src: post.image_link,
-                                          alt: post.title,
-                                          class: "img-fluid"
-                                        }, null, 8, ["src", "alt"])
-                                      ]),
-                                      _: 2
-                                    }, 1032, ["href"])
-                                  ]),
-                                  createVNode("div", { class: "latest-blog__item-text news" }, [
-                                    createVNode("div", { class: "latest-blog__item-text-meta d-flex" }, [
-                                      createVNode("div", { class: "latest-blog__item-text-meta-calender" }, [
-                                        createVNode("h4", null, toDisplayString(formatDate(post.created_at, "day")), 1),
-                                        createVNode("p", null, toDisplayString(formatDate(post.created_at, "month")), 1)
-                                      ]),
-                                      createVNode("span", null, [
-                                        createVNode(unref(Link), {
-                                          href: _ctx.route("blogs.index", { category: post.category.slug })
-                                        }, {
-                                          default: withCtx(() => [
-                                            createVNode("i", { class: "fa-regular fa-tag" }),
-                                            createTextVNode(" " + toDisplayString(post.category.name[locale.value]), 1)
-                                          ]),
-                                          _: 2
-                                        }, 1032, ["href"])
-                                      ])
-                                    ]),
-                                    createVNode("div", { class: "latest-blog__item-text-bottom" }, [
-                                      createVNode(unref(Link), {
-                                        href: _ctx.route("blogs.show", post.slug)
-                                      }, {
-                                        default: withCtx(() => [
-                                          createVNode("h4", null, toDisplayString(post.title[locale.value]), 1)
-                                        ]),
-                                        _: 2
-                                      }, 1032, ["href"]),
-                                      createVNode(unref(Link), {
-                                        href: _ctx.route("blogs.show", post.slug),
-                                        class: "readmore d-flex align-items-center"
-                                      }, {
-                                        default: withCtx(() => [
-                                          createTextVNode(toDisplayString(trans("Read More")) + " ", 1),
-                                          createVNode("i", { class: arrowIcon.value }, null, 2)
-                                        ]),
-                                        _: 1
-                                      }, 8, ["href"])
-                                    ])
-                                  ])
+                                  createVNode(BlogCard, { blog: post }, null, 8, ["blog"])
                                 ])
                               ]);
                             }), 128))
@@ -1603,23 +2146,23 @@ const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$c, {
     };
   }
 });
-const _sfc_setup$g = _sfc_main$g.setup;
-_sfc_main$g.setup = (props, ctx) => {
+const _sfc_setup$k = _sfc_main$k.setup;
+_sfc_main$k.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Base/resources/assets/js/Pages/Index.vue");
-  return _sfc_setup$g ? _sfc_setup$g(props, ctx) : void 0;
+  return _sfc_setup$k ? _sfc_setup$k(props, ctx) : void 0;
 };
-const Index$1 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["__scopeId", "data-v-f2cb91dd"]]);
+const Index$2 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["__scopeId", "data-v-1cd18eb5"]]);
 const __vite_glob_0_0 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: Index$1
+  default: Index$2
 }, Symbol.toStringTag, { value: "Module" }));
-const __default__$b = {
+const __default__$e = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p
   }
 };
-const _sfc_main$f = /* @__PURE__ */ Object.assign(__default__$b, {
+const _sfc_main$j = /* @__PURE__ */ Object.assign(__default__$e, {
   __name: "AboutUs",
   __ssrInlineRender: true,
   setup(__props) {
@@ -1634,7 +2177,7 @@ const _sfc_main$f = /* @__PURE__ */ Object.assign(__default__$b, {
       _push(ssrRenderComponent(unref(Head), null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<title data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("About Us"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
+            _push2(`<title data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("About Us"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
           } else {
             return [
               createVNode("title", null, toDisplayString(trans("About Us")) + " | " + toDisplayString(seo.value.website_name), 1)
@@ -1643,10 +2186,10 @@ const _sfc_main$f = /* @__PURE__ */ Object.assign(__default__$b, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-1bd5c1d5${_scopeId}><div class="container" data-v-1bd5c1d5${_scopeId}><div class="row align-items-center justify-content-center m-auto" data-v-1bd5c1d5${_scopeId}><div class="col-12" data-v-1bd5c1d5${_scopeId}><div class="breadcrumb__content text-center" data-v-1bd5c1d5${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-1bd5c1d5${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("About Us"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-1bd5c1d5${_scopeId}><nav data-v-1bd5c1d5${_scopeId}><ul data-v-1bd5c1d5${_scopeId}><li data-v-1bd5c1d5${_scopeId}><span data-v-1bd5c1d5${_scopeId}>`);
+            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-63fd20be${_scopeId}><div class="container" data-v-63fd20be${_scopeId}><div class="row align-items-center justify-content-center m-auto" data-v-63fd20be${_scopeId}><div class="col-12" data-v-63fd20be${_scopeId}><div class="breadcrumb__content text-center" data-v-63fd20be${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-63fd20be${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("About Us"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-63fd20be${_scopeId}><nav data-v-63fd20be${_scopeId}><ul data-v-63fd20be${_scopeId}><li data-v-63fd20be${_scopeId}><span data-v-63fd20be${_scopeId}>`);
             _push2(ssrRenderComponent(unref(Link), {
               href: _ctx.route("home")
             }, {
@@ -1661,14 +2204,14 @@ const _sfc_main$f = /* @__PURE__ */ Object.assign(__default__$b, {
               }),
               _: 1
             }, _parent2, _scopeId));
-            _push2(`</span></li><li class="active" data-v-1bd5c1d5${_scopeId}><span data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("About Us"))}</span></li></ul></nav></div></div></div></div></div></div><section class="latest-about2__area section-space overflow-hidden" data-v-1bd5c1d5${_scopeId}><div class="container p-relative z-index-1" data-v-1bd5c1d5${_scopeId}><div class="latest-about2__all-shape" data-v-1bd5c1d5${_scopeId}><div class="latest-about2__all-shape-bg-shape" data-v-1bd5c1d5${_scopeId}><img class="upDown-bottom"${ssrRenderAttr("src", asset_path.value + "images/about-us/about2-bg-shape.svg")} alt="img not found" data-v-1bd5c1d5${_scopeId}></div><div class="latest-about2__all-shape-circle-shape" data-v-1bd5c1d5${_scopeId}><img class="zooming"${ssrRenderAttr("src", asset_path.value + "images/about-us/logo-thump.svg")} alt="img not found" data-v-1bd5c1d5${_scopeId}></div></div><div class="row" data-v-1bd5c1d5${_scopeId}><div class="col-xl-6 col-lg-6" data-v-1bd5c1d5${_scopeId}><div class="latest-about2__content" data-v-1bd5c1d5${_scopeId}><h6 class="latest-about2__content-subtitle" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("About Us"))}</h6><h2 class="latest-about2__content-title" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("More than 12 years of experience in the field"))}</h2><div class="latest-about2__content-description" data-v-1bd5c1d5${_scopeId}><p data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Sham Vision is one of the leading companies in Syria, with more than 10 years of experience in providing comprehensive and innovative solutions that meet the needs of the advertising and publicity sector. The company has branches in Damascus, Aleppo, and the Idlib region, providing all printing and advertising supplies, including raw materials, inks, and the latest specialized machinery. Thanks to its exclusive agencies from leading Chinese companies, the company guarantees high-quality products at competitive prices. The organization continuously strives to enhance its leadership by expanding its network and focusing on innovation and quality in its services"))}</p></div></div></div><div class="col-lg-6 mt-3" data-v-1bd5c1d5${_scopeId}><div class="latest-about2__media" data-v-1bd5c1d5${_scopeId}><div class="latest-about2__media-img1 mt-10" data-v-1bd5c1d5${_scopeId}><img${ssrRenderAttr("src", storage_path.value + settings.value.about_us_img1)} class="img-fluid" alt="img not found" data-v-1bd5c1d5${_scopeId}></div></div></div><div class="col-lg-6 mt-3" data-v-1bd5c1d5${_scopeId}>`);
+            _push2(`</span></li><li class="active" data-v-63fd20be${_scopeId}><span data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("About Us"))}</span></li></ul></nav></div></div></div></div></div></div><section class="latest-about2__area section-space overflow-hidden" data-v-63fd20be${_scopeId}><div class="container p-relative z-index-1" data-v-63fd20be${_scopeId}><div class="latest-about2__all-shape" data-v-63fd20be${_scopeId}><div class="latest-about2__all-shape-bg-shape" data-v-63fd20be${_scopeId}><img class="upDown-bottom"${ssrRenderAttr("src", asset_path.value + "images/about-us/about2-bg-shape.svg")} alt="img not found" data-v-63fd20be${_scopeId}></div><div class="latest-about2__all-shape-circle-shape" data-v-63fd20be${_scopeId}><img class="zooming"${ssrRenderAttr("src", asset_path.value + "images/about-us/logo-thump.svg")} alt="img not found" data-v-63fd20be${_scopeId}></div></div><div class="row" data-v-63fd20be${_scopeId}><div class="col-xl-6 col-lg-6" data-v-63fd20be${_scopeId}><div class="latest-about2__content" data-v-63fd20be${_scopeId}><h6 class="latest-about2__content-subtitle wow fadeInLeft animated" data-wow-delay=".2s" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("About Us"))}</h6><h2 class="latest-about2__content-titlewow fadeInRight animated" data-wow-delay=".4s" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("More than 12 years of experience in the field"))}</h2><div class="latest-about2__content-description" data-v-63fd20be${_scopeId}><p data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Sham Vision is one of the leading companies in Syria, with more than 10 years of experience in providing comprehensive and innovative solutions that meet the needs of the advertising and publicity sector. The company has branches in Damascus, Aleppo, and the Idlib region, providing all printing and advertising supplies, including raw materials, inks, and the latest specialized machinery. Thanks to its exclusive agencies from leading Chinese companies, the company guarantees high-quality products at competitive prices. The organization continuously strives to enhance its leadership by expanding its network and focusing on innovation and quality in its services"))}</p></div></div></div><div class="col-lg-6 mt-3" data-v-63fd20be${_scopeId}><div class="latest-about2__media" data-v-63fd20be${_scopeId}><div class="latest-about2__media-img1 mt-10" data-v-63fd20be${_scopeId}><img${ssrRenderAttr("src", storage_path.value + settings.value.about_us_img1)} class="img-fluid wow fadeInLeft animated" data-wow-delay=".2s" alt="img not found" data-v-63fd20be${_scopeId}></div></div></div><div class="col-lg-6 mt-3" data-v-63fd20be${_scopeId}>`);
             if (settings.value.about_us_video) {
-              _push2(`<div data-v-1bd5c1d5${_scopeId}><div class="container w-100 text-center" data-v-1bd5c1d5${_scopeId}><div data-v-1bd5c1d5${_scopeId}>${settings.value.about_us_video ?? ""}</div></div></div>`);
+              _push2(`<div data-v-63fd20be${_scopeId}><div class="container w-100 text-center" data-v-63fd20be${_scopeId}><div data-v-63fd20be${_scopeId}>${settings.value.about_us_video ?? ""}</div></div></div>`);
             } else {
-              _push2(`<div data-v-1bd5c1d5${_scopeId}><div class="latest-about2__media" data-v-1bd5c1d5${_scopeId}><div class="latest-about2__media-img1 mt-10" data-v-1bd5c1d5${_scopeId}><img${ssrRenderAttr("src", storage_path.value + settings.value.about_us_img2)} class="img-fluid" alt="img not found" data-v-1bd5c1d5${_scopeId}></div></div></div>`);
+              _push2(`<div data-v-63fd20be${_scopeId}><div class="latest-about2__media" data-v-63fd20be${_scopeId}><div class="latest-about2__media-img1 mt-10" data-v-63fd20be${_scopeId}><img${ssrRenderAttr("src", storage_path.value + settings.value.about_us_img2)} class="img-fluid" alt="img not found" data-v-63fd20be${_scopeId}></div></div></div>`);
             }
-            _push2(`</div><div class="col-lg-6" data-v-1bd5c1d5${_scopeId}><div class="latest-about2__content-text" data-v-1bd5c1d5${_scopeId}><div class="latest-about2__content-description mb-5" data-v-1bd5c1d5${_scopeId}></div><span data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("How do we work?"))}</span><ul data-v-1bd5c1d5${_scopeId}><li data-v-1bd5c1d5${_scopeId}><i class="fa-solid fa-check" data-v-1bd5c1d5${_scopeId}></i>${ssrInterpolate(trans("Support and follow-up"))}</li><li data-v-1bd5c1d5${_scopeId}><i class="fa-solid fa-check" data-v-1bd5c1d5${_scopeId}></i>${ssrInterpolate(trans("Comprehensive and fast service"))}</li><li data-v-1bd5c1d5${_scopeId}><i class="fa-solid fa-check" data-v-1bd5c1d5${_scopeId}></i>${ssrInterpolate(trans("Providing integrated products"))}</li><li data-v-1bd5c1d5${_scopeId}><i class="fa-solid fa-check" data-v-1bd5c1d5${_scopeId}></i>${ssrInterpolate(trans("Analyzing customer needs"))}</li></ul></div><div class="latest-about2__content-btn" data-v-1bd5c1d5${_scopeId}><a${ssrRenderAttr("href", asset_path.value + "files/catalog.pdf")} class="rr-btn" download data-v-1bd5c1d5${_scopeId}><i class="fa fa-file-pdf" data-v-1bd5c1d5${_scopeId}></i> ${ssrInterpolate(trans("Our Catalog"))}</a></div></div></div></div></section><section class="overflow-hidden" data-v-1bd5c1d5${_scopeId}><div class="container" data-v-1bd5c1d5${_scopeId}><div class="row justify-content-center" data-v-1bd5c1d5${_scopeId}><div class="col-xl-10 col-lg-11" data-v-1bd5c1d5${_scopeId}><div class="text-center mb-40" data-v-1bd5c1d5${_scopeId}><h2 class="latest-about2__content-title" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Our Values"))}</h2></div><div class="row gy-4" data-v-1bd5c1d5${_scopeId}><div class="col-md-6" data-v-1bd5c1d5${_scopeId}><div class="d-flex align-items-start gap-3" data-v-1bd5c1d5${_scopeId}><div class="fs-2 text-danger flex-shrink-0" data-v-1bd5c1d5${_scopeId}><i class="fa-solid fa-award" data-v-1bd5c1d5${_scopeId}></i></div><div data-v-1bd5c1d5${_scopeId}><h4 class="mb-1" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Quality"))}</h4><p class="mb-0" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Commitment to providing the best products and services with high standards that meet our clients expectations"))}</p></div></div></div><div class="col-md-6" data-v-1bd5c1d5${_scopeId}><div class="d-flex align-items-start gap-3" data-v-1bd5c1d5${_scopeId}><div class="fs-2 text-danger flex-shrink-0" data-v-1bd5c1d5${_scopeId}><i class="fa-solid fa-lightbulb" data-v-1bd5c1d5${_scopeId}></i></div><div data-v-1bd5c1d5${_scopeId}><h4 class="mb-1" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Innovation"))}</h4><p class="mb-0" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Developing creative solutions and keeping pace with the latest technologies in the advertising and printing field"))}</p></div></div></div><div class="col-md-6" data-v-1bd5c1d5${_scopeId}><div class="d-flex align-items-start gap-3" data-v-1bd5c1d5${_scopeId}><div class="fs-2 text-danger flex-shrink-0" data-v-1bd5c1d5${_scopeId}><i class="fa-solid fa-handshake-angle" data-v-1bd5c1d5${_scopeId}></i></div><div data-v-1bd5c1d5${_scopeId}><h4 class="mb-1" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Transparency"))}</h4><p class="mb-0" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Building strong relationships with our clients based on trust and credibility"))}</p></div></div></div><div class="col-md-6" data-v-1bd5c1d5${_scopeId}><div class="d-flex align-items-start gap-3" data-v-1bd5c1d5${_scopeId}><div class="fs-2 text-danger flex-shrink-0" data-v-1bd5c1d5${_scopeId}><i class="fa-solid fa-list-check" data-v-1bd5c1d5${_scopeId}></i></div><div data-v-1bd5c1d5${_scopeId}><h4 class="mb-1" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Commitment"))}</h4><p class="mb-0" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Constantly striving to achieve customer satisfaction and support their success through our integrated services"))}</p></div></div></div></div></div></div></div></section><section class="section-space overflow-hidden" data-v-1bd5c1d5${_scopeId}><div class="container" data-v-1bd5c1d5${_scopeId}><div class="row g-4 align-items-stretch" data-v-1bd5c1d5${_scopeId}><div class="col-lg-6" data-v-1bd5c1d5${_scopeId}><div class="p-4 h-100 bg-white shadow-sm rounded-3" data-v-1bd5c1d5${_scopeId}><h2 class="latest-about2__content-title mb-3 text-danger" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Our Vision"))}</h2><p class="fs-5 mb-0" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("To be the leading company in the advertising and printing sector in Syria and the Middle East"))}</p></div></div><div class="col-lg-6" data-v-1bd5c1d5${_scopeId}><div class="p-4 h-100 text-white rounded-3" style="${ssrRenderStyle({ "background-color": "#cc3333" })}" data-v-1bd5c1d5${_scopeId}><h2 class="latest-about2__content-title mb-3 text-white" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("Our Mission"))}</h2><p class="fs-5 mb-0 text-white" data-v-1bd5c1d5${_scopeId}>${ssrInterpolate(trans("We aim to provide creative and comprehensive advertising and printing solutions, working to enhance our clients' success by meeting their needs with a focus on continuous innovation and fruitful partnerships"))}</p></div></div></div></div></section>`);
-            _push2(ssrRenderComponent(_sfc_main$i, null, null, _parent2, _scopeId));
+            _push2(`</div><div class="col-lg-6" data-v-63fd20be${_scopeId}><div class="latest-about2__content-text" data-v-63fd20be${_scopeId}><div class="latest-about2__content-description mb-5" data-v-63fd20be${_scopeId}></div><span data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("How do we work?"))}</span><ul data-v-63fd20be${_scopeId}><li data-v-63fd20be${_scopeId}><i class="fa-solid fa-check" data-v-63fd20be${_scopeId}></i>${ssrInterpolate(trans("Support and follow-up"))}</li><li data-v-63fd20be${_scopeId}><i class="fa-solid fa-check" data-v-63fd20be${_scopeId}></i>${ssrInterpolate(trans("Comprehensive and fast service"))}</li><li data-v-63fd20be${_scopeId}><i class="fa-solid fa-check" data-v-63fd20be${_scopeId}></i>${ssrInterpolate(trans("Providing integrated products"))}</li><li data-v-63fd20be${_scopeId}><i class="fa-solid fa-check" data-v-63fd20be${_scopeId}></i>${ssrInterpolate(trans("Analyzing customer needs"))}</li></ul></div><div class="latest-about2__content-btn" data-v-63fd20be${_scopeId}><a${ssrRenderAttr("href", asset_path.value + "files/catalog.pdf")} class="rr-btn" download data-v-63fd20be${_scopeId}><i class="fa fa-file-pdf" data-v-63fd20be${_scopeId}></i> ${ssrInterpolate(trans("Our Catalog"))}</a></div></div></div></div></section><section class="overflow-hidden" data-v-63fd20be${_scopeId}><div class="container" data-v-63fd20be${_scopeId}><div class="row justify-content-center" data-v-63fd20be${_scopeId}><div class="col-xl-10 col-lg-11" data-v-63fd20be${_scopeId}><div class="text-center mb-40" data-v-63fd20be${_scopeId}><h2 class="latest-about2__content-title wow fadeIn animated" data-wow-delay=".2s" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Our Values"))}</h2></div><div class="row gy-4" data-v-63fd20be${_scopeId}><div class="col-md-6" data-v-63fd20be${_scopeId}><div class="d-flex align-items-start gap-3" data-v-63fd20be${_scopeId}><div class="fs-2 text-danger flex-shrink-0" data-v-63fd20be${_scopeId}><i class="fa-solid fa-award" data-v-63fd20be${_scopeId}></i></div><div data-v-63fd20be${_scopeId}><h4 class="mb-1" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Quality"))}</h4><p class="mb-0" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Commitment to providing the best products and services with high standards that meet our clients expectations"))}</p></div></div></div><div class="col-md-6" data-v-63fd20be${_scopeId}><div class="d-flex align-items-start gap-3" data-v-63fd20be${_scopeId}><div class="fs-2 text-danger flex-shrink-0" data-v-63fd20be${_scopeId}><i class="fa-solid fa-lightbulb" data-v-63fd20be${_scopeId}></i></div><div data-v-63fd20be${_scopeId}><h4 class="mb-1" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Innovation"))}</h4><p class="mb-0" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Developing creative solutions and keeping pace with the latest technologies in the advertising and printing field"))}</p></div></div></div><div class="col-md-6" data-v-63fd20be${_scopeId}><div class="d-flex align-items-start gap-3" data-v-63fd20be${_scopeId}><div class="fs-2 text-danger flex-shrink-0" data-v-63fd20be${_scopeId}><i class="fa-solid fa-handshake-angle" data-v-63fd20be${_scopeId}></i></div><div data-v-63fd20be${_scopeId}><h4 class="mb-1" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Transparency"))}</h4><p class="mb-0" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Building strong relationships with our clients based on trust and credibility"))}</p></div></div></div><div class="col-md-6" data-v-63fd20be${_scopeId}><div class="d-flex align-items-start gap-3" data-v-63fd20be${_scopeId}><div class="fs-2 text-danger flex-shrink-0" data-v-63fd20be${_scopeId}><i class="fa-solid fa-list-check" data-v-63fd20be${_scopeId}></i></div><div data-v-63fd20be${_scopeId}><h4 class="mb-1" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Commitment"))}</h4><p class="mb-0" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Constantly striving to achieve customer satisfaction and support their success through our integrated services"))}</p></div></div></div></div></div></div></div></section><section class="section-space overflow-hidden" data-v-63fd20be${_scopeId}><div class="container" data-v-63fd20be${_scopeId}><div class="row g-4 align-items-stretch" data-v-63fd20be${_scopeId}><div class="col-lg-6" data-v-63fd20be${_scopeId}><div class="p-4 h-100 bg-white shadow-sm rounded-3" data-v-63fd20be${_scopeId}><h2 class="latest-about2__content-title mb-3 text-danger" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Our Vision"))}</h2><p class="fs-5 mb-0" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("To be the leading company in the advertising and printing sector in Syria and the Middle East"))}</p></div></div><div class="col-lg-6" data-v-63fd20be${_scopeId}><div class="p-4 h-100 text-white rounded-3" style="${ssrRenderStyle({ "background-color": "#cc3333" })}" data-v-63fd20be${_scopeId}><h2 class="latest-about2__content-title mb-3 text-white" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("Our Mission"))}</h2><p class="fs-5 mb-0 text-white" data-v-63fd20be${_scopeId}>${ssrInterpolate(trans("We aim to provide creative and comprehensive advertising and printing solutions, working to enhance our clients' success by meeting their needs with a focus on continuous innovation and fruitful partnerships"))}</p></div></div></div></div></section>`);
+            _push2(ssrRenderComponent(_sfc_main$o, null, null, _parent2, _scopeId));
           } else {
             return [
               createVNode("div", { class: "breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" }, [
@@ -1732,8 +2275,14 @@ const _sfc_main$f = /* @__PURE__ */ Object.assign(__default__$b, {
                   createVNode("div", { class: "row" }, [
                     createVNode("div", { class: "col-xl-6 col-lg-6" }, [
                       createVNode("div", { class: "latest-about2__content" }, [
-                        createVNode("h6", { class: "latest-about2__content-subtitle" }, toDisplayString(trans("About Us")), 1),
-                        createVNode("h2", { class: "latest-about2__content-title" }, toDisplayString(trans("More than 12 years of experience in the field")), 1),
+                        createVNode("h6", {
+                          class: "latest-about2__content-subtitle wow fadeInLeft animated",
+                          "data-wow-delay": ".2s"
+                        }, toDisplayString(trans("About Us")), 1),
+                        createVNode("h2", {
+                          class: "latest-about2__content-titlewow fadeInRight animated",
+                          "data-wow-delay": ".4s"
+                        }, toDisplayString(trans("More than 12 years of experience in the field")), 1),
                         createVNode("div", { class: "latest-about2__content-description" }, [
                           createVNode("p", null, toDisplayString(trans("Sham Vision is one of the leading companies in Syria, with more than 10 years of experience in providing comprehensive and innovative solutions that meet the needs of the advertising and publicity sector. The company has branches in Damascus, Aleppo, and the Idlib region, providing all printing and advertising supplies, including raw materials, inks, and the latest specialized machinery. Thanks to its exclusive agencies from leading Chinese companies, the company guarantees high-quality products at competitive prices. The organization continuously strives to enhance its leadership by expanding its network and focusing on innovation and quality in its services")), 1)
                         ])
@@ -1744,7 +2293,8 @@ const _sfc_main$f = /* @__PURE__ */ Object.assign(__default__$b, {
                         createVNode("div", { class: "latest-about2__media-img1 mt-10" }, [
                           createVNode("img", {
                             src: storage_path.value + settings.value.about_us_img1,
-                            class: "img-fluid",
+                            class: "img-fluid wow fadeInLeft animated",
+                            "data-wow-delay": ".2s",
                             alt: "img not found"
                           }, null, 8, ["src"])
                         ])
@@ -1811,7 +2361,10 @@ const _sfc_main$f = /* @__PURE__ */ Object.assign(__default__$b, {
                   createVNode("div", { class: "row justify-content-center" }, [
                     createVNode("div", { class: "col-xl-10 col-lg-11" }, [
                       createVNode("div", { class: "text-center mb-40" }, [
-                        createVNode("h2", { class: "latest-about2__content-title" }, toDisplayString(trans("Our Values")), 1)
+                        createVNode("h2", {
+                          class: "latest-about2__content-title wow fadeIn animated",
+                          "data-wow-delay": ".2s"
+                        }, toDisplayString(trans("Our Values")), 1)
                       ]),
                       createVNode("div", { class: "row gy-4" }, [
                         createVNode("div", { class: "col-md-6" }, [
@@ -1884,7 +2437,7 @@ const _sfc_main$f = /* @__PURE__ */ Object.assign(__default__$b, {
                   ])
                 ])
               ]),
-              createVNode(_sfc_main$i)
+              createVNode(_sfc_main$o)
             ];
           }
         }),
@@ -1894,23 +2447,24 @@ const _sfc_main$f = /* @__PURE__ */ Object.assign(__default__$b, {
     };
   }
 });
-const _sfc_setup$f = _sfc_main$f.setup;
-_sfc_main$f.setup = (props, ctx) => {
+const _sfc_setup$j = _sfc_main$j.setup;
+_sfc_main$j.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Cms/resources/assets/js/Pages/AboutUs.vue");
-  return _sfc_setup$f ? _sfc_setup$f(props, ctx) : void 0;
+  return _sfc_setup$j ? _sfc_setup$j(props, ctx) : void 0;
 };
-const AboutUs = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["__scopeId", "data-v-1bd5c1d5"]]);
+const AboutUs = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["__scopeId", "data-v-63fd20be"]]);
 const __vite_glob_0_1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: AboutUs
 }, Symbol.toStringTag, { value: "Module" }));
-const __default__$a = {
+const __default__$d = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p,
+    BlogCard
   }
 };
-const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
+const _sfc_main$i = /* @__PURE__ */ Object.assign(__default__$d, {
   __name: "BlogIndex",
   __ssrInlineRender: true,
   setup(__props) {
@@ -1920,7 +2474,7 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
     computed(() => page.props.asset_path || "");
     const locale = computed(() => page.props.locale || "en");
     const blogs = computed(() => page.props.blogs);
-    const arrowIcon = computed(() => {
+    computed(() => {
       return locale.value === "ar" ? "fa-solid fa-arrow-left" : "fa-solid fa-arrow-right";
     });
     return (_ctx, _push, _parent, _attrs) => {
@@ -1928,7 +2482,7 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
       _push(ssrRenderComponent(unref(Head), null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<title data-v-4f4f8fdd${_scopeId}>${ssrInterpolate(trans("Blogs"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
+            _push2(`<title data-v-f6f5ce83${_scopeId}>${ssrInterpolate(trans("Blogs"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
           } else {
             return [
               createVNode("title", null, toDisplayString(trans("Blogs")) + " | " + toDisplayString(seo.value.website_name), 1)
@@ -1937,10 +2491,10 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-4f4f8fdd${_scopeId}><div class="banner-home__middel-shape inner-top-shape" data-v-4f4f8fdd${_scopeId}></div><div class="container" data-v-4f4f8fdd${_scopeId}><div class="row align-items-center justify-content-between" data-v-4f4f8fdd${_scopeId}><div class="col-12" data-v-4f4f8fdd${_scopeId}><div class="breadcrumb__content text-center" data-v-4f4f8fdd${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-4f4f8fdd${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-4f4f8fdd${_scopeId}>${ssrInterpolate(trans("Blogs"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-4f4f8fdd${_scopeId}><nav data-v-4f4f8fdd${_scopeId}><ul data-v-4f4f8fdd${_scopeId}><li data-v-4f4f8fdd${_scopeId}><span data-v-4f4f8fdd${_scopeId}>`);
+            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-f6f5ce83${_scopeId}><div class="banner-home__middel-shape inner-top-shape" data-v-f6f5ce83${_scopeId}></div><div class="container" data-v-f6f5ce83${_scopeId}><div class="row align-items-center justify-content-between" data-v-f6f5ce83${_scopeId}><div class="col-12" data-v-f6f5ce83${_scopeId}><div class="breadcrumb__content text-center" data-v-f6f5ce83${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-f6f5ce83${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-f6f5ce83${_scopeId}>${ssrInterpolate(trans("Blogs"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-f6f5ce83${_scopeId}><nav data-v-f6f5ce83${_scopeId}><ul data-v-f6f5ce83${_scopeId}><li data-v-f6f5ce83${_scopeId}><span data-v-f6f5ce83${_scopeId}>`);
             _push2(ssrRenderComponent(unref(Link), {
               href: _ctx.route("home")
             }, {
@@ -1955,93 +2509,30 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
               }),
               _: 1
             }, _parent2, _scopeId));
-            _push2(`</span></li><li class="active" data-v-4f4f8fdd${_scopeId}><span data-v-4f4f8fdd${_scopeId}>${ssrInterpolate(trans("Blogs"))}</span></li></ul></nav></div></div></div></div></div></div><section class="latest-blog__area mt-25 pb-90 overflow-hidden latest-blog-bg" data-v-4f4f8fdd${_scopeId}><div class="container" data-v-4f4f8fdd${_scopeId}><div class="row mb-minus-30" data-v-4f4f8fdd${_scopeId}>`);
+            _push2(`</span></li><li class="active" data-v-f6f5ce83${_scopeId}><span data-v-f6f5ce83${_scopeId}>${ssrInterpolate(trans("Blogs"))}</span></li></ul></nav></div></div></div></div></div></div><section class="latest-blog__area mt-25 pb-90 overflow-hidden latest-blog-bg" data-v-f6f5ce83${_scopeId}><div class="container" data-v-f6f5ce83${_scopeId}><div class="row mb-minus-30" data-v-f6f5ce83${_scopeId}>`);
             if (blogs.value.data && blogs.value.data.length > 0) {
               _push2(`<!--[-->`);
               ssrRenderList(blogs.value.data, (blog) => {
-                _push2(`<div class="col-lg-4 col-md-6 mb-30" data-v-4f4f8fdd${_scopeId}><div class="swiper-slide latest-blog__item-slide" data-v-4f4f8fdd${_scopeId}><div class="latest-blog__item-slide-inner" data-v-4f4f8fdd${_scopeId}><div class="latest-blog__item-media" data-v-4f4f8fdd${_scopeId}>`);
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: _ctx.route("blogs.show", blog.slug)
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`<img${ssrRenderAttr("src", blog.image_link)}${ssrRenderAttr("alt", blog.title)} class="img-fluid" data-v-4f4f8fdd${_scopeId2}>`);
-                    } else {
-                      return [
-                        createVNode("img", {
-                          src: blog.image_link,
-                          alt: blog.title,
-                          class: "img-fluid"
-                        }, null, 8, ["src", "alt"])
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(`</div><div class="latest-blog__item-text news" data-v-4f4f8fdd${_scopeId}><div class="latest-blog__item-text-meta d-flex" data-v-4f4f8fdd${_scopeId}><div class="latest-blog__item-text-meta-calender" data-v-4f4f8fdd${_scopeId}><h4 data-v-4f4f8fdd${_scopeId}>${ssrInterpolate(blog.created_at_day)}</h4><p data-v-4f4f8fdd${_scopeId}>${ssrInterpolate(blog.created_at_month)}</p></div><span data-v-4f4f8fdd${_scopeId}>`);
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: _ctx.route("blogs.index", { category: blog.category.slug })
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`<i class="fa-regular fa-tag" data-v-4f4f8fdd${_scopeId2}></i> ${ssrInterpolate(blog.category.name)}`);
-                    } else {
-                      return [
-                        createVNode("i", { class: "fa-regular fa-tag" }),
-                        createTextVNode(" " + toDisplayString(blog.category.name), 1)
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(`</span></div><div class="latest-blog__item-text-bottom" data-v-4f4f8fdd${_scopeId}>`);
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: _ctx.route("blogs.show", blog.slug)
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`<h4 data-v-4f4f8fdd${_scopeId2}>${ssrInterpolate(blog.title)}</h4>`);
-                    } else {
-                      return [
-                        createVNode("h4", null, toDisplayString(blog.title), 1)
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: _ctx.route("blogs.show", blog.slug),
-                  class: "readmore d-flex align-items-center"
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`${ssrInterpolate(trans("Read More"))} <i class="${ssrRenderClass(arrowIcon.value)}" data-v-4f4f8fdd${_scopeId2}></i>`);
-                    } else {
-                      return [
-                        createTextVNode(toDisplayString(trans("Read More")) + " ", 1),
-                        createVNode("i", { class: arrowIcon.value }, null, 2)
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(`</div></div></div></div></div>`);
+                _push2(`<div class="col-lg-4 col-md-6 mb-30" data-v-f6f5ce83${_scopeId}><div class="swiper-slide latest-blog__item-slide" data-v-f6f5ce83${_scopeId}><div class="latest-blog__item-slide-inner" data-v-f6f5ce83${_scopeId}>`);
+                _push2(ssrRenderComponent(BlogCard, { blog }, null, _parent2, _scopeId));
+                _push2(`</div></div></div>`);
               });
               _push2(`<!--]-->`);
             } else {
-              _push2(`<div class="col-12" data-v-4f4f8fdd${_scopeId}><div class="text-center py-5" data-v-4f4f8fdd${_scopeId}><h3 class="text-muted" data-v-4f4f8fdd${_scopeId}>${ssrInterpolate(trans("No blogs found"))} <i class="fa fa-xmark text-danger" data-v-4f4f8fdd${_scopeId}></i></h3></div></div>`);
+              _push2(`<div class="col-12" data-v-f6f5ce83${_scopeId}><div class="text-center py-5" data-v-f6f5ce83${_scopeId}><h3 class="text-muted" data-v-f6f5ce83${_scopeId}>${ssrInterpolate(trans("No blogs found"))} <i class="fa fa-xmark text-danger" data-v-f6f5ce83${_scopeId}></i></h3></div></div>`);
             }
             _push2(`</div>`);
             if (blogs.value.last_page > 1) {
-              _push2(`<div class="bottom-button d-flex justify-content-center mt-30" data-v-4f4f8fdd${_scopeId}>`);
+              _push2(`<div class="bottom-button d-flex justify-content-center flex-wrap gap-2 mt-30" data-v-f6f5ce83${_scopeId}>`);
               if (blogs.value.links && blogs.value.links[0] && blogs.value.links[0].url) {
                 _push2(ssrRenderComponent(unref(Link), {
                   href: blogs.value.links[0].url,
-                  class: "page-link"
+                  class: "page-link",
+                  "aria-label": trans("First Page")
                 }, {
                   default: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`<i class="${ssrRenderClass(locale.value === "ar" ? "fa-solid fa-angles-right" : "fa-solid fa-angles-left")}" data-v-4f4f8fdd${_scopeId2}></i>`);
+                      _push3(`<i class="${ssrRenderClass(locale.value === "ar" ? "fa-solid fa-angles-right" : "fa-solid fa-angles-left")}" data-v-f6f5ce83${_scopeId2}></i>`);
                     } else {
                       return [
                         createVNode("i", {
@@ -2061,16 +2552,15 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
                 if (link.url && index > 0 && index < blogs.value.links.length - 1 && parseInt(link.label) <= 3) {
                   _push2(ssrRenderComponent(unref(Link), {
                     href: link.url,
-                    class: ["page-link", link.active ? "active" : ""]
+                    class: ["page-link", link.active ? "active" : ""],
+                    "aria-label": trans("Page") + " " + link.label
                   }, {
                     default: withCtx((_2, _push3, _parent3, _scopeId2) => {
                       if (_push3) {
-                        _push3(`<i class="${ssrRenderClass(`fa-solid fa-${link.label}`)}" data-v-4f4f8fdd${_scopeId2}></i>`);
+                        _push3(`${ssrInterpolate(link.label)}`);
                       } else {
                         return [
-                          createVNode("i", {
-                            class: `fa-solid fa-${link.label}`
-                          }, null, 2)
+                          createTextVNode(toDisplayString(link.label), 1)
                         ];
                       }
                     }),
@@ -2085,11 +2575,12 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
               if (blogs.value.links && blogs.value.links[blogs.value.links.length - 1] && blogs.value.links[blogs.value.links.length - 1].url) {
                 _push2(ssrRenderComponent(unref(Link), {
                   href: blogs.value.links[blogs.value.links.length - 1].url,
-                  class: "page-link"
+                  class: "page-link",
+                  "aria-label": trans("Last Page")
                 }, {
                   default: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`<i class="${ssrRenderClass(locale.value === "ar" ? "fa-solid fa-angles-left" : "fa-solid fa-angles-right")}" data-v-4f4f8fdd${_scopeId2}></i>`);
+                      _push3(`<i class="${ssrRenderClass(locale.value === "ar" ? "fa-solid fa-angles-left" : "fa-solid fa-angles-right")}" data-v-f6f5ce83${_scopeId2}></i>`);
                     } else {
                       return [
                         createVNode("i", {
@@ -2108,7 +2599,7 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
               _push2(`<!---->`);
             }
             _push2(`</div></section>`);
-            _push2(ssrRenderComponent(_sfc_main$i, null, null, _parent2, _scopeId));
+            _push2(ssrRenderComponent(_sfc_main$o, null, null, _parent2, _scopeId));
           } else {
             return [
               createVNode("div", { class: "breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" }, [
@@ -2162,59 +2653,7 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
                       }, [
                         createVNode("div", { class: "swiper-slide latest-blog__item-slide" }, [
                           createVNode("div", { class: "latest-blog__item-slide-inner" }, [
-                            createVNode("div", { class: "latest-blog__item-media" }, [
-                              createVNode(unref(Link), {
-                                href: _ctx.route("blogs.show", blog.slug)
-                              }, {
-                                default: withCtx(() => [
-                                  createVNode("img", {
-                                    src: blog.image_link,
-                                    alt: blog.title,
-                                    class: "img-fluid"
-                                  }, null, 8, ["src", "alt"])
-                                ]),
-                                _: 2
-                              }, 1032, ["href"])
-                            ]),
-                            createVNode("div", { class: "latest-blog__item-text news" }, [
-                              createVNode("div", { class: "latest-blog__item-text-meta d-flex" }, [
-                                createVNode("div", { class: "latest-blog__item-text-meta-calender" }, [
-                                  createVNode("h4", null, toDisplayString(blog.created_at_day), 1),
-                                  createVNode("p", null, toDisplayString(blog.created_at_month), 1)
-                                ]),
-                                createVNode("span", null, [
-                                  createVNode(unref(Link), {
-                                    href: _ctx.route("blogs.index", { category: blog.category.slug })
-                                  }, {
-                                    default: withCtx(() => [
-                                      createVNode("i", { class: "fa-regular fa-tag" }),
-                                      createTextVNode(" " + toDisplayString(blog.category.name), 1)
-                                    ]),
-                                    _: 2
-                                  }, 1032, ["href"])
-                                ])
-                              ]),
-                              createVNode("div", { class: "latest-blog__item-text-bottom" }, [
-                                createVNode(unref(Link), {
-                                  href: _ctx.route("blogs.show", blog.slug)
-                                }, {
-                                  default: withCtx(() => [
-                                    createVNode("h4", null, toDisplayString(blog.title), 1)
-                                  ]),
-                                  _: 2
-                                }, 1032, ["href"]),
-                                createVNode(unref(Link), {
-                                  href: _ctx.route("blogs.show", blog.slug),
-                                  class: "readmore d-flex align-items-center"
-                                }, {
-                                  default: withCtx(() => [
-                                    createTextVNode(toDisplayString(trans("Read More")) + " ", 1),
-                                    createVNode("i", { class: arrowIcon.value }, null, 2)
-                                  ]),
-                                  _: 1
-                                }, 8, ["href"])
-                              ])
-                            ])
+                            createVNode(BlogCard, { blog }, null, 8, ["blog"])
                           ])
                         ])
                       ]);
@@ -2232,12 +2671,13 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
                   ]),
                   blogs.value.last_page > 1 ? (openBlock(), createBlock("div", {
                     key: 0,
-                    class: "bottom-button d-flex justify-content-center mt-30"
+                    class: "bottom-button d-flex justify-content-center flex-wrap gap-2 mt-30"
                   }, [
                     blogs.value.links && blogs.value.links[0] && blogs.value.links[0].url ? (openBlock(), createBlock(unref(Link), {
                       key: 0,
                       href: blogs.value.links[0].url,
-                      class: "page-link"
+                      class: "page-link",
+                      "aria-label": trans("First Page")
                     }, {
                       default: withCtx(() => [
                         createVNode("i", {
@@ -2245,27 +2685,27 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
                         }, null, 2)
                       ]),
                       _: 1
-                    }, 8, ["href"])) : createCommentVNode("", true),
+                    }, 8, ["href", "aria-label"])) : createCommentVNode("", true),
                     (openBlock(true), createBlock(Fragment, null, renderList(blogs.value.links, (link, index) => {
                       return openBlock(), createBlock(Fragment, { key: index }, [
                         link.url && index > 0 && index < blogs.value.links.length - 1 && parseInt(link.label) <= 3 ? (openBlock(), createBlock(unref(Link), {
                           key: 0,
                           href: link.url,
-                          class: ["page-link", link.active ? "active" : ""]
+                          class: ["page-link", link.active ? "active" : ""],
+                          "aria-label": trans("Page") + " " + link.label
                         }, {
                           default: withCtx(() => [
-                            createVNode("i", {
-                              class: `fa-solid fa-${link.label}`
-                            }, null, 2)
+                            createTextVNode(toDisplayString(link.label), 1)
                           ]),
                           _: 2
-                        }, 1032, ["href", "class"])) : createCommentVNode("", true)
+                        }, 1032, ["href", "class", "aria-label"])) : createCommentVNode("", true)
                       ], 64);
                     }), 128)),
                     blogs.value.links && blogs.value.links[blogs.value.links.length - 1] && blogs.value.links[blogs.value.links.length - 1].url ? (openBlock(), createBlock(unref(Link), {
                       key: 1,
                       href: blogs.value.links[blogs.value.links.length - 1].url,
-                      class: "page-link"
+                      class: "page-link",
+                      "aria-label": trans("Last Page")
                     }, {
                       default: withCtx(() => [
                         createVNode("i", {
@@ -2273,11 +2713,11 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
                         }, null, 2)
                       ]),
                       _: 1
-                    }, 8, ["href"])) : createCommentVNode("", true)
+                    }, 8, ["href", "aria-label"])) : createCommentVNode("", true)
                   ])) : createCommentVNode("", true)
                 ])
               ]),
-              createVNode(_sfc_main$i)
+              createVNode(_sfc_main$o)
             ];
           }
         }),
@@ -2287,23 +2727,24 @@ const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$a, {
     };
   }
 });
-const _sfc_setup$e = _sfc_main$e.setup;
-_sfc_main$e.setup = (props, ctx) => {
+const _sfc_setup$i = _sfc_main$i.setup;
+_sfc_main$i.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Cms/resources/assets/js/Pages/BlogIndex.vue");
-  return _sfc_setup$e ? _sfc_setup$e(props, ctx) : void 0;
+  return _sfc_setup$i ? _sfc_setup$i(props, ctx) : void 0;
 };
-const BlogIndex = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["__scopeId", "data-v-4f4f8fdd"]]);
+const BlogIndex = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["__scopeId", "data-v-f6f5ce83"]]);
 const __vite_glob_0_2 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: BlogIndex
 }, Symbol.toStringTag, { value: "Module" }));
-const __default__$9 = {
+const __default__$c = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p,
+    BlogCard
   }
 };
-const _sfc_main$d = /* @__PURE__ */ Object.assign(__default__$9, {
+const _sfc_main$h = /* @__PURE__ */ Object.assign(__default__$c, {
   __name: "BlogShow",
   __ssrInlineRender: true,
   setup(__props) {
@@ -2311,7 +2752,7 @@ const _sfc_main$d = /* @__PURE__ */ Object.assign(__default__$9, {
     const trans = (key) => page.props.translations[key] || key;
     const seo = computed(() => page.props.seo);
     computed(() => page.props.asset_path || "");
-    computed(() => page.props.locale || "en");
+    const locale = computed(() => page.props.locale || "en");
     const blog = computed(() => page.props.blog);
     const relatedBlogs = computed(() => page.props.relatedBlogs || []);
     const categories = computed(() => page.props.categories || []);
@@ -2362,7 +2803,7 @@ const _sfc_main$d = /* @__PURE__ */ Object.assign(__default__$9, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
             _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg"${_scopeId}><div class="banner-home__middel-shape inner-top-shape"${_scopeId}></div><div class="container"${_scopeId}><div class="row align-items-center justify-content-between"${_scopeId}><div class="col-12"${_scopeId}><div class="breadcrumb__content text-center"${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5"${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated d-none d-md-block" data-wow-delay=".1s"${_scopeId}>${ssrInterpolate(blog.value.title)}</h1></div><div class="breadcrumb__menu wow fadeIn animated" data-wow-delay=".5s"${_scopeId}><nav${_scopeId}><ul${_scopeId}><li${_scopeId}><span${_scopeId}>`);
@@ -2420,34 +2861,89 @@ const _sfc_main$d = /* @__PURE__ */ Object.assign(__default__$9, {
             }
             _push2(`</div></div><div class="share-social-media_wrapper"${_scopeId}><span${_scopeId}>${ssrInterpolate(trans("Share"))}:</span><div class="share-social-media"${_scopeId}><a${ssrRenderAttr("href", getShareUrl("twitter"))} target="_blank"${_scopeId}><svg xmlns="http://www.w3.org/2000/svg" width="17" height="13" viewBox="0 0 17 13" fill="none"${_scopeId}><path d="M16.8235 0.00728525C16.0912 0.496661 15.2804 0.870955 14.4224 1.11575C13.9618 0.614052 13.3497 0.25846 12.6689 0.0970684C11.9881 -0.064323 11.2714 -0.023726 10.6157 0.213369C9.96004 0.450463 9.39704 0.872616 9.00287 1.42273C8.60869 1.97285 8.40236 2.62438 8.41177 3.28922V4.01371C7.0679 4.04672 5.73627 3.76435 4.53548 3.19174C3.33469 2.61913 2.30201 1.77405 1.52941 0.731774C1.52941 0.731774 -1.52941 7.25217 5.35294 10.1501C3.77805 11.1629 1.90194 11.6708 0 11.5991C6.88235 15.2216 15.2941 11.5991 15.2941 3.26749C15.2934 3.06568 15.2729 2.86438 15.2329 2.66616C16.0134 1.93696 16.5642 1.01629 16.8235 0.00728525Z" fill="white"${_scopeId}></path></svg></a><a${ssrRenderAttr("href", getShareUrl("facebook"))} target="_blank"${_scopeId}><svg xmlns="http://www.w3.org/2000/svg" width="10" height="17" viewBox="0 0 10 17" fill="none"${_scopeId}><path d="M9.35 0H6.8C5.67283 0 4.59183 0.447767 3.7948 1.2448C2.99777 2.04183 2.55 3.12283 2.55 4.25V6.8H0V10.2H2.55V17H5.95V10.2H8.5L9.35 6.8H5.95V4.25C5.95 4.02457 6.03955 3.80837 6.19896 3.64896C6.35837 3.48955 6.57457 3.4 6.8 3.4H9.35V0Z" fill="white"${_scopeId}></path></svg></a><a${ssrRenderAttr("href", getShareUrl("linkedin"))} target="_blank"${_scopeId}><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg"${_scopeId}><path d="M11.0513 4.73682C12.3075 4.73682 13.5124 5.23587 14.4007 6.1242C15.289 7.01252 15.7881 8.21735 15.7881 9.47363V14.9999H12.6302V9.47363C12.6302 9.05487 12.4638 8.65326 12.1677 8.35715C11.8716 8.06104 11.47 7.89469 11.0513 7.89469C10.6325 7.89469 10.2309 8.06104 9.93479 8.35715C9.63868 8.65326 9.47233 9.05487 9.47233 9.47363V14.9999H6.31445V9.47363C6.31445 8.21735 6.81351 7.01252 7.70183 6.1242C8.59016 5.23587 9.79498 4.73682 11.0513 4.73682Z" fill="white"${_scopeId}></path><path d="M3.15787 5.52612H0V14.9997H3.15787V5.52612Z" fill="white"${_scopeId}></path><path d="M1.57894 3.15787C2.45096 3.15787 3.15787 2.45096 3.15787 1.57894C3.15787 0.706914 2.45096 0 1.57894 0C0.706914 0 0 0.706914 0 1.57894C0 2.45096 0.706914 3.15787 1.57894 3.15787Z" fill="white"${_scopeId}></path></svg></a><a${ssrRenderAttr("href", getShareUrl("pinterest"))} target="_blank"${_scopeId}><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"${_scopeId}><path d="M9.00757 0C4.03279 0 0 4.02609 0 8.99262C0 12.8043 2.37242 16.0608 5.7231 17.3707C5.64105 16.6605 5.57519 15.5647 5.75232 14.7878C5.91537 14.0843 6.80489 10.317 6.80489 10.317C6.80489 10.317 6.53832 9.77695 6.53832 8.98488C6.53832 7.73402 7.2648 6.80168 8.16911 6.80168C8.93996 6.80168 9.31112 7.3793 9.31112 8.06766C9.31112 8.83723 8.82199 9.99211 8.56211 11.0654C8.3473 11.9609 9.01426 12.6935 9.89639 12.6935C11.498 12.6935 12.7287 11.006 12.7287 8.57812C12.7287 6.4241 11.1796 4.92188 8.96285 4.92188C6.39816 4.92188 4.89273 6.83895 4.89273 8.82246C4.89273 9.59203 5.18959 10.4214 5.5597 10.8731C5.63471 10.961 5.64245 11.0426 5.61992 11.1312C5.55301 11.4124 5.39771 12.0266 5.36743 12.1528C5.33045 12.3156 5.23361 12.3521 5.06317 12.2713C3.9363 11.7457 3.23165 10.1099 3.23165 8.7852C3.23165 5.9502 5.29242 3.34547 9.1847 3.34547C12.3061 3.34547 14.737 5.56629 14.737 8.54156C14.737 11.5168 12.7801 14.1374 10.0665 14.1374C9.15442 14.1374 8.29412 13.6635 8.00571 13.101C8.00571 13.101 7.55356 14.8177 7.44228 15.2399C7.24261 16.0242 6.69326 17.0016 6.3228 17.601C7.16866 17.859 8.05889 18 8.99278 18C13.9676 18 18.0004 13.9739 18.0004 9.00738C18.0148 4.02609 13.9824 0 9.00757 0Z" fill="white"${_scopeId}></path></svg></a></div></div></div>`);
             if (previousPost.value || nextPost.value) {
-              _push2(`<div class="next-prev-post position-relative justify-content-between mt-60 mb-80 d-none d-md-flex"${_scopeId}><div class="line-border"${_scopeId}></div>`);
-              if (previousPost.value) {
-                _push2(`<div class="prev-post post-wrap"${_scopeId}>`);
+              _push2(`<div class="${ssrRenderClass([{ "rtl": locale.value === "ar" }, "next-prev-post mt-60 mb-80 d-none"])}"${_scopeId}>`);
+              if (nextPost.value) {
+                _push2(`<div class="next-post post-wrap"${_scopeId}>`);
                 _push2(ssrRenderComponent(unref(Link), {
-                  href: _ctx.route("blogs.show", previousPost.value.slug),
-                  class: "btn"
+                  href: _ctx.route("blogs.show", nextPost.value.slug),
+                  class: "btn btn-next"
                 }, {
                   default: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`${ssrInterpolate(trans("PREV POST"))}`);
+                      if (locale.value !== "ar") {
+                        _push3(`<span class="btn-text"${_scopeId2}>${ssrInterpolate(trans("NEXT"))}</span>`);
+                      } else {
+                        _push3(`<!---->`);
+                      }
+                      _push3(`<span class="btn-icon-circle btn-icon-circle-next"${_scopeId2}>`);
+                      if (locale.value === "ar") {
+                        _push3(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"${_scopeId2}><path d="M12.5 5L7.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"${_scopeId2}></path><path d="M7.5 5L2.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"${_scopeId2}></path></svg>`);
+                      } else {
+                        _push3(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"${_scopeId2}><path d="M7.5 5L12.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"${_scopeId2}></path><path d="M12.5 5L17.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"${_scopeId2}></path></svg>`);
+                      }
+                      _push3(`</span>`);
+                      if (locale.value === "ar") {
+                        _push3(`<span class="btn-text"${_scopeId2}>${ssrInterpolate(trans("NEXT"))}</span>`);
+                      } else {
+                        _push3(`<!---->`);
+                      }
                     } else {
                       return [
-                        createTextVNode(toDisplayString(trans("PREV POST")), 1)
-                      ];
-                    }
-                  }),
-                  _: 1
-                }, _parent2, _scopeId));
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: _ctx.route("blogs.show", previousPost.value.slug),
-                  class: "post-title d-block"
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`${ssrInterpolate(previousPost.value.title)}`);
-                    } else {
-                      return [
-                        createTextVNode(toDisplayString(previousPost.value.title), 1)
+                        locale.value !== "ar" ? (openBlock(), createBlock("span", {
+                          key: 0,
+                          class: "btn-text"
+                        }, toDisplayString(trans("NEXT")), 1)) : createCommentVNode("", true),
+                        createVNode("span", { class: "btn-icon-circle btn-icon-circle-next" }, [
+                          locale.value === "ar" ? (openBlock(), createBlock("svg", {
+                            key: 0,
+                            width: "20",
+                            height: "20",
+                            viewBox: "0 0 20 20",
+                            fill: "none",
+                            xmlns: "http://www.w3.org/2000/svg"
+                          }, [
+                            createVNode("path", {
+                              d: "M12.5 5L7.5 10L12.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            }),
+                            createVNode("path", {
+                              d: "M7.5 5L2.5 10L7.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            })
+                          ])) : (openBlock(), createBlock("svg", {
+                            key: 1,
+                            width: "20",
+                            height: "20",
+                            viewBox: "0 0 20 20",
+                            fill: "none",
+                            xmlns: "http://www.w3.org/2000/svg"
+                          }, [
+                            createVNode("path", {
+                              d: "M7.5 5L12.5 10L7.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            }),
+                            createVNode("path", {
+                              d: "M12.5 5L17.5 10L12.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            })
+                          ]))
+                        ]),
+                        locale.value === "ar" ? (openBlock(), createBlock("span", {
+                          key: 1,
+                          class: "btn-text"
+                        }, toDisplayString(trans("NEXT")), 1)) : createCommentVNode("", true)
                       ];
                     }
                   }),
@@ -2457,33 +2953,82 @@ const _sfc_main$d = /* @__PURE__ */ Object.assign(__default__$9, {
               } else {
                 _push2(`<!---->`);
               }
-              if (nextPost.value) {
-                _push2(`<div class="next-post post-wrap"${_scopeId}>`);
+              if (previousPost.value) {
+                _push2(`<div class="prev-post post-wrap"${_scopeId}>`);
                 _push2(ssrRenderComponent(unref(Link), {
-                  href: _ctx.route("blogs.show", nextPost.value.slug),
-                  class: "btn"
+                  href: _ctx.route("blogs.show", previousPost.value.slug),
+                  class: "btn btn-prev"
                 }, {
                   default: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`${ssrInterpolate(trans("NEXT POST"))}`);
+                      if (locale.value !== "ar") {
+                        _push3(`<span class="btn-icon-circle btn-icon-circle-prev"${_scopeId2}><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"${_scopeId2}><path d="M12.5 5L7.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"${_scopeId2}></path><path d="M7.5 5L2.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"${_scopeId2}></path></svg></span>`);
+                      } else {
+                        _push3(`<!---->`);
+                      }
+                      _push3(`<span class="btn-text"${_scopeId2}>${ssrInterpolate(trans("PREV"))}</span>`);
+                      if (locale.value === "ar") {
+                        _push3(`<span class="btn-icon-circle btn-icon-circle-prev"${_scopeId2}><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"${_scopeId2}><path d="M7.5 5L12.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"${_scopeId2}></path><path d="M12.5 5L17.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"${_scopeId2}></path></svg></span>`);
+                      } else {
+                        _push3(`<!---->`);
+                      }
                     } else {
                       return [
-                        createTextVNode(toDisplayString(trans("NEXT POST")), 1)
-                      ];
-                    }
-                  }),
-                  _: 1
-                }, _parent2, _scopeId));
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: _ctx.route("blogs.show", nextPost.value.slug),
-                  class: "post-title d-block"
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`${ssrInterpolate(nextPost.value.title)}`);
-                    } else {
-                      return [
-                        createTextVNode(toDisplayString(nextPost.value.title), 1)
+                        locale.value !== "ar" ? (openBlock(), createBlock("span", {
+                          key: 0,
+                          class: "btn-icon-circle btn-icon-circle-prev"
+                        }, [
+                          (openBlock(), createBlock("svg", {
+                            width: "20",
+                            height: "20",
+                            viewBox: "0 0 20 20",
+                            fill: "none",
+                            xmlns: "http://www.w3.org/2000/svg"
+                          }, [
+                            createVNode("path", {
+                              d: "M12.5 5L7.5 10L12.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            }),
+                            createVNode("path", {
+                              d: "M7.5 5L2.5 10L7.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            })
+                          ]))
+                        ])) : createCommentVNode("", true),
+                        createVNode("span", { class: "btn-text" }, toDisplayString(trans("PREV")), 1),
+                        locale.value === "ar" ? (openBlock(), createBlock("span", {
+                          key: 1,
+                          class: "btn-icon-circle btn-icon-circle-prev"
+                        }, [
+                          (openBlock(), createBlock("svg", {
+                            width: "20",
+                            height: "20",
+                            viewBox: "0 0 20 20",
+                            fill: "none",
+                            xmlns: "http://www.w3.org/2000/svg"
+                          }, [
+                            createVNode("path", {
+                              d: "M7.5 5L12.5 10L7.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            }),
+                            createVNode("path", {
+                              d: "M12.5 5L17.5 10L12.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            })
+                          ]))
+                        ])) : createCommentVNode("", true)
                       ];
                     }
                   }),
@@ -2589,43 +3134,11 @@ const _sfc_main$d = /* @__PURE__ */ Object.assign(__default__$9, {
             }
             _push2(`</div></div><div class="col-12"${_scopeId}>`);
             if (relatedBlogs.value && relatedBlogs.value.length > 0) {
-              _push2(`<div class="related-blogs mt-20 mt-xs-10"${_scopeId}><h4 class="mb-30"${_scopeId}>${ssrInterpolate(trans("Related Blogs"))}:</h4><div class="row"${_scopeId}><!--[-->`);
+              _push2(`<div class="related-blogs mt-30 mt-xs-10"${_scopeId}><h4 class="mb-30 mt-10"${_scopeId}>${ssrInterpolate(trans("Related Blogs"))}:</h4><div class="row"${_scopeId}><!--[-->`);
               ssrRenderList(relatedBlogs.value, (relatedBlog) => {
-                _push2(`<div class="col-md-4 mb-30"${_scopeId}><div class="latest-blog__item-slide"${_scopeId}><div class="latest-blog__item-media"${_scopeId}>`);
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: _ctx.route("blogs.show", relatedBlog.slug)
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`<img${ssrRenderAttr("src", relatedBlog.image_link)}${ssrRenderAttr("alt", relatedBlog.title)} class="img-fluid"${_scopeId2}>`);
-                    } else {
-                      return [
-                        createVNode("img", {
-                          src: relatedBlog.image_link,
-                          alt: relatedBlog.title,
-                          class: "img-fluid"
-                        }, null, 8, ["src", "alt"])
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(`</div><div class="latest-blog__item-text news"${_scopeId}><div class="latest-blog__item-text-meta d-flex"${_scopeId}><div class="latest-blog__item-text-meta-calender"${_scopeId}><h4${_scopeId}>${ssrInterpolate(relatedBlog.created_at_day)}</h4><p${_scopeId}>${ssrInterpolate(relatedBlog.created_at_month)}</p></div></div><div class="latest-blog__item-text-bottom"${_scopeId}>`);
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: _ctx.route("blogs.show", relatedBlog.slug)
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`<h4${_scopeId2}>${ssrInterpolate(relatedBlog.title)}</h4>`);
-                    } else {
-                      return [
-                        createVNode("h4", null, toDisplayString(relatedBlog.title), 1)
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(`</div></div></div></div>`);
+                _push2(`<div class="col-md-4 mb-30"${_scopeId}><div class="swiper-slide latest-blog__item-slide"${_scopeId}><div class="latest-blog__item-slide-inner"${_scopeId}>`);
+                _push2(ssrRenderComponent(BlogCard, { blog: relatedBlog }, null, _parent2, _scopeId));
+                _push2(`</div></div></div>`);
               });
               _push2(`<!--]--></div></div>`);
             } else {
@@ -2893,56 +3406,145 @@ const _sfc_main$d = /* @__PURE__ */ Object.assign(__default__$9, {
                         ]),
                         previousPost.value || nextPost.value ? (openBlock(), createBlock("div", {
                           key: 0,
-                          class: "next-prev-post position-relative justify-content-between mt-60 mb-80 d-none d-md-flex"
+                          class: ["next-prev-post mt-60 mb-80 d-none", { "rtl": locale.value === "ar" }]
                         }, [
-                          createVNode("div", { class: "line-border" }),
-                          previousPost.value ? (openBlock(), createBlock("div", {
-                            key: 0,
-                            class: "prev-post post-wrap"
-                          }, [
-                            createVNode(unref(Link), {
-                              href: _ctx.route("blogs.show", previousPost.value.slug),
-                              class: "btn"
-                            }, {
-                              default: withCtx(() => [
-                                createTextVNode(toDisplayString(trans("PREV POST")), 1)
-                              ]),
-                              _: 1
-                            }, 8, ["href"]),
-                            createVNode(unref(Link), {
-                              href: _ctx.route("blogs.show", previousPost.value.slug),
-                              class: "post-title d-block"
-                            }, {
-                              default: withCtx(() => [
-                                createTextVNode(toDisplayString(previousPost.value.title), 1)
-                              ]),
-                              _: 1
-                            }, 8, ["href"])
-                          ])) : createCommentVNode("", true),
                           nextPost.value ? (openBlock(), createBlock("div", {
-                            key: 1,
+                            key: 0,
                             class: "next-post post-wrap"
                           }, [
                             createVNode(unref(Link), {
                               href: _ctx.route("blogs.show", nextPost.value.slug),
-                              class: "btn"
+                              class: "btn btn-next"
                             }, {
                               default: withCtx(() => [
-                                createTextVNode(toDisplayString(trans("NEXT POST")), 1)
+                                locale.value !== "ar" ? (openBlock(), createBlock("span", {
+                                  key: 0,
+                                  class: "btn-text"
+                                }, toDisplayString(trans("NEXT")), 1)) : createCommentVNode("", true),
+                                createVNode("span", { class: "btn-icon-circle btn-icon-circle-next" }, [
+                                  locale.value === "ar" ? (openBlock(), createBlock("svg", {
+                                    key: 0,
+                                    width: "20",
+                                    height: "20",
+                                    viewBox: "0 0 20 20",
+                                    fill: "none",
+                                    xmlns: "http://www.w3.org/2000/svg"
+                                  }, [
+                                    createVNode("path", {
+                                      d: "M12.5 5L7.5 10L12.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    }),
+                                    createVNode("path", {
+                                      d: "M7.5 5L2.5 10L7.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    })
+                                  ])) : (openBlock(), createBlock("svg", {
+                                    key: 1,
+                                    width: "20",
+                                    height: "20",
+                                    viewBox: "0 0 20 20",
+                                    fill: "none",
+                                    xmlns: "http://www.w3.org/2000/svg"
+                                  }, [
+                                    createVNode("path", {
+                                      d: "M7.5 5L12.5 10L7.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    }),
+                                    createVNode("path", {
+                                      d: "M12.5 5L17.5 10L12.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    })
+                                  ]))
+                                ]),
+                                locale.value === "ar" ? (openBlock(), createBlock("span", {
+                                  key: 1,
+                                  class: "btn-text"
+                                }, toDisplayString(trans("NEXT")), 1)) : createCommentVNode("", true)
                               ]),
                               _: 1
-                            }, 8, ["href"]),
+                            }, 8, ["href"])
+                          ])) : createCommentVNode("", true),
+                          previousPost.value ? (openBlock(), createBlock("div", {
+                            key: 1,
+                            class: "prev-post post-wrap"
+                          }, [
                             createVNode(unref(Link), {
-                              href: _ctx.route("blogs.show", nextPost.value.slug),
-                              class: "post-title d-block"
+                              href: _ctx.route("blogs.show", previousPost.value.slug),
+                              class: "btn btn-prev"
                             }, {
                               default: withCtx(() => [
-                                createTextVNode(toDisplayString(nextPost.value.title), 1)
+                                locale.value !== "ar" ? (openBlock(), createBlock("span", {
+                                  key: 0,
+                                  class: "btn-icon-circle btn-icon-circle-prev"
+                                }, [
+                                  (openBlock(), createBlock("svg", {
+                                    width: "20",
+                                    height: "20",
+                                    viewBox: "0 0 20 20",
+                                    fill: "none",
+                                    xmlns: "http://www.w3.org/2000/svg"
+                                  }, [
+                                    createVNode("path", {
+                                      d: "M12.5 5L7.5 10L12.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    }),
+                                    createVNode("path", {
+                                      d: "M7.5 5L2.5 10L7.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    })
+                                  ]))
+                                ])) : createCommentVNode("", true),
+                                createVNode("span", { class: "btn-text" }, toDisplayString(trans("PREV")), 1),
+                                locale.value === "ar" ? (openBlock(), createBlock("span", {
+                                  key: 1,
+                                  class: "btn-icon-circle btn-icon-circle-prev"
+                                }, [
+                                  (openBlock(), createBlock("svg", {
+                                    width: "20",
+                                    height: "20",
+                                    viewBox: "0 0 20 20",
+                                    fill: "none",
+                                    xmlns: "http://www.w3.org/2000/svg"
+                                  }, [
+                                    createVNode("path", {
+                                      d: "M7.5 5L12.5 10L7.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    }),
+                                    createVNode("path", {
+                                      d: "M12.5 5L17.5 10L12.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    })
+                                  ]))
+                                ])) : createCommentVNode("", true)
                               ]),
                               _: 1
                             }, 8, ["href"])
                           ])) : createCommentVNode("", true)
-                        ])) : createCommentVNode("", true)
+                        ], 2)) : createCommentVNode("", true)
                       ])
                     ]),
                     createVNode("div", { class: "col-xl-4" }, [
@@ -3102,47 +3704,18 @@ const _sfc_main$d = /* @__PURE__ */ Object.assign(__default__$9, {
                     createVNode("div", { class: "col-12" }, [
                       relatedBlogs.value && relatedBlogs.value.length > 0 ? (openBlock(), createBlock("div", {
                         key: 0,
-                        class: "related-blogs mt-20 mt-xs-10"
+                        class: "related-blogs mt-30 mt-xs-10"
                       }, [
-                        createVNode("h4", { class: "mb-30" }, toDisplayString(trans("Related Blogs")) + ":", 1),
+                        createVNode("h4", { class: "mb-30 mt-10" }, toDisplayString(trans("Related Blogs")) + ":", 1),
                         createVNode("div", { class: "row" }, [
                           (openBlock(true), createBlock(Fragment, null, renderList(relatedBlogs.value, (relatedBlog) => {
                             return openBlock(), createBlock("div", {
                               key: relatedBlog.id,
                               class: "col-md-4 mb-30"
                             }, [
-                              createVNode("div", { class: "latest-blog__item-slide" }, [
-                                createVNode("div", { class: "latest-blog__item-media" }, [
-                                  createVNode(unref(Link), {
-                                    href: _ctx.route("blogs.show", relatedBlog.slug)
-                                  }, {
-                                    default: withCtx(() => [
-                                      createVNode("img", {
-                                        src: relatedBlog.image_link,
-                                        alt: relatedBlog.title,
-                                        class: "img-fluid"
-                                      }, null, 8, ["src", "alt"])
-                                    ]),
-                                    _: 2
-                                  }, 1032, ["href"])
-                                ]),
-                                createVNode("div", { class: "latest-blog__item-text news" }, [
-                                  createVNode("div", { class: "latest-blog__item-text-meta d-flex" }, [
-                                    createVNode("div", { class: "latest-blog__item-text-meta-calender" }, [
-                                      createVNode("h4", null, toDisplayString(relatedBlog.created_at_day), 1),
-                                      createVNode("p", null, toDisplayString(relatedBlog.created_at_month), 1)
-                                    ])
-                                  ]),
-                                  createVNode("div", { class: "latest-blog__item-text-bottom" }, [
-                                    createVNode(unref(Link), {
-                                      href: _ctx.route("blogs.show", relatedBlog.slug)
-                                    }, {
-                                      default: withCtx(() => [
-                                        createVNode("h4", null, toDisplayString(relatedBlog.title), 1)
-                                      ]),
-                                      _: 2
-                                    }, 1032, ["href"])
-                                  ])
+                              createVNode("div", { class: "swiper-slide latest-blog__item-slide" }, [
+                                createVNode("div", { class: "latest-blog__item-slide-inner" }, [
+                                  createVNode(BlogCard, { blog: relatedBlog }, null, 8, ["blog"])
                                 ])
                               ])
                             ]);
@@ -3162,22 +3735,22 @@ const _sfc_main$d = /* @__PURE__ */ Object.assign(__default__$9, {
     };
   }
 });
-const _sfc_setup$d = _sfc_main$d.setup;
-_sfc_main$d.setup = (props, ctx) => {
+const _sfc_setup$h = _sfc_main$h.setup;
+_sfc_main$h.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Cms/resources/assets/js/Pages/BlogShow.vue");
-  return _sfc_setup$d ? _sfc_setup$d(props, ctx) : void 0;
+  return _sfc_setup$h ? _sfc_setup$h(props, ctx) : void 0;
 };
 const __vite_glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: _sfc_main$d
+  default: _sfc_main$h
 }, Symbol.toStringTag, { value: "Module" }));
-const __default__$8 = {
+const __default__$b = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p
   }
 };
-const _sfc_main$c = /* @__PURE__ */ Object.assign(__default__$8, {
+const _sfc_main$g = /* @__PURE__ */ Object.assign(__default__$b, {
   __name: "OurClients",
   __ssrInlineRender: true,
   setup(__props) {
@@ -3186,10 +3759,38 @@ const _sfc_main$c = /* @__PURE__ */ Object.assign(__default__$8, {
     const seo = computed(() => page.props.seo || {});
     const locale = computed(() => page.props.locale);
     const clients = computed(() => page.props.clients || []);
+    const clientCategories = computed(() => page.props.client_categories || []);
     const storagePath = computed(() => page.props.storage_path || "");
     const asset_path = computed(() => page.props.asset_path || []);
+    const activeCategoryId = ref(null);
+    const setActiveCategory = (categoryId) => {
+      activeCategoryId.value = categoryId;
+    };
+    const isActiveCategory = (categoryId) => String(activeCategoryId.value) === String(categoryId);
+    const filteredClients = computed(() => {
+      if (!activeCategoryId.value) {
+        return clients.value;
+      }
+      return clients.value.filter((client) => String(client.client_category_id) === String(activeCategoryId.value));
+    });
     const translatedClientName = (client) => {
       const value = client == null ? void 0 : client.name;
+      if (!value) {
+        return "";
+      }
+      if (typeof value === "string") {
+        return value;
+      }
+      const loc = locale.value;
+      if (typeof value === "object" && value !== null) {
+        if (value[loc]) {
+          return value[loc];
+        }
+      }
+      return "";
+    };
+    const translatedCategoryName = (category) => {
+      const value = category == null ? void 0 : category.name;
       if (!value) {
         return "";
       }
@@ -3209,7 +3810,7 @@ const _sfc_main$c = /* @__PURE__ */ Object.assign(__default__$8, {
       _push(ssrRenderComponent(unref(Head), null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<title data-v-12e9e1ce${_scopeId}>${ssrInterpolate(trans("Our Clients"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
+            _push2(`<title data-v-7321077d${_scopeId}>${ssrInterpolate(trans("Our Clients"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
           } else {
             return [
               createVNode("title", null, toDisplayString(trans("Our Clients")) + " | " + toDisplayString(seo.value.website_name), 1)
@@ -3218,10 +3819,10 @@ const _sfc_main$c = /* @__PURE__ */ Object.assign(__default__$8, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-12e9e1ce${_scopeId}><div class="container" data-v-12e9e1ce${_scopeId}><div class="row align-items-center justify-content-center m-auto" data-v-12e9e1ce${_scopeId}><div class="col-12" data-v-12e9e1ce${_scopeId}><div class="breadcrumb__content text-center" data-v-12e9e1ce${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-12e9e1ce${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-12e9e1ce${_scopeId}>${ssrInterpolate(trans("Our Clients"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-12e9e1ce${_scopeId}><nav data-v-12e9e1ce${_scopeId}><ul data-v-12e9e1ce${_scopeId}><li data-v-12e9e1ce${_scopeId}><span data-v-12e9e1ce${_scopeId}>`);
+            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-7321077d${_scopeId}><div class="container" data-v-7321077d${_scopeId}><div class="row align-items-center justify-content-center m-auto" data-v-7321077d${_scopeId}><div class="col-12" data-v-7321077d${_scopeId}><div class="breadcrumb__content text-center" data-v-7321077d${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-7321077d${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-7321077d${_scopeId}>${ssrInterpolate(trans("Our Clients"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-7321077d${_scopeId}><nav data-v-7321077d${_scopeId}><ul data-v-7321077d${_scopeId}><li data-v-7321077d${_scopeId}><span data-v-7321077d${_scopeId}>`);
             _push2(ssrRenderComponent(unref(Link), {
               href: _ctx.route("home")
             }, {
@@ -3236,19 +3837,29 @@ const _sfc_main$c = /* @__PURE__ */ Object.assign(__default__$8, {
               }),
               _: 1
             }, _parent2, _scopeId));
-            _push2(`</span></li><li class="active" data-v-12e9e1ce${_scopeId}><span data-v-12e9e1ce${_scopeId}>${ssrInterpolate(trans("Our Clients"))}</span></li></ul></nav></div></div></div></div></div></div>`);
+            _push2(`</span></li><li class="active" data-v-7321077d${_scopeId}><span data-v-7321077d${_scopeId}>${ssrInterpolate(trans("Our Clients"))}</span></li></ul></nav></div></div></div></div></div></div>`);
             if (clients.value && clients.value.length) {
-              _push2(`<section class="clients-grid overflow-hidden section-space" data-v-12e9e1ce${_scopeId}><div class="container" data-v-12e9e1ce${_scopeId}><div class="row mb-40" data-v-12e9e1ce${_scopeId}><div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3" data-v-12e9e1ce${_scopeId}><h3 class="clients-grid__headline mb-0" data-v-12e9e1ce${_scopeId}>${ssrInterpolate(trans("A glimpse of the partners who trust us"))}</h3><span class="clients-grid__tag" data-v-12e9e1ce${_scopeId}>${ssrInterpolate(trans("More than 1500+ active clients across Syria"))}</span></div></div><div class="row g-4" data-v-12e9e1ce${_scopeId}><!--[-->`);
-              ssrRenderList(clients.value, (client, index) => {
-                _push2(`<div class="col-xl-3 col-lg-4 col-md-6" data-v-12e9e1ce${_scopeId}><div class="client-card service-card-data wow fadeInUp animated"${ssrRenderAttr("data-wow-delay", 0.1 + index * 0.05 + "s")} data-v-12e9e1ce${_scopeId}><div class="service-card-inner" data-v-12e9e1ce${_scopeId}><div class="service-card-front" data-v-12e9e1ce${_scopeId}>`);
+              _push2(`<section class="clients-grid overflow-hidden section-space" data-v-7321077d${_scopeId}><div class="container" data-v-7321077d${_scopeId}><div class="row mb-30" data-v-7321077d${_scopeId}><div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3" data-v-7321077d${_scopeId}><h3 class="clients-grid__headline mb-0" data-v-7321077d${_scopeId}>${ssrInterpolate(trans("A glimpse of the partners who trust us"))}</h3><span class="clients-grid__tag" data-v-7321077d${_scopeId}>${ssrInterpolate(trans("More than 1500+ active clients across Syria"))}</span></div></div>`);
+              if (clientCategories.value.length) {
+                _push2(`<div class="row mb-40" data-v-7321077d${_scopeId}><div class="col-12" data-v-7321077d${_scopeId}><ul class="nav nav-pills clients-tabs flex-wrap gap-2" data-v-7321077d${_scopeId}><li class="nav-item" data-v-7321077d${_scopeId}><button type="button" class="${ssrRenderClass([{ active: !activeCategoryId.value }, "nav-link"])}" data-v-7321077d${_scopeId}>${ssrInterpolate(trans("All"))}</button></li><!--[-->`);
+                ssrRenderList(clientCategories.value, (category) => {
+                  _push2(`<li class="nav-item" data-v-7321077d${_scopeId}><button type="button" class="${ssrRenderClass([{ active: isActiveCategory(category.id) }, "nav-link"])}" data-v-7321077d${_scopeId}>${ssrInterpolate(translatedCategoryName(category))}</button></li>`);
+                });
+                _push2(`<!--]--></ul></div></div>`);
+              } else {
+                _push2(`<!---->`);
+              }
+              _push2(`<div class="row g-4" data-v-7321077d${_scopeId}><!--[-->`);
+              ssrRenderList(filteredClients.value, (client, index) => {
+                _push2(`<div class="col-6 col-sm-4 col-md-3" data-v-7321077d${_scopeId}><div class="client-card service-card-data wow fadeInUp animated"${ssrRenderAttr("data-wow-delay", 0.1 + index * 0.05 + "s")} data-v-7321077d${_scopeId}><div class="service-card-inner" data-v-7321077d${_scopeId}><div class="service-card-front" data-v-7321077d${_scopeId}>`);
                 if (client.image) {
-                  _push2(`<div class="client-card__logo-wrapper" data-v-12e9e1ce${_scopeId}><img${ssrRenderAttr("src", storagePath.value + client.image)}${ssrRenderAttr("alt", translatedClientName(client))} class="client-card__logo" loading="lazy" data-v-12e9e1ce${_scopeId}></div>`);
+                  _push2(`<div class="client-card__logo-wrapper" data-v-7321077d${_scopeId}><img${ssrRenderAttr("src", storagePath.value + client.image)}${ssrRenderAttr("alt", translatedClientName(client))} class="client-card__logo" loading="lazy" data-v-7321077d${_scopeId}></div>`);
                 } else {
                   _push2(`<!---->`);
                 }
-                _push2(`</div><div class="service-card-back" data-v-12e9e1ce${_scopeId}><div class="client-card__back-content text-center" data-v-12e9e1ce${_scopeId}><h4 class="client-card__name text-white mb-2" data-v-12e9e1ce${_scopeId}>${ssrInterpolate(translatedClientName(client))} `);
+                _push2(`</div><div class="service-card-back" data-v-7321077d${_scopeId}><div class="client-card__back-content text-center" data-v-7321077d${_scopeId}><h4 class="client-card__name text-white mb-2" data-v-7321077d${_scopeId}>${ssrInterpolate(translatedClientName(client))} `);
                 if (client.link) {
-                  _push2(`<span class="client-card__meta single mt-1" data-v-12e9e1ce${_scopeId}><a${ssrRenderAttr("href", client.link)} target="_blank" rel="noopener" data-v-12e9e1ce${_scopeId}><i class="fa-solid fa-arrow-up-right-from-square me-1" data-v-12e9e1ce${_scopeId}></i></a></span>`);
+                  _push2(`<span class="client-card__meta single mt-1" data-v-7321077d${_scopeId}><a${ssrRenderAttr("href", client.link)} target="_blank" rel="noopener" data-v-7321077d${_scopeId}><i class="fa-solid fa-arrow-up-right-from-square me-1" data-v-7321077d${_scopeId}></i></a></span>`);
                 } else {
                   _push2(`<!---->`);
                 }
@@ -3258,7 +3869,7 @@ const _sfc_main$c = /* @__PURE__ */ Object.assign(__default__$8, {
             } else {
               _push2(`<!---->`);
             }
-            _push2(`<div class="latest-cta2__area section-space bg-cover p-relative overflow-hidden banner-home-bg page-banner"${ssrRenderAttr("data-background", asset_path.value + "images/about-us/about_banner.jpg")} style="${ssrRenderStyle({ "background-image": "url('/images/about-us/about_banner.jpg')", "height": "250px" })}" data-v-12e9e1ce${_scopeId}><div class="banner-overlay" data-v-12e9e1ce${_scopeId}></div><div class="container overflow-hidden position-relative z-index-1" data-v-12e9e1ce${_scopeId}><div class="row" data-v-12e9e1ce${_scopeId}><div class="col-xl-12" data-v-12e9e1ce${_scopeId}><div class="latest-cta2__content text-center" data-v-12e9e1ce${_scopeId}><h2 class="latest-cta2__content-title" data-v-12e9e1ce${_scopeId}>${ssrInterpolate(trans("Become our next success story"))}💪🏻</h2>`);
+            _push2(`<div class="latest-cta2__area section-space bg-cover p-relative overflow-hidden banner-home-bg page-banner"${ssrRenderAttr("data-background", asset_path.value + "images/about-us/about_banner.jpg")} style="${ssrRenderStyle({ "background-image": "url('/images/about-us/about_banner.jpg')", "height": "250px" })}" data-v-7321077d${_scopeId}><div class="banner-overlay" data-v-7321077d${_scopeId}></div><div class="container overflow-hidden position-relative z-index-1" data-v-7321077d${_scopeId}><div class="row" data-v-7321077d${_scopeId}><div class="col-xl-12" data-v-7321077d${_scopeId}><div class="latest-cta2__content text-center" data-v-7321077d${_scopeId}><h2 class="latest-cta2__content-title" data-v-7321077d${_scopeId}>${ssrInterpolate(trans("Become our next success story"))}💪🏻</h2>`);
             _push2(ssrRenderComponent(unref(Link), {
               href: _ctx.route("contact-us"),
               class: "rr-btn"
@@ -3322,17 +3933,45 @@ const _sfc_main$c = /* @__PURE__ */ Object.assign(__default__$8, {
                 class: "clients-grid overflow-hidden section-space"
               }, [
                 createVNode("div", { class: "container" }, [
-                  createVNode("div", { class: "row mb-40" }, [
+                  createVNode("div", { class: "row mb-30" }, [
                     createVNode("div", { class: "col-12 d-flex flex-wrap align-items-center justify-content-between gap-3" }, [
                       createVNode("h3", { class: "clients-grid__headline mb-0" }, toDisplayString(trans("A glimpse of the partners who trust us")), 1),
                       createVNode("span", { class: "clients-grid__tag" }, toDisplayString(trans("More than 1500+ active clients across Syria")), 1)
                     ])
                   ]),
+                  clientCategories.value.length ? (openBlock(), createBlock("div", {
+                    key: 0,
+                    class: "row mb-40"
+                  }, [
+                    createVNode("div", { class: "col-12" }, [
+                      createVNode("ul", { class: "nav nav-pills clients-tabs flex-wrap gap-2" }, [
+                        createVNode("li", { class: "nav-item" }, [
+                          createVNode("button", {
+                            type: "button",
+                            class: ["nav-link", { active: !activeCategoryId.value }],
+                            onClick: ($event) => setActiveCategory(null)
+                          }, toDisplayString(trans("All")), 11, ["onClick"])
+                        ]),
+                        (openBlock(true), createBlock(Fragment, null, renderList(clientCategories.value, (category) => {
+                          return openBlock(), createBlock("li", {
+                            key: category.id,
+                            class: "nav-item"
+                          }, [
+                            createVNode("button", {
+                              type: "button",
+                              class: ["nav-link", { active: isActiveCategory(category.id) }],
+                              onClick: ($event) => setActiveCategory(category.id)
+                            }, toDisplayString(translatedCategoryName(category)), 11, ["onClick"])
+                          ]);
+                        }), 128))
+                      ])
+                    ])
+                  ])) : createCommentVNode("", true),
                   createVNode("div", { class: "row g-4" }, [
-                    (openBlock(true), createBlock(Fragment, null, renderList(clients.value, (client, index) => {
+                    (openBlock(true), createBlock(Fragment, null, renderList(filteredClients.value, (client, index) => {
                       return openBlock(), createBlock("div", {
                         key: client.id || index,
-                        class: "col-xl-3 col-lg-4 col-md-6"
+                        class: "col-6 col-sm-4 col-md-3"
                       }, [
                         createVNode("div", {
                           class: "client-card service-card-data wow fadeInUp animated",
@@ -3412,23 +4051,23 @@ const _sfc_main$c = /* @__PURE__ */ Object.assign(__default__$8, {
     };
   }
 });
-const _sfc_setup$c = _sfc_main$c.setup;
-_sfc_main$c.setup = (props, ctx) => {
+const _sfc_setup$g = _sfc_main$g.setup;
+_sfc_main$g.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Cms/resources/assets/js/Pages/OurClients.vue");
-  return _sfc_setup$c ? _sfc_setup$c(props, ctx) : void 0;
+  return _sfc_setup$g ? _sfc_setup$g(props, ctx) : void 0;
 };
-const OurClients = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["__scopeId", "data-v-12e9e1ce"]]);
+const OurClients = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["__scopeId", "data-v-7321077d"]]);
 const __vite_glob_0_4 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: OurClients
 }, Symbol.toStringTag, { value: "Module" }));
-const __default__$7 = {
+const __default__$a = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p
   }
 };
-const _sfc_main$b = /* @__PURE__ */ Object.assign(__default__$7, {
+const _sfc_main$f = /* @__PURE__ */ Object.assign(__default__$a, {
   __name: "PageShow",
   __ssrInlineRender: true,
   setup(__props) {
@@ -3453,7 +4092,7 @@ const _sfc_main$b = /* @__PURE__ */ Object.assign(__default__$7, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
             _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg page-banner" style="${ssrRenderStyle({ backgroundImage: `url('${banner.value}')` })}" data-v-2096f4b1${_scopeId}><div class="banner-overlay" data-v-2096f4b1${_scopeId}></div><div class="container" data-v-2096f4b1${_scopeId}><div class="row align-items-center justify-content-center m-auto" data-v-2096f4b1${_scopeId}><div class="col-12" data-v-2096f4b1${_scopeId}><div class="breadcrumb__content text-center" data-v-2096f4b1${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-2096f4b1${_scopeId}><h1 class="breadcrumb__title color-white wow fadeIn animated" data-wow-delay=".1s" data-v-2096f4b1${_scopeId}>${ssrInterpolate(custom_page.value.title[locale.value])}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-2096f4b1${_scopeId}><nav data-v-2096f4b1${_scopeId}><ul data-v-2096f4b1${_scopeId}><li data-v-2096f4b1${_scopeId}><span data-v-2096f4b1${_scopeId}><a href="/" class="color-white" data-v-2096f4b1${_scopeId}>${ssrInterpolate(trans("Home"))}</a></span></li><li class="active" data-v-2096f4b1${_scopeId}><span class="color-white" data-v-2096f4b1${_scopeId}>${ssrInterpolate(custom_page.value.title[locale.value])}</span></li></ul></nav></div></div></div></div></div></div><div class="latest-about2__area mt-25 overflow-hidden mb-10" data-v-2096f4b1${_scopeId}><div class="container" data-v-2096f4b1${_scopeId}><div class="content mb-10" data-v-2096f4b1${_scopeId}><div data-v-2096f4b1${_scopeId}>${custom_page.value.content[locale.value] ?? ""}</div></div></div></div>`);
@@ -3517,82 +4156,108 @@ const _sfc_main$b = /* @__PURE__ */ Object.assign(__default__$7, {
     };
   }
 });
-const _sfc_setup$b = _sfc_main$b.setup;
-_sfc_main$b.setup = (props, ctx) => {
+const _sfc_setup$f = _sfc_main$f.setup;
+_sfc_main$f.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Cms/resources/assets/js/Pages/PageShow.vue");
-  return _sfc_setup$b ? _sfc_setup$b(props, ctx) : void 0;
+  return _sfc_setup$f ? _sfc_setup$f(props, ctx) : void 0;
 };
-const PageShow = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["__scopeId", "data-v-2096f4b1"]]);
+const PageShow = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["__scopeId", "data-v-2096f4b1"]]);
 const __vite_glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: PageShow
 }, Symbol.toStringTag, { value: "Module" }));
-const __default__$6 = {
+const __default__$9 = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p,
+    PartnersBrand: _sfc_main$o
   }
 };
-const _sfc_main$a = /* @__PURE__ */ Object.assign(__default__$6, {
-  __name: "ServiceIndex",
+const _sfc_main$e = /* @__PURE__ */ Object.assign(__default__$9, {
+  __name: "ProjectIndex",
   __ssrInlineRender: true,
   setup(__props) {
     const page = usePage();
     const trans = (key) => page.props.translations[key] || key;
     const seo = computed(() => page.props.seo);
-    computed(() => page.props.asset_path || "");
     const locale = computed(() => page.props.locale || "en");
-    const services = computed(() => {
-      const source = page.props.services || { data: [], links: [], last_page: 1 };
-      const data = Array.isArray(source.data) ? source.data.filter((service) => service && service.id) : [];
-      return {
-        ...source,
-        data
-      };
-    });
-    const getServiceUrl = (service) => {
-      if (!service || !service.slug) {
-        return "#";
-      }
-      try {
-        return route("services.show", service.slug);
-      } catch (e) {
-        return "#";
-      }
-    };
-    const getServiceTitle = (service) => {
-      if (!service || !service.title) {
+    const projects = computed(() => page.props.projects);
+    const clients = computed(() => page.props.clients || []);
+    const translateField = (value) => {
+      if (!value) {
         return "";
       }
-      if (typeof service.title === "string") {
-        return service.title;
+      if (typeof value === "string") {
+        return value;
       }
-      if (typeof service.title === "object") {
-        return service.title[locale.value] || service.title["en"] || service.title[Object.keys(service.title)[0]] || "";
+      const loc = locale.value;
+      if (typeof value === "object" && value !== null) {
+        if (value[loc]) {
+          return value[loc];
+        }
       }
       return "";
     };
-    const arrowIcon = computed(() => {
-      return locale.value === "ar" ? "fa-solid fa-arrow-left" : "fa-solid fa-arrow-right";
+    const getProjectSubtitle = (project) => {
+      var _a;
+      if ((_a = project == null ? void 0 : project.service) == null ? void 0 : _a.title) {
+        return translateField(project.service.title);
+      }
+      return "";
+    };
+    onMounted(() => {
+      nextTick(() => {
+        if (window.Swiper) {
+          const brandEl = document.querySelector(".brand__active");
+          if (brandEl && !brandEl.swiper) {
+            new window.Swiper(".brand__active", {
+              slidesPerView: 5,
+              spaceBetween: 30,
+              loop: clients.value.length > 5,
+              autoplay: {
+                delay: 2e3,
+                disableOnInteraction: false
+              },
+              breakpoints: {
+                1200: {
+                  slidesPerView: 5
+                },
+                992: {
+                  slidesPerView: 4
+                },
+                768: {
+                  slidesPerView: 3
+                },
+                576: {
+                  slidesPerView: 2
+                },
+                0: {
+                  slidesPerView: 1
+                }
+              }
+            });
+          }
+        }
+      });
     });
     return (_ctx, _push, _parent, _attrs) => {
       _push(`<!--[-->`);
       _push(ssrRenderComponent(unref(Head), null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<title data-v-000caf88${_scopeId}>${ssrInterpolate(trans("Our Services"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
+            _push2(`<title data-v-290811ff${_scopeId}>${ssrInterpolate(trans("Projects"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
           } else {
             return [
-              createVNode("title", null, toDisplayString(trans("Our Services")) + " | " + toDisplayString(seo.value.website_name), 1)
+              createVNode("title", null, toDisplayString(trans("Projects")) + " | " + toDisplayString(seo.value.website_name), 1)
             ];
           }
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-000caf88${_scopeId}><div class="container" data-v-000caf88${_scopeId}><div class="row align-items-center justify-content-between" data-v-000caf88${_scopeId}><div class="col-12" data-v-000caf88${_scopeId}><div class="breadcrumb__content text-center" data-v-000caf88${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-000caf88${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-000caf88${_scopeId}>${ssrInterpolate(trans("Our Services"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-000caf88${_scopeId}><nav data-v-000caf88${_scopeId}><ul data-v-000caf88${_scopeId}><li data-v-000caf88${_scopeId}><span data-v-000caf88${_scopeId}>`);
+            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-290811ff${_scopeId}><div class="banner-home__middel-shape inner-top-shape" data-v-290811ff${_scopeId}></div><div class="container" data-v-290811ff${_scopeId}><div class="row align-items-center justify-content-between" data-v-290811ff${_scopeId}><div class="col-12" data-v-290811ff${_scopeId}><div class="breadcrumb__content text-center" data-v-290811ff${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-290811ff${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-290811ff${_scopeId}>${ssrInterpolate(trans("Our Projects"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-290811ff${_scopeId}><nav data-v-290811ff${_scopeId}><ul data-v-290811ff${_scopeId}><li data-v-290811ff${_scopeId}><span data-v-290811ff${_scopeId}>`);
             _push2(ssrRenderComponent(unref(Link), {
               href: _ctx.route("home")
             }, {
@@ -3607,69 +4272,844 @@ const _sfc_main$a = /* @__PURE__ */ Object.assign(__default__$6, {
               }),
               _: 1
             }, _parent2, _scopeId));
-            _push2(`</span></li><li class="active" data-v-000caf88${_scopeId}><span data-v-000caf88${_scopeId}>${ssrInterpolate(trans("Our Services"))}</span></li></ul></nav></div></div></div></div></div></div><section class="latest-blog__area mt-25 pb-90 overflow-hidden latest-blog-bg" data-v-000caf88${_scopeId}><div class="container" data-v-000caf88${_scopeId}><div class="row mb-minus-30" data-v-000caf88${_scopeId}>`);
-            if (services.value.data && services.value.data.length > 0) {
+            _push2(`</span></li><li class="active" data-v-290811ff${_scopeId}><span data-v-290811ff${_scopeId}>${ssrInterpolate(trans("Our Projects"))}</span></li></ul></nav></div></div></div></div></div></div><section class="gallery section-space overflow-hidden" data-v-290811ff${_scopeId}><div class="container" data-v-290811ff${_scopeId}><div class="row" data-v-290811ff${_scopeId}><div class="col-12" data-v-290811ff${_scopeId}><div class="our-gallery__title-wrapper text-center mb-40 mb-sm-35 mb-xs-30" data-v-290811ff${_scopeId}><h6 class="our-gallery__title-wrapper-subtitle" data-v-290811ff${_scopeId}>${ssrInterpolate(trans("Case studies"))}</h6><h2 class="our-gallery__title-wrapper-title wow fadeIn animated" data-v-290811ff${_scopeId}>${ssrInterpolate(trans("Explore our Recent Projects"))}</h2></div></div></div><div class="sticky-text-row" data-v-290811ff${_scopeId}><div class="row mb-minus-30 last-none resources-hub__masonry" data-v-290811ff${_scopeId}>`);
+            if (projects.value.data && projects.value.data.length) {
               _push2(`<!--[-->`);
-              ssrRenderList(services.value.data, (service) => {
-                _push2(`<div class="col-lg-4 col-md-6 mb-30" data-v-000caf88${_scopeId}><div class="swiper-slide latest-blog__item-slide" data-v-000caf88${_scopeId}><div class="latest-blog__item-slide-inner" data-v-000caf88${_scopeId}><div class="latest-blog__item-media" data-v-000caf88${_scopeId}>`);
+              ssrRenderList(projects.value.data, (project) => {
+                _push2(`<div class="col-lg-4 col-md-6 col-sm-6 col-item" data-v-290811ff${_scopeId}><div class="project-item-wrapper" data-v-290811ff${_scopeId}>`);
                 _push2(ssrRenderComponent(unref(Link), {
-                  href: getServiceUrl(service)
+                  href: _ctx.route("projects.show", project.slug),
+                  class: "gallery__item popup-image"
                 }, {
                   default: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`<img${ssrRenderAttr("src", service.image_link)}${ssrRenderAttr("alt", getServiceTitle(service))} class="img-fluid" data-v-000caf88${_scopeId2}>`);
+                      _push3(`<figure class="media" data-v-290811ff${_scopeId2}><img${ssrRenderAttr("src", project.image_link)}${ssrRenderAttr("alt", translateField(project.title))} data-v-290811ff${_scopeId2}></figure><div class="text" data-v-290811ff${_scopeId2}><h3 class="title" data-v-290811ff${_scopeId2}>${ssrInterpolate(translateField(project.title))}</h3><h6 class="sub-title" data-v-290811ff${_scopeId2}>${ssrInterpolate(getProjectSubtitle(project))}</h6></div><div class="icon-wrapper" data-v-290811ff${_scopeId2}><i class="fa-regular fa-plus" data-v-290811ff${_scopeId2}></i></div>`);
                     } else {
                       return [
-                        createVNode("img", {
-                          src: service.image_link,
-                          alt: getServiceTitle(service),
-                          class: "img-fluid"
-                        }, null, 8, ["src", "alt"])
+                        createVNode("figure", { class: "media" }, [
+                          createVNode("img", {
+                            src: project.image_link,
+                            alt: translateField(project.title)
+                          }, null, 8, ["src", "alt"])
+                        ]),
+                        createVNode("div", { class: "text" }, [
+                          createVNode("h3", { class: "title" }, toDisplayString(translateField(project.title)), 1),
+                          createVNode("h6", { class: "sub-title" }, toDisplayString(getProjectSubtitle(project)), 1)
+                        ]),
+                        createVNode("div", { class: "icon-wrapper" }, [
+                          createVNode("i", { class: "fa-regular fa-plus" })
+                        ])
                       ];
                     }
                   }),
                   _: 2
                 }, _parent2, _scopeId));
-                _push2(`</div><div class="latest-blog__item-text" data-v-000caf88${_scopeId}><div class="latest-blog__item-text-meta d-flex" data-v-000caf88${_scopeId}></div><div class="latest-blog__item-text-bottom" data-v-000caf88${_scopeId}>`);
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: getServiceUrl(service)
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`<h4 data-v-000caf88${_scopeId2}>${ssrInterpolate(getServiceTitle(service))}</h4>`);
-                    } else {
-                      return [
-                        createVNode("h4", null, toDisplayString(getServiceTitle(service)), 1)
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: getServiceUrl(service),
-                  class: "readmore d-flex align-items-center"
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`${ssrInterpolate(trans("Read More"))} <i class="${ssrRenderClass(arrowIcon.value)}" data-v-000caf88${_scopeId2}></i>`);
-                    } else {
-                      return [
-                        createTextVNode(toDisplayString(trans("Read More")) + " ", 1),
-                        createVNode("i", { class: arrowIcon.value }, null, 2)
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(`</div></div></div></div></div>`);
+                _push2(`</div></div>`);
               });
               _push2(`<!--]-->`);
             } else {
-              _push2(`<div class="col-12" data-v-000caf88${_scopeId}><div class="text-center py-5" data-v-000caf88${_scopeId}><h3 class="text-muted" data-v-000caf88${_scopeId}>${ssrInterpolate(trans("No services found"))} <i class="fa fa-xmark text-danger" data-v-000caf88${_scopeId}></i></h3></div></div>`);
+              _push2(`<div class="col-12" data-v-290811ff${_scopeId}><div class="text-center py-5" data-v-290811ff${_scopeId}><h3 class="text-muted" data-v-290811ff${_scopeId}>${ssrInterpolate(trans("No projects found"))}</h3></div></div>`);
+            }
+            _push2(`</div></div>`);
+            if (projects.value.last_page > 1) {
+              _push2(`<div class="bottom-button d-flex justify-content-center flex-wrap gap-2 mt-30" data-v-290811ff${_scopeId}>`);
+              if (projects.value.links && projects.value.links[0] && projects.value.links[0].url) {
+                _push2(ssrRenderComponent(unref(Link), {
+                  href: projects.value.links[0].url,
+                  class: "page-link",
+                  "aria-label": trans("First Page")
+                }, {
+                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                    if (_push3) {
+                      _push3(`<i class="${ssrRenderClass(locale.value === "ar" ? "fa-solid fa-angles-right" : "fa-solid fa-angles-left")}" data-v-290811ff${_scopeId2}></i>`);
+                    } else {
+                      return [
+                        createVNode("i", {
+                          class: locale.value === "ar" ? "fa-solid fa-angles-right" : "fa-solid fa-angles-left"
+                        }, null, 2)
+                      ];
+                    }
+                  }),
+                  _: 1
+                }, _parent2, _scopeId));
+              } else {
+                _push2(`<!---->`);
+              }
+              _push2(`<!--[-->`);
+              ssrRenderList(projects.value.links, (link, index) => {
+                _push2(`<!--[-->`);
+                if (link.url && index > 0 && index < projects.value.links.length - 1 && parseInt(link.label) <= 3) {
+                  _push2(ssrRenderComponent(unref(Link), {
+                    href: link.url,
+                    class: ["page-link", link.active ? "active" : ""],
+                    "aria-label": trans("Page") + " " + link.label
+                  }, {
+                    default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                      if (_push3) {
+                        _push3(`${ssrInterpolate(link.label)}`);
+                      } else {
+                        return [
+                          createTextVNode(toDisplayString(link.label), 1)
+                        ];
+                      }
+                    }),
+                    _: 2
+                  }, _parent2, _scopeId));
+                } else {
+                  _push2(`<!---->`);
+                }
+                _push2(`<!--]-->`);
+              });
+              _push2(`<!--]-->`);
+              if (projects.value.links && projects.value.links[projects.value.links.length - 1] && projects.value.links[projects.value.links.length - 1].url) {
+                _push2(ssrRenderComponent(unref(Link), {
+                  href: projects.value.links[projects.value.links.length - 1].url,
+                  class: "page-link",
+                  "aria-label": trans("Last Page")
+                }, {
+                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                    if (_push3) {
+                      _push3(`<i class="${ssrRenderClass(locale.value === "ar" ? "fa-solid fa-angles-left" : "fa-solid fa-angles-right")}" data-v-290811ff${_scopeId2}></i>`);
+                    } else {
+                      return [
+                        createVNode("i", {
+                          class: locale.value === "ar" ? "fa-solid fa-angles-left" : "fa-solid fa-angles-right"
+                        }, null, 2)
+                      ];
+                    }
+                  }),
+                  _: 1
+                }, _parent2, _scopeId));
+              } else {
+                _push2(`<!---->`);
+              }
+              _push2(`</div>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            _push2(`</div></section>`);
+            _push2(ssrRenderComponent(_sfc_main$o, null, null, _parent2, _scopeId));
+          } else {
+            return [
+              createVNode("div", { class: "breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" }, [
+                createVNode("div", { class: "banner-home__middel-shape inner-top-shape" }),
+                createVNode("div", { class: "container" }, [
+                  createVNode("div", { class: "row align-items-center justify-content-between" }, [
+                    createVNode("div", { class: "col-12" }, [
+                      createVNode("div", { class: "breadcrumb__content text-center" }, [
+                        createVNode("div", { class: "breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" }, [
+                          createVNode("h1", {
+                            class: "breadcrumb__title wow fadeIn animated",
+                            "data-wow-delay": ".1s"
+                          }, toDisplayString(trans("Our Projects")), 1)
+                        ]),
+                        createVNode("div", {
+                          class: "breadcrumb__menu wow fadeIn animated d-none d-md-block",
+                          "data-wow-delay": ".5s"
+                        }, [
+                          createVNode("nav", null, [
+                            createVNode("ul", null, [
+                              createVNode("li", null, [
+                                createVNode("span", null, [
+                                  createVNode(unref(Link), {
+                                    href: _ctx.route("home")
+                                  }, {
+                                    default: withCtx(() => [
+                                      createTextVNode(toDisplayString(trans("Home")), 1)
+                                    ]),
+                                    _: 1
+                                  }, 8, ["href"])
+                                ])
+                              ]),
+                              createVNode("li", { class: "active" }, [
+                                createVNode("span", null, toDisplayString(trans("Our Projects")), 1)
+                              ])
+                            ])
+                          ])
+                        ])
+                      ])
+                    ])
+                  ])
+                ])
+              ]),
+              createVNode("section", { class: "gallery section-space overflow-hidden" }, [
+                createVNode("div", { class: "container" }, [
+                  createVNode("div", { class: "row" }, [
+                    createVNode("div", { class: "col-12" }, [
+                      createVNode("div", { class: "our-gallery__title-wrapper text-center mb-40 mb-sm-35 mb-xs-30" }, [
+                        createVNode("h6", { class: "our-gallery__title-wrapper-subtitle" }, toDisplayString(trans("Case studies")), 1),
+                        createVNode("h2", { class: "our-gallery__title-wrapper-title wow fadeIn animated" }, toDisplayString(trans("Explore our Recent Projects")), 1)
+                      ])
+                    ])
+                  ]),
+                  createVNode("div", { class: "sticky-text-row" }, [
+                    createVNode("div", { class: "row mb-minus-30 last-none resources-hub__masonry" }, [
+                      projects.value.data && projects.value.data.length ? (openBlock(true), createBlock(Fragment, { key: 0 }, renderList(projects.value.data, (project) => {
+                        return openBlock(), createBlock("div", {
+                          key: project.id,
+                          class: "col-lg-4 col-md-6 col-sm-6 col-item"
+                        }, [
+                          createVNode("div", { class: "project-item-wrapper" }, [
+                            createVNode(unref(Link), {
+                              href: _ctx.route("projects.show", project.slug),
+                              class: "gallery__item popup-image"
+                            }, {
+                              default: withCtx(() => [
+                                createVNode("figure", { class: "media" }, [
+                                  createVNode("img", {
+                                    src: project.image_link,
+                                    alt: translateField(project.title)
+                                  }, null, 8, ["src", "alt"])
+                                ]),
+                                createVNode("div", { class: "text" }, [
+                                  createVNode("h3", { class: "title" }, toDisplayString(translateField(project.title)), 1),
+                                  createVNode("h6", { class: "sub-title" }, toDisplayString(getProjectSubtitle(project)), 1)
+                                ]),
+                                createVNode("div", { class: "icon-wrapper" }, [
+                                  createVNode("i", { class: "fa-regular fa-plus" })
+                                ])
+                              ]),
+                              _: 2
+                            }, 1032, ["href"])
+                          ])
+                        ]);
+                      }), 128)) : (openBlock(), createBlock("div", {
+                        key: 1,
+                        class: "col-12"
+                      }, [
+                        createVNode("div", { class: "text-center py-5" }, [
+                          createVNode("h3", { class: "text-muted" }, toDisplayString(trans("No projects found")), 1)
+                        ])
+                      ]))
+                    ])
+                  ]),
+                  projects.value.last_page > 1 ? (openBlock(), createBlock("div", {
+                    key: 0,
+                    class: "bottom-button d-flex justify-content-center flex-wrap gap-2 mt-30"
+                  }, [
+                    projects.value.links && projects.value.links[0] && projects.value.links[0].url ? (openBlock(), createBlock(unref(Link), {
+                      key: 0,
+                      href: projects.value.links[0].url,
+                      class: "page-link",
+                      "aria-label": trans("First Page")
+                    }, {
+                      default: withCtx(() => [
+                        createVNode("i", {
+                          class: locale.value === "ar" ? "fa-solid fa-angles-right" : "fa-solid fa-angles-left"
+                        }, null, 2)
+                      ]),
+                      _: 1
+                    }, 8, ["href", "aria-label"])) : createCommentVNode("", true),
+                    (openBlock(true), createBlock(Fragment, null, renderList(projects.value.links, (link, index) => {
+                      return openBlock(), createBlock(Fragment, { key: index }, [
+                        link.url && index > 0 && index < projects.value.links.length - 1 && parseInt(link.label) <= 3 ? (openBlock(), createBlock(unref(Link), {
+                          key: 0,
+                          href: link.url,
+                          class: ["page-link", link.active ? "active" : ""],
+                          "aria-label": trans("Page") + " " + link.label
+                        }, {
+                          default: withCtx(() => [
+                            createTextVNode(toDisplayString(link.label), 1)
+                          ]),
+                          _: 2
+                        }, 1032, ["href", "class", "aria-label"])) : createCommentVNode("", true)
+                      ], 64);
+                    }), 128)),
+                    projects.value.links && projects.value.links[projects.value.links.length - 1] && projects.value.links[projects.value.links.length - 1].url ? (openBlock(), createBlock(unref(Link), {
+                      key: 1,
+                      href: projects.value.links[projects.value.links.length - 1].url,
+                      class: "page-link",
+                      "aria-label": trans("Last Page")
+                    }, {
+                      default: withCtx(() => [
+                        createVNode("i", {
+                          class: locale.value === "ar" ? "fa-solid fa-angles-left" : "fa-solid fa-angles-right"
+                        }, null, 2)
+                      ]),
+                      _: 1
+                    }, 8, ["href", "aria-label"])) : createCommentVNode("", true)
+                  ])) : createCommentVNode("", true)
+                ])
+              ]),
+              createVNode(_sfc_main$o)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`<!--]-->`);
+    };
+  }
+});
+const _sfc_setup$e = _sfc_main$e.setup;
+_sfc_main$e.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Project/resources/assets/js/Pages/ProjectIndex.vue");
+  return _sfc_setup$e ? _sfc_setup$e(props, ctx) : void 0;
+};
+const ProjectIndex = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["__scopeId", "data-v-290811ff"]]);
+const __vite_glob_0_6 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  default: ProjectIndex
+}, Symbol.toStringTag, { value: "Module" }));
+const _sfc_main$d = {
+  __name: "RelatedItem",
+  __ssrInlineRender: true,
+  props: {
+    item: {
+      type: Object,
+      required: true
+    },
+    routeName: {
+      type: String,
+      required: true
+    },
+    showMeta: {
+      type: Boolean,
+      default: false
+    }
+  },
+  setup(__props) {
+    const page = usePage();
+    const trans = (key) => page.props.translations[key] || key;
+    const locale = computed(() => page.props.locale || "en");
+    const getItemTitle = (item) => {
+      if (!item || !item.title) {
+        return "";
+      }
+      if (typeof item.title === "string") {
+        return item.title;
+      }
+      if (typeof item.title === "object") {
+        return item.title[locale.value] || item.title["en"] || item.title[Object.keys(item.title)[0]] || "";
+      }
+      return "";
+    };
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<div${ssrRenderAttrs(mergeProps({ class: "latest-blog__item-slide-inner" }, _attrs))} data-v-fe0347c1><div class="latest-blog__item-media" data-v-fe0347c1>`);
+      _push(ssrRenderComponent(unref(Link), {
+        href: _ctx.route(__props.routeName, __props.item.slug)
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<img${ssrRenderAttr("src", __props.item.image_link)}${ssrRenderAttr("alt", getItemTitle(__props.item))} class="img-fluid" data-v-fe0347c1${_scopeId}>`);
+          } else {
+            return [
+              createVNode("img", {
+                src: __props.item.image_link,
+                alt: getItemTitle(__props.item),
+                class: "img-fluid"
+              }, null, 8, ["src", "alt"])
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`</div><div class="latest-blog__item-text" data-v-fe0347c1><div class="latest-blog__item-text-bottom services-text" data-v-fe0347c1>`);
+      _push(ssrRenderComponent(unref(Link), {
+        href: _ctx.route(__props.routeName, __props.item.slug)
+      }, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<h4 class="mt-2" data-v-fe0347c1${_scopeId}>${ssrInterpolate(getItemTitle(__props.item))}</h4>`);
+          } else {
+            return [
+              createVNode("h4", { class: "mt-2" }, toDisplayString(getItemTitle(__props.item)), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      if (__props.showMeta && (__props.item.delivery_date || __props.item.location || __props.item.client)) {
+        _push(`<div class="related-item__meta" data-v-fe0347c1>`);
+        if (__props.item.client) {
+          _push(`<div class="project-client-meta" data-v-fe0347c1>`);
+          if (__props.item.client.image_link) {
+            _push(`<img${ssrRenderAttr("src", __props.item.client.image_link)}${ssrRenderAttr("alt", __props.item.client.name)} data-v-fe0347c1>`);
+          } else {
+            _push(`<!---->`);
+          }
+          _push(`<span data-v-fe0347c1>${ssrInterpolate(__props.item.client.name)}</span></div>`);
+        } else {
+          _push(`<!---->`);
+        }
+        if (__props.item.delivery_date) {
+          _push(`<div data-v-fe0347c1><span class="label me-1" data-v-fe0347c1>${ssrInterpolate(trans("Delivery Date"))}:</span><span data-v-fe0347c1>${ssrInterpolate(__props.item.delivery_date)}</span></div>`);
+        } else {
+          _push(`<!---->`);
+        }
+        if (__props.item.location) {
+          _push(`<div data-v-fe0347c1><span class="label me-1" data-v-fe0347c1>${ssrInterpolate(trans("Location"))}:</span><span data-v-fe0347c1>${ssrInterpolate(__props.item.location)}</span></div>`);
+        } else {
+          _push(`<!---->`);
+        }
+        _push(`</div>`);
+      } else {
+        _push(`<!---->`);
+      }
+      _push(`</div></div></div>`);
+    };
+  }
+};
+const _sfc_setup$d = _sfc_main$d.setup;
+_sfc_main$d.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("resources/js/Components/RelatedItem.vue");
+  return _sfc_setup$d ? _sfc_setup$d(props, ctx) : void 0;
+};
+const RelatedItem = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["__scopeId", "data-v-fe0347c1"]]);
+const __default__$8 = {
+  components: {
+    AppLayout: _sfc_main$p
+  }
+};
+const _sfc_main$c = /* @__PURE__ */ Object.assign(__default__$8, {
+  __name: "ProjectShow",
+  __ssrInlineRender: true,
+  setup(__props) {
+    const page = usePage();
+    const trans = (key) => page.props.translations[key] || key;
+    const seo = computed(() => page.props.seo);
+    const project = computed(() => page.props.project);
+    const relatedProjects = computed(() => page.props.relatedProjects || []);
+    computed(() => page.props.locale || "en");
+    onMounted(() => {
+      var _a, _b, _c, _d;
+      if (typeof window !== "undefined" && window.Swiper) {
+        const slider = document.querySelector(".project-slides-swiper");
+        if (slider && !slider.swiper) {
+          new window.Swiper(slider, {
+            slidesPerView: 1,
+            loop: ((_b = (_a = project.value) == null ? void 0 : _a.slides_links) == null ? void 0 : _b.length) > 1,
+            pagination: {
+              el: ".project-slides-pagination",
+              clickable: true
+            },
+            autoplay: ((_d = (_c = project.value) == null ? void 0 : _c.slides_links) == null ? void 0 : _d.length) > 1 ? { delay: 5e3 } : false
+          });
+        }
+      }
+    });
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<!--[-->`);
+      _push(ssrRenderComponent(unref(Head), null, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<title data-v-342837c6${_scopeId}>${ssrInterpolate(project.value.title)} | ${ssrInterpolate(seo.value.website_name)}</title>`);
+          } else {
+            return [
+              createVNode("title", null, toDisplayString(project.value.title) + " | " + toDisplayString(seo.value.website_name), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(ssrRenderComponent(_sfc_main$p, null, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-342837c6${_scopeId}><div class="banner-home__middel-shape inner-top-shape" data-v-342837c6${_scopeId}></div><div class="container" data-v-342837c6${_scopeId}><div class="row align-items-center justify-content-between" data-v-342837c6${_scopeId}><div class="col-12" data-v-342837c6${_scopeId}><div class="breadcrumb__content text-center" data-v-342837c6${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-342837c6${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated d-none d-md-block" data-wow-delay=".1s" data-v-342837c6${_scopeId}>${ssrInterpolate(project.value.title)}</h1></div><div class="breadcrumb__menu wow fadeIn animated" data-wow-delay=".5s" data-v-342837c6${_scopeId}><nav data-v-342837c6${_scopeId}><ul data-v-342837c6${_scopeId}><li data-v-342837c6${_scopeId}><span data-v-342837c6${_scopeId}>`);
+            _push2(ssrRenderComponent(unref(Link), {
+              href: _ctx.route("home")
+            }, {
+              default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(`${ssrInterpolate(trans("Home"))}`);
+                } else {
+                  return [
+                    createTextVNode(toDisplayString(trans("Home")), 1)
+                  ];
+                }
+              }),
+              _: 1
+            }, _parent2, _scopeId));
+            _push2(`</span></li><li data-v-342837c6${_scopeId}><span data-v-342837c6${_scopeId}>`);
+            _push2(ssrRenderComponent(unref(Link), {
+              href: _ctx.route("projects.index")
+            }, {
+              default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(`${ssrInterpolate(trans("Our Projects"))}`);
+                } else {
+                  return [
+                    createTextVNode(toDisplayString(trans("Our Projects")), 1)
+                  ];
+                }
+              }),
+              _: 1
+            }, _parent2, _scopeId));
+            _push2(`</span></li><li class="active" data-v-342837c6${_scopeId}><span data-v-342837c6${_scopeId}>${ssrInterpolate(project.value.title)}</span></li></ul></nav></div></div></div></div></div></div><section class="section-space portfolio-details__area" data-v-342837c6${_scopeId}><div class="container" data-v-342837c6${_scopeId}><div class="row" data-v-342837c6${_scopeId}><div class="col-xl-8" data-v-342837c6${_scopeId}><div class="service-details-content" data-v-342837c6${_scopeId}>`);
+            if (project.value.slides_links && project.value.slides_links.length) {
+              _push2(`<div class="service-details-content-thumb mb-25" data-v-342837c6${_scopeId}><div class="swiper project-slides-swiper" data-v-342837c6${_scopeId}><div class="swiper-wrapper" data-v-342837c6${_scopeId}><!--[-->`);
+              ssrRenderList(project.value.slides_links, (slide, index) => {
+                _push2(`<div class="swiper-slide" data-v-342837c6${_scopeId}><img${ssrRenderAttr("src", slide)}${ssrRenderAttr("alt", project.value.title)} class="img-fluid" data-v-342837c6${_scopeId}></div>`);
+              });
+              _push2(`<!--]--></div><div class="project-slides-pagination" data-v-342837c6${_scopeId}></div></div></div>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            _push2(`<h2 class="service-details-content-title mb-10" data-v-342837c6${_scopeId}>${ssrInterpolate(project.value.title)}</h2><div class="service-details-content-description" data-v-342837c6${_scopeId}><div data-v-342837c6${_scopeId}>${project.value.content ?? ""}</div></div></div></div><div class="col-xl-4" data-v-342837c6${_scopeId}><div class="portfolio-details-righ-widget" data-v-342837c6${_scopeId}><h5 class="title" data-v-342837c6${_scopeId}>${ssrInterpolate(trans("Portfolio Details"))}</h5>`);
+            if (project.value.service) {
+              _push2(`<div class="bottom-bar mb-10" data-v-342837c6${_scopeId}><h6 data-v-342837c6${_scopeId}>${ssrInterpolate(trans("Service Category"))}</h6><p data-v-342837c6${_scopeId}>`);
+              _push2(ssrRenderComponent(unref(Link), {
+                href: _ctx.route("services.show", project.value.service.slug)
+              }, {
+                default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                  if (_push3) {
+                    _push3(`${ssrInterpolate(project.value.service.title)}`);
+                  } else {
+                    return [
+                      createTextVNode(toDisplayString(project.value.service.title), 1)
+                    ];
+                  }
+                }),
+                _: 1
+              }, _parent2, _scopeId));
+              _push2(`</p></div>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            if (project.value.delivery_date) {
+              _push2(`<div class="bottom-bar mb-10" data-v-342837c6${_scopeId}><h6 data-v-342837c6${_scopeId}>${ssrInterpolate(trans("Delivery Date"))}</h6><p data-v-342837c6${_scopeId}>${ssrInterpolate(project.value.delivery_date)}</p></div>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            if (project.value.client) {
+              _push2(`<div class="bottom-bar mb-10" data-v-342837c6${_scopeId}><h6 data-v-342837c6${_scopeId}>${ssrInterpolate(trans("Client"))}</h6><div class="project-client" data-v-342837c6${_scopeId}>`);
+              if (project.value.client.link) {
+                _push2(ssrRenderComponent(unref(Link), {
+                  href: project.value.client.link,
+                  target: "_blank",
+                  rel: "noopener"
+                }, {
+                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                    if (_push3) {
+                      if (project.value.client.image_link) {
+                        _push3(`<img${ssrRenderAttr("src", project.value.client.image_link)}${ssrRenderAttr("alt", project.value.client.name)} data-v-342837c6${_scopeId2}>`);
+                      } else {
+                        _push3(`<!---->`);
+                      }
+                      _push3(`<span data-v-342837c6${_scopeId2}>${ssrInterpolate(project.value.client.name)}</span>`);
+                    } else {
+                      return [
+                        project.value.client.image_link ? (openBlock(), createBlock("img", {
+                          key: 0,
+                          src: project.value.client.image_link,
+                          alt: project.value.client.name
+                        }, null, 8, ["src", "alt"])) : createCommentVNode("", true),
+                        createVNode("span", null, toDisplayString(project.value.client.name), 1)
+                      ];
+                    }
+                  }),
+                  _: 1
+                }, _parent2, _scopeId));
+              } else {
+                _push2(`<div data-v-342837c6${_scopeId}>`);
+                if (project.value.client.image_link) {
+                  _push2(`<img${ssrRenderAttr("src", project.value.client.image_link)}${ssrRenderAttr("alt", project.value.client.name)} data-v-342837c6${_scopeId}>`);
+                } else {
+                  _push2(`<!---->`);
+                }
+                _push2(`<span data-v-342837c6${_scopeId}>${ssrInterpolate(project.value.client.name)}</span></div>`);
+              }
+              _push2(`</div></div>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            if (project.value.location) {
+              _push2(`<div class="bottom-bar mb-10" data-v-342837c6${_scopeId}><h6 data-v-342837c6${_scopeId}>${ssrInterpolate(trans("Location"))}</h6><p data-v-342837c6${_scopeId}>${ssrInterpolate(project.value.location)}</p></div>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            _push2(`</div></div></div></div></section>`);
+            if (relatedProjects.value.length) {
+              _push2(`<section class="latest-blog__area pb-90 overflow-hidden latest-blog-bg" data-v-342837c6${_scopeId}><div class="container" data-v-342837c6${_scopeId}><div class="related-blogs mt-20 mt-xs-10" data-v-342837c6${_scopeId}><h4 class="mb-30" data-v-342837c6${_scopeId}>${ssrInterpolate(trans("Related Projects"))}:</h4><div class="row" data-v-342837c6${_scopeId}><!--[-->`);
+              ssrRenderList(relatedProjects.value, (item) => {
+                _push2(`<div class="col-md-4 mb-30" data-v-342837c6${_scopeId}>`);
+                _push2(ssrRenderComponent(RelatedItem, {
+                  item,
+                  "route-name": "projects.show",
+                  "show-meta": true
+                }, null, _parent2, _scopeId));
+                _push2(`</div>`);
+              });
+              _push2(`<!--]--></div></div></div></section>`);
+            } else {
+              _push2(`<!---->`);
+            }
+          } else {
+            return [
+              createVNode("div", { class: "breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" }, [
+                createVNode("div", { class: "banner-home__middel-shape inner-top-shape" }),
+                createVNode("div", { class: "container" }, [
+                  createVNode("div", { class: "row align-items-center justify-content-between" }, [
+                    createVNode("div", { class: "col-12" }, [
+                      createVNode("div", { class: "breadcrumb__content text-center" }, [
+                        createVNode("div", { class: "breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" }, [
+                          createVNode("h1", {
+                            class: "breadcrumb__title wow fadeIn animated d-none d-md-block",
+                            "data-wow-delay": ".1s"
+                          }, toDisplayString(project.value.title), 1)
+                        ]),
+                        createVNode("div", {
+                          class: "breadcrumb__menu wow fadeIn animated",
+                          "data-wow-delay": ".5s"
+                        }, [
+                          createVNode("nav", null, [
+                            createVNode("ul", null, [
+                              createVNode("li", null, [
+                                createVNode("span", null, [
+                                  createVNode(unref(Link), {
+                                    href: _ctx.route("home")
+                                  }, {
+                                    default: withCtx(() => [
+                                      createTextVNode(toDisplayString(trans("Home")), 1)
+                                    ]),
+                                    _: 1
+                                  }, 8, ["href"])
+                                ])
+                              ]),
+                              createVNode("li", null, [
+                                createVNode("span", null, [
+                                  createVNode(unref(Link), {
+                                    href: _ctx.route("projects.index")
+                                  }, {
+                                    default: withCtx(() => [
+                                      createTextVNode(toDisplayString(trans("Our Projects")), 1)
+                                    ]),
+                                    _: 1
+                                  }, 8, ["href"])
+                                ])
+                              ]),
+                              createVNode("li", { class: "active" }, [
+                                createVNode("span", null, toDisplayString(project.value.title), 1)
+                              ])
+                            ])
+                          ])
+                        ])
+                      ])
+                    ])
+                  ])
+                ])
+              ]),
+              createVNode("section", { class: "section-space portfolio-details__area" }, [
+                createVNode("div", { class: "container" }, [
+                  createVNode("div", { class: "row" }, [
+                    createVNode("div", { class: "col-xl-8" }, [
+                      createVNode("div", { class: "service-details-content" }, [
+                        project.value.slides_links && project.value.slides_links.length ? (openBlock(), createBlock("div", {
+                          key: 0,
+                          class: "service-details-content-thumb mb-25"
+                        }, [
+                          createVNode("div", { class: "swiper project-slides-swiper" }, [
+                            createVNode("div", { class: "swiper-wrapper" }, [
+                              (openBlock(true), createBlock(Fragment, null, renderList(project.value.slides_links, (slide, index) => {
+                                return openBlock(), createBlock("div", {
+                                  key: index,
+                                  class: "swiper-slide"
+                                }, [
+                                  createVNode("img", {
+                                    src: slide,
+                                    alt: project.value.title,
+                                    class: "img-fluid"
+                                  }, null, 8, ["src", "alt"])
+                                ]);
+                              }), 128))
+                            ]),
+                            createVNode("div", { class: "project-slides-pagination" })
+                          ])
+                        ])) : createCommentVNode("", true),
+                        createVNode("h2", { class: "service-details-content-title mb-10" }, toDisplayString(project.value.title), 1),
+                        createVNode("div", { class: "service-details-content-description" }, [
+                          createVNode("div", {
+                            innerHTML: project.value.content
+                          }, null, 8, ["innerHTML"])
+                        ])
+                      ])
+                    ]),
+                    createVNode("div", { class: "col-xl-4" }, [
+                      createVNode("div", { class: "portfolio-details-righ-widget" }, [
+                        createVNode("h5", { class: "title" }, toDisplayString(trans("Portfolio Details")), 1),
+                        project.value.service ? (openBlock(), createBlock("div", {
+                          key: 0,
+                          class: "bottom-bar mb-10"
+                        }, [
+                          createVNode("h6", null, toDisplayString(trans("Service Category")), 1),
+                          createVNode("p", null, [
+                            createVNode(unref(Link), {
+                              href: _ctx.route("services.show", project.value.service.slug)
+                            }, {
+                              default: withCtx(() => [
+                                createTextVNode(toDisplayString(project.value.service.title), 1)
+                              ]),
+                              _: 1
+                            }, 8, ["href"])
+                          ])
+                        ])) : createCommentVNode("", true),
+                        project.value.delivery_date ? (openBlock(), createBlock("div", {
+                          key: 1,
+                          class: "bottom-bar mb-10"
+                        }, [
+                          createVNode("h6", null, toDisplayString(trans("Delivery Date")), 1),
+                          createVNode("p", null, toDisplayString(project.value.delivery_date), 1)
+                        ])) : createCommentVNode("", true),
+                        project.value.client ? (openBlock(), createBlock("div", {
+                          key: 2,
+                          class: "bottom-bar mb-10"
+                        }, [
+                          createVNode("h6", null, toDisplayString(trans("Client")), 1),
+                          createVNode("div", { class: "project-client" }, [
+                            project.value.client.link ? (openBlock(), createBlock(unref(Link), {
+                              key: 0,
+                              href: project.value.client.link,
+                              target: "_blank",
+                              rel: "noopener"
+                            }, {
+                              default: withCtx(() => [
+                                project.value.client.image_link ? (openBlock(), createBlock("img", {
+                                  key: 0,
+                                  src: project.value.client.image_link,
+                                  alt: project.value.client.name
+                                }, null, 8, ["src", "alt"])) : createCommentVNode("", true),
+                                createVNode("span", null, toDisplayString(project.value.client.name), 1)
+                              ]),
+                              _: 1
+                            }, 8, ["href"])) : (openBlock(), createBlock("div", { key: 1 }, [
+                              project.value.client.image_link ? (openBlock(), createBlock("img", {
+                                key: 0,
+                                src: project.value.client.image_link,
+                                alt: project.value.client.name
+                              }, null, 8, ["src", "alt"])) : createCommentVNode("", true),
+                              createVNode("span", null, toDisplayString(project.value.client.name), 1)
+                            ]))
+                          ])
+                        ])) : createCommentVNode("", true),
+                        project.value.location ? (openBlock(), createBlock("div", {
+                          key: 3,
+                          class: "bottom-bar mb-10"
+                        }, [
+                          createVNode("h6", null, toDisplayString(trans("Location")), 1),
+                          createVNode("p", null, toDisplayString(project.value.location), 1)
+                        ])) : createCommentVNode("", true)
+                      ])
+                    ])
+                  ])
+                ])
+              ]),
+              relatedProjects.value.length ? (openBlock(), createBlock("section", {
+                key: 0,
+                class: "latest-blog__area pb-90 overflow-hidden latest-blog-bg"
+              }, [
+                createVNode("div", { class: "container" }, [
+                  createVNode("div", { class: "related-blogs mt-20 mt-xs-10" }, [
+                    createVNode("h4", { class: "mb-30" }, toDisplayString(trans("Related Projects")) + ":", 1),
+                    createVNode("div", { class: "row" }, [
+                      (openBlock(true), createBlock(Fragment, null, renderList(relatedProjects.value, (item) => {
+                        return openBlock(), createBlock("div", {
+                          key: item.id,
+                          class: "col-md-4 mb-30"
+                        }, [
+                          createVNode(RelatedItem, {
+                            item,
+                            "route-name": "projects.show",
+                            "show-meta": true
+                          }, null, 8, ["item"])
+                        ]);
+                      }), 128))
+                    ])
+                  ])
+                ])
+              ])) : createCommentVNode("", true)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`<!--]-->`);
+    };
+  }
+});
+const _sfc_setup$c = _sfc_main$c.setup;
+_sfc_main$c.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Project/resources/assets/js/Pages/ProjectShow.vue");
+  return _sfc_setup$c ? _sfc_setup$c(props, ctx) : void 0;
+};
+const ProjectShow = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["__scopeId", "data-v-342837c6"]]);
+const __vite_glob_0_7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  default: ProjectShow
+}, Symbol.toStringTag, { value: "Module" }));
+const __default__$7 = {
+  components: {
+    AppLayout: _sfc_main$p,
+    ServiceCard
+  }
+};
+const _sfc_main$b = /* @__PURE__ */ Object.assign(__default__$7, {
+  __name: "ServiceIndex",
+  __ssrInlineRender: true,
+  setup(__props) {
+    const page = usePage();
+    const trans = (key) => page.props.translations[key] || key;
+    const seo = computed(() => page.props.seo);
+    const services = computed(() => {
+      const source = page.props.services || { data: [], links: [], last_page: 1 };
+      const data = Array.isArray(source.data) ? source.data.filter((service) => service && service.id) : [];
+      return {
+        ...source,
+        data
+      };
+    });
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<!--[-->`);
+      _push(ssrRenderComponent(unref(Head), null, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<title data-v-28b822bb${_scopeId}>${ssrInterpolate(trans("Our Services"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
+          } else {
+            return [
+              createVNode("title", null, toDisplayString(trans("Our Services")) + " | " + toDisplayString(seo.value.website_name), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(ssrRenderComponent(_sfc_main$p, null, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-28b822bb${_scopeId}><div class="container" data-v-28b822bb${_scopeId}><div class="row align-items-center justify-content-between" data-v-28b822bb${_scopeId}><div class="col-12" data-v-28b822bb${_scopeId}><div class="breadcrumb__content text-center" data-v-28b822bb${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-28b822bb${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-28b822bb${_scopeId}>${ssrInterpolate(trans("Our Services"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-28b822bb${_scopeId}><nav data-v-28b822bb${_scopeId}><ul data-v-28b822bb${_scopeId}><li data-v-28b822bb${_scopeId}><span data-v-28b822bb${_scopeId}>`);
+            _push2(ssrRenderComponent(unref(Link), {
+              href: _ctx.route("home")
+            }, {
+              default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(`${ssrInterpolate(trans("Home"))}`);
+                } else {
+                  return [
+                    createTextVNode(toDisplayString(trans("Home")), 1)
+                  ];
+                }
+              }),
+              _: 1
+            }, _parent2, _scopeId));
+            _push2(`</span></li><li class="active" data-v-28b822bb${_scopeId}><span data-v-28b822bb${_scopeId}>${ssrInterpolate(trans("Our Services"))}</span></li></ul></nav></div></div></div></div></div></div><section class="latest-blog__area mt-25 pb-90 overflow-hidden latest-blog-bg" data-v-28b822bb${_scopeId}><div class="container" data-v-28b822bb${_scopeId}><div class="row mb-minus-30" data-v-28b822bb${_scopeId}>`);
+            if (services.value.data && services.value.data.length > 0) {
+              _push2(`<!--[-->`);
+              ssrRenderList(services.value.data, (service) => {
+                _push2(`<div class="col-lg-4 col-md-6 mb-30" data-v-28b822bb${_scopeId}><div class="latest-blog__item-slide-inner" data-v-28b822bb${_scopeId}>`);
+                _push2(ssrRenderComponent(ServiceCard, {
+                  service,
+                  variant: "grid"
+                }, null, _parent2, _scopeId));
+                _push2(`</div></div>`);
+              });
+              _push2(`<!--]-->`);
+            } else {
+              _push2(`<div class="col-12" data-v-28b822bb${_scopeId}><div class="text-center py-5" data-v-28b822bb${_scopeId}><h3 class="text-muted" data-v-28b822bb${_scopeId}>${ssrInterpolate(trans("No services found"))} <i class="fa fa-xmark text-danger" data-v-28b822bb${_scopeId}></i></h3></div></div>`);
             }
             _push2(`</div>`);
             if (services.value.last_page > 1) {
-              _push2(`<div class="bottom-button d-flex justify-content-center mt-30" data-v-000caf88${_scopeId}>`);
+              _push2(`<div class="bottom-button d-flex justify-content-center mt-30" data-v-28b822bb${_scopeId}>`);
               if (services.value.links && services.value.links[0] && services.value.links[0].url) {
                 _push2(ssrRenderComponent(unref(Link), {
                   href: services.value.links[0].url,
@@ -3677,7 +5117,7 @@ const _sfc_main$a = /* @__PURE__ */ Object.assign(__default__$6, {
                 }, {
                   default: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`<i class="fa-solid fa-angles-left" data-v-000caf88${_scopeId2}></i>`);
+                      _push3(`<i class="fa-solid fa-angles-left" data-v-28b822bb${_scopeId2}></i>`);
                     } else {
                       return [
                         createVNode("i", { class: "fa-solid fa-angles-left" })
@@ -3721,7 +5161,7 @@ const _sfc_main$a = /* @__PURE__ */ Object.assign(__default__$6, {
                 }, {
                   default: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`<i class="fa-solid fa-angles-right" data-v-000caf88${_scopeId2}></i>`);
+                      _push3(`<i class="fa-solid fa-angles-right" data-v-28b822bb${_scopeId2}></i>`);
                     } else {
                       return [
                         createVNode("i", { class: "fa-solid fa-angles-right" })
@@ -3738,7 +5178,7 @@ const _sfc_main$a = /* @__PURE__ */ Object.assign(__default__$6, {
               _push2(`<!---->`);
             }
             _push2(`</div></section>`);
-            _push2(ssrRenderComponent(_sfc_main$i, null, null, _parent2, _scopeId));
+            _push2(ssrRenderComponent(_sfc_main$o, null, null, _parent2, _scopeId));
           } else {
             return [
               createVNode("div", { class: "breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" }, [
@@ -3789,46 +5229,11 @@ const _sfc_main$a = /* @__PURE__ */ Object.assign(__default__$6, {
                         key: service.id,
                         class: "col-lg-4 col-md-6 mb-30"
                       }, [
-                        createVNode("div", { class: "swiper-slide latest-blog__item-slide" }, [
-                          createVNode("div", { class: "latest-blog__item-slide-inner" }, [
-                            createVNode("div", { class: "latest-blog__item-media" }, [
-                              createVNode(unref(Link), {
-                                href: getServiceUrl(service)
-                              }, {
-                                default: withCtx(() => [
-                                  createVNode("img", {
-                                    src: service.image_link,
-                                    alt: getServiceTitle(service),
-                                    class: "img-fluid"
-                                  }, null, 8, ["src", "alt"])
-                                ]),
-                                _: 2
-                              }, 1032, ["href"])
-                            ]),
-                            createVNode("div", { class: "latest-blog__item-text" }, [
-                              createVNode("div", { class: "latest-blog__item-text-meta d-flex" }),
-                              createVNode("div", { class: "latest-blog__item-text-bottom" }, [
-                                createVNode(unref(Link), {
-                                  href: getServiceUrl(service)
-                                }, {
-                                  default: withCtx(() => [
-                                    createVNode("h4", null, toDisplayString(getServiceTitle(service)), 1)
-                                  ]),
-                                  _: 2
-                                }, 1032, ["href"]),
-                                createVNode(unref(Link), {
-                                  href: getServiceUrl(service),
-                                  class: "readmore d-flex align-items-center"
-                                }, {
-                                  default: withCtx(() => [
-                                    createTextVNode(toDisplayString(trans("Read More")) + " ", 1),
-                                    createVNode("i", { class: arrowIcon.value }, null, 2)
-                                  ]),
-                                  _: 1
-                                }, 8, ["href"])
-                              ])
-                            ])
-                          ])
+                        createVNode("div", { class: "latest-blog__item-slide-inner" }, [
+                          createVNode(ServiceCard, {
+                            service,
+                            variant: "grid"
+                          }, null, 8, ["service"])
                         ])
                       ]);
                     }), 128)) : (openBlock(), createBlock("div", {
@@ -3884,7 +5289,7 @@ const _sfc_main$a = /* @__PURE__ */ Object.assign(__default__$6, {
                   ])) : createCommentVNode("", true)
                 ])
               ]),
-              createVNode(_sfc_main$i)
+              createVNode(_sfc_main$o)
             ];
           }
         }),
@@ -3894,37 +5299,38 @@ const _sfc_main$a = /* @__PURE__ */ Object.assign(__default__$6, {
     };
   }
 });
-const _sfc_setup$a = _sfc_main$a.setup;
-_sfc_main$a.setup = (props, ctx) => {
+const _sfc_setup$b = _sfc_main$b.setup;
+_sfc_main$b.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Services/resources/assets/js/Pages/ServiceIndex.vue");
-  return _sfc_setup$a ? _sfc_setup$a(props, ctx) : void 0;
+  return _sfc_setup$b ? _sfc_setup$b(props, ctx) : void 0;
 };
-const ServiceIndex = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["__scopeId", "data-v-000caf88"]]);
-const __vite_glob_0_6 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const ServiceIndex = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["__scopeId", "data-v-28b822bb"]]);
+const __vite_glob_0_8 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: ServiceIndex
 }, Symbol.toStringTag, { value: "Module" }));
-const __default__$5 = {
+const __default__$6 = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p,
+    ServiceCard
   }
 };
-const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
+const _sfc_main$a = /* @__PURE__ */ Object.assign(__default__$6, {
   __name: "ServiceShow",
   __ssrInlineRender: true,
   setup(__props) {
     const page = usePage();
     const trans = (key) => page.props.translations[key] || key;
     const seo = computed(() => page.props.seo);
-    computed(() => page.props.asset_path || "");
     const locale = computed(() => page.props.locale || "en");
     const service = computed(() => page.props.service);
     const relatedServices = computed(() => page.props.relatedServices || []);
-    computed(() => page.props.categories || []);
+    const relatedProjects = computed(() => page.props.relatedProjects || []);
+    computed(() => page.props.clients || []);
     const previousService = computed(() => page.props.previousService);
     const nextService = computed(() => page.props.nextService);
-    const arrowIcon = computed(() => {
+    computed(() => {
       return locale.value === "ar" ? "fa-solid fa-arrow-left" : "fa-solid fa-arrow-right";
     });
     const getServiceUrl = (serviceItem) => {
@@ -3949,24 +5355,12 @@ const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
       }
       return "";
     };
-    const getServiceDescription = (serviceItem) => {
-      if (!serviceItem || !serviceItem.description) {
-        return "";
-      }
-      if (typeof serviceItem.description === "string") {
-        return serviceItem.description;
-      }
-      if (typeof serviceItem.description === "object") {
-        return serviceItem.description[locale.value] || serviceItem.description["en"] || serviceItem.description[Object.keys(serviceItem.description)[0]] || "";
-      }
-      return "";
-    };
     return (_ctx, _push, _parent, _attrs) => {
       _push(`<!--[-->`);
       _push(ssrRenderComponent(unref(Head), null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<title data-v-06411c4f${_scopeId}>${ssrInterpolate(getServiceTitle(service.value))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
+            _push2(`<title data-v-5886acbb${_scopeId}>${ssrInterpolate(getServiceTitle(service.value))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
           } else {
             return [
               createVNode("title", null, toDisplayString(getServiceTitle(service.value)) + " | " + toDisplayString(seo.value.website_name), 1)
@@ -3975,10 +5369,10 @@ const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-06411c4f${_scopeId}><div class="container" data-v-06411c4f${_scopeId}><div class="row align-items-center justify-content-center m-auto" data-v-06411c4f${_scopeId}><div class="col-12" data-v-06411c4f${_scopeId}><div class="breadcrumb__content text-center" data-v-06411c4f${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-06411c4f${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-06411c4f${_scopeId}>${ssrInterpolate(getServiceTitle(service.value))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-06411c4f${_scopeId}><nav data-v-06411c4f${_scopeId}><ul data-v-06411c4f${_scopeId}><li data-v-06411c4f${_scopeId}><span data-v-06411c4f${_scopeId}>`);
+            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-5886acbb${_scopeId}><div class="container" data-v-5886acbb${_scopeId}><div class="row align-items-center justify-content-center m-auto" data-v-5886acbb${_scopeId}><div class="col-12" data-v-5886acbb${_scopeId}><div class="breadcrumb__content text-center" data-v-5886acbb${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-5886acbb${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-5886acbb${_scopeId}>${ssrInterpolate(getServiceTitle(service.value))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-5886acbb${_scopeId}><nav data-v-5886acbb${_scopeId}><ul data-v-5886acbb${_scopeId}><li data-v-5886acbb${_scopeId}><span data-v-5886acbb${_scopeId}>`);
             _push2(ssrRenderComponent(unref(Link), {
               href: _ctx.route("home")
             }, {
@@ -3993,7 +5387,7 @@ const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
               }),
               _: 1
             }, _parent2, _scopeId));
-            _push2(`</span></li><li data-v-06411c4f${_scopeId}><span data-v-06411c4f${_scopeId}>`);
+            _push2(`</span></li><li data-v-5886acbb${_scopeId}><span data-v-5886acbb${_scopeId}>`);
             _push2(ssrRenderComponent(unref(Link), {
               href: _ctx.route("services.index")
             }, {
@@ -4008,42 +5402,91 @@ const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
               }),
               _: 1
             }, _parent2, _scopeId));
-            _push2(`</span></li><li class="active" data-v-06411c4f${_scopeId}><span data-v-06411c4f${_scopeId}>${ssrInterpolate(getServiceTitle(service.value))}</span></li></ul></nav></div></div></div></div></div></div><section class="mt-25" data-v-06411c4f${_scopeId}><div class="container" data-v-06411c4f${_scopeId}><div class="row" data-v-06411c4f${_scopeId}><div class="col-xl-12" data-v-06411c4f${_scopeId}><div class="service-details" data-v-06411c4f${_scopeId}><div class="service-details__card" data-v-06411c4f${_scopeId}><img${ssrRenderAttr("src", service.value.image_link)} alt="" class="img-fluid" style="${ssrRenderStyle({ "height": "350px" })}" data-v-06411c4f${_scopeId}><div class="service-details__body" data-v-06411c4f${_scopeId}><h2 class="service-details__title" data-v-06411c4f${_scopeId}>${ssrInterpolate(getServiceTitle(service.value))}</h2>`);
-            if (service.value.description) {
-              _push2(`<p class="service-details__excerpt" data-v-06411c4f${_scopeId}>${ssrInterpolate(getServiceDescription(service.value))}</p>`);
-            } else {
-              _push2(`<!---->`);
-            }
-            _push2(`<div class="service-details__content" data-v-06411c4f${_scopeId}><div data-v-06411c4f${_scopeId}>${service.value.content ?? ""}</div></div></div></div>`);
+            _push2(`</span></li><li class="active" data-v-5886acbb${_scopeId}><span data-v-5886acbb${_scopeId}>${ssrInterpolate(getServiceTitle(service.value))}</span></li></ul></nav></div></div></div></div></div></div><section class="mt-25" data-v-5886acbb${_scopeId}><div class="container" data-v-5886acbb${_scopeId}><div class="row" data-v-5886acbb${_scopeId}><div class="col-xl-8" data-v-5886acbb${_scopeId}><div class="service-details" data-v-5886acbb${_scopeId}><div class="service-details__card" data-v-5886acbb${_scopeId}><img${ssrRenderAttr("src", service.value.image_link)} style="${ssrRenderStyle({ "height": "300px" })}" data-v-5886acbb${_scopeId}><div class="service-details__body" data-v-5886acbb${_scopeId}><div class="service-details__content" data-v-5886acbb${_scopeId}><div data-v-5886acbb${_scopeId}>${service.value.content ?? ""}</div></div></div></div>`);
             if (previousService.value || nextService.value) {
-              _push2(`<div class="next-prev-post position-relative justify-content-between mt-60 mb-80 d-none d-md-flex" data-v-06411c4f${_scopeId}><div class="line-border" data-v-06411c4f${_scopeId}></div>`);
-              if (previousService.value) {
-                _push2(`<div class="prev-post post-wrap" data-v-06411c4f${_scopeId}>`);
+              _push2(`<div class="${ssrRenderClass([{ "rtl": locale.value === "ar" }, "next-prev-post mt-60 mb-80 d-none"])}" data-v-5886acbb${_scopeId}>`);
+              if (nextService.value) {
+                _push2(`<div class="next-post post-wrap" data-v-5886acbb${_scopeId}>`);
                 _push2(ssrRenderComponent(unref(Link), {
-                  href: getServiceUrl(previousService.value),
-                  class: "btn"
+                  href: getServiceUrl(nextService.value),
+                  class: "btn btn-next"
                 }, {
                   default: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`${ssrInterpolate(trans("PREV SERVICE"))}`);
+                      if (locale.value !== "ar") {
+                        _push3(`<span class="btn-text" data-v-5886acbb${_scopeId2}>${ssrInterpolate(trans("NEXT"))}</span>`);
+                      } else {
+                        _push3(`<!---->`);
+                      }
+                      _push3(`<span class="btn-icon-circle btn-icon-circle-next" data-v-5886acbb${_scopeId2}>`);
+                      if (locale.value === "ar") {
+                        _push3(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-5886acbb${_scopeId2}><path d="M12.5 5L7.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-v-5886acbb${_scopeId2}></path><path d="M7.5 5L2.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-v-5886acbb${_scopeId2}></path></svg>`);
+                      } else {
+                        _push3(`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-5886acbb${_scopeId2}><path d="M7.5 5L12.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-v-5886acbb${_scopeId2}></path><path d="M12.5 5L17.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-v-5886acbb${_scopeId2}></path></svg>`);
+                      }
+                      _push3(`</span>`);
+                      if (locale.value === "ar") {
+                        _push3(`<span class="btn-text" data-v-5886acbb${_scopeId2}>${ssrInterpolate(trans("NEXT"))}</span>`);
+                      } else {
+                        _push3(`<!---->`);
+                      }
                     } else {
                       return [
-                        createTextVNode(toDisplayString(trans("PREV SERVICE")), 1)
-                      ];
-                    }
-                  }),
-                  _: 1
-                }, _parent2, _scopeId));
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: getServiceUrl(previousService.value),
-                  class: "post-title d-block"
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`${ssrInterpolate(getServiceTitle(previousService.value))}`);
-                    } else {
-                      return [
-                        createTextVNode(toDisplayString(getServiceTitle(previousService.value)), 1)
+                        locale.value !== "ar" ? (openBlock(), createBlock("span", {
+                          key: 0,
+                          class: "btn-text"
+                        }, toDisplayString(trans("NEXT")), 1)) : createCommentVNode("", true),
+                        createVNode("span", { class: "btn-icon-circle btn-icon-circle-next" }, [
+                          locale.value === "ar" ? (openBlock(), createBlock("svg", {
+                            key: 0,
+                            width: "20",
+                            height: "20",
+                            viewBox: "0 0 20 20",
+                            fill: "none",
+                            xmlns: "http://www.w3.org/2000/svg"
+                          }, [
+                            createVNode("path", {
+                              d: "M12.5 5L7.5 10L12.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            }),
+                            createVNode("path", {
+                              d: "M7.5 5L2.5 10L7.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            })
+                          ])) : (openBlock(), createBlock("svg", {
+                            key: 1,
+                            width: "20",
+                            height: "20",
+                            viewBox: "0 0 20 20",
+                            fill: "none",
+                            xmlns: "http://www.w3.org/2000/svg"
+                          }, [
+                            createVNode("path", {
+                              d: "M7.5 5L12.5 10L7.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            }),
+                            createVNode("path", {
+                              d: "M12.5 5L17.5 10L12.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            })
+                          ]))
+                        ]),
+                        locale.value === "ar" ? (openBlock(), createBlock("span", {
+                          key: 1,
+                          class: "btn-text"
+                        }, toDisplayString(trans("NEXT")), 1)) : createCommentVNode("", true)
                       ];
                     }
                   }),
@@ -4053,33 +5496,82 @@ const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
               } else {
                 _push2(`<!---->`);
               }
-              if (nextService.value) {
-                _push2(`<div class="next-post post-wrap" data-v-06411c4f${_scopeId}>`);
+              if (previousService.value) {
+                _push2(`<div class="prev-post post-wrap" data-v-5886acbb${_scopeId}>`);
                 _push2(ssrRenderComponent(unref(Link), {
-                  href: getServiceUrl(nextService.value),
-                  class: "btn"
+                  href: getServiceUrl(previousService.value),
+                  class: "btn btn-prev"
                 }, {
                   default: withCtx((_2, _push3, _parent3, _scopeId2) => {
                     if (_push3) {
-                      _push3(`${ssrInterpolate(trans("NEXT SERVICE"))}`);
+                      if (locale.value !== "ar") {
+                        _push3(`<span class="btn-icon-circle btn-icon-circle-prev" data-v-5886acbb${_scopeId2}><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-5886acbb${_scopeId2}><path d="M12.5 5L7.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-v-5886acbb${_scopeId2}></path><path d="M7.5 5L2.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-v-5886acbb${_scopeId2}></path></svg></span>`);
+                      } else {
+                        _push3(`<!---->`);
+                      }
+                      _push3(`<span class="btn-text" data-v-5886acbb${_scopeId2}>${ssrInterpolate(trans("PREV"))}</span>`);
+                      if (locale.value === "ar") {
+                        _push3(`<span class="btn-icon-circle btn-icon-circle-prev" data-v-5886acbb${_scopeId2}><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-5886acbb${_scopeId2}><path d="M7.5 5L12.5 10L7.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-v-5886acbb${_scopeId2}></path><path d="M12.5 5L17.5 10L12.5 15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-v-5886acbb${_scopeId2}></path></svg></span>`);
+                      } else {
+                        _push3(`<!---->`);
+                      }
                     } else {
                       return [
-                        createTextVNode(toDisplayString(trans("NEXT SERVICE")), 1)
-                      ];
-                    }
-                  }),
-                  _: 1
-                }, _parent2, _scopeId));
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: getServiceUrl(nextService.value),
-                  class: "post-title d-block"
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`${ssrInterpolate(getServiceTitle(nextService.value))}`);
-                    } else {
-                      return [
-                        createTextVNode(toDisplayString(getServiceTitle(nextService.value)), 1)
+                        locale.value !== "ar" ? (openBlock(), createBlock("span", {
+                          key: 0,
+                          class: "btn-icon-circle btn-icon-circle-prev"
+                        }, [
+                          (openBlock(), createBlock("svg", {
+                            width: "20",
+                            height: "20",
+                            viewBox: "0 0 20 20",
+                            fill: "none",
+                            xmlns: "http://www.w3.org/2000/svg"
+                          }, [
+                            createVNode("path", {
+                              d: "M12.5 5L7.5 10L12.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            }),
+                            createVNode("path", {
+                              d: "M7.5 5L2.5 10L7.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            })
+                          ]))
+                        ])) : createCommentVNode("", true),
+                        createVNode("span", { class: "btn-text" }, toDisplayString(trans("PREV")), 1),
+                        locale.value === "ar" ? (openBlock(), createBlock("span", {
+                          key: 1,
+                          class: "btn-icon-circle btn-icon-circle-prev"
+                        }, [
+                          (openBlock(), createBlock("svg", {
+                            width: "20",
+                            height: "20",
+                            viewBox: "0 0 20 20",
+                            fill: "none",
+                            xmlns: "http://www.w3.org/2000/svg"
+                          }, [
+                            createVNode("path", {
+                              d: "M7.5 5L12.5 10L7.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            }),
+                            createVNode("path", {
+                              d: "M12.5 5L17.5 10L12.5 15",
+                              stroke: "white",
+                              "stroke-width": "2.5",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            })
+                          ]))
+                        ])) : createCommentVNode("", true)
                       ];
                     }
                   }),
@@ -4093,61 +5585,29 @@ const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
             } else {
               _push2(`<!---->`);
             }
-            _push2(`</div></div><div class="col-12" data-v-06411c4f${_scopeId}>`);
-            if (relatedServices.value && relatedServices.value.length > 0) {
-              _push2(`<div class="related-blogs mt-20 mt-xs-10" data-v-06411c4f${_scopeId}><h4 class="mb-30" data-v-06411c4f${_scopeId}>${ssrInterpolate(trans("Related Services"))}:</h4><div class="row" data-v-06411c4f${_scopeId}><!--[-->`);
-              ssrRenderList(relatedServices.value, (relatedService) => {
-                _push2(`<div class="col-md-4 mb-30" data-v-06411c4f${_scopeId}><div class="latest-blog__item-slide service-card--compact" data-v-06411c4f${_scopeId}><div class="latest-blog__item-media" data-v-06411c4f${_scopeId}>`);
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: getServiceUrl(relatedService)
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`<img${ssrRenderAttr("src", relatedService.image_link)}${ssrRenderAttr("alt", getServiceTitle(relatedService))} class="img-fluid" data-v-06411c4f${_scopeId2}>`);
-                    } else {
-                      return [
-                        createVNode("img", {
-                          src: relatedService.image_link,
-                          alt: getServiceTitle(relatedService),
-                          class: "img-fluid"
-                        }, null, 8, ["src", "alt"])
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(`</div><div class="latest-blog__item-text service-card" data-v-06411c4f${_scopeId}><div class="latest-blog__item-text-meta d-flex justify-content-between align-items-center" data-v-06411c4f${_scopeId}><span class="service-card__date" data-v-06411c4f${_scopeId}>${ssrInterpolate(relatedService.created_at)}</span></div><div class="latest-blog__item-text-bottom" data-v-06411c4f${_scopeId}>`);
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: getServiceUrl(relatedService)
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`<h4 data-v-06411c4f${_scopeId2}>${ssrInterpolate(getServiceTitle(relatedService))}</h4>`);
-                    } else {
-                      return [
-                        createVNode("h4", null, toDisplayString(getServiceTitle(relatedService)), 1)
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(ssrRenderComponent(unref(Link), {
-                  href: getServiceUrl(relatedService),
-                  class: "readmore d-flex align-items-center service-card__readmore"
-                }, {
-                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
-                    if (_push3) {
-                      _push3(`${ssrInterpolate(trans("Read More"))} <i class="${ssrRenderClass(arrowIcon.value)}" data-v-06411c4f${_scopeId2}></i>`);
-                    } else {
-                      return [
-                        createTextVNode(toDisplayString(trans("Read More")) + " ", 1),
-                        createVNode("i", { class: arrowIcon.value }, null, 2)
-                      ];
-                    }
-                  }),
-                  _: 2
-                }, _parent2, _scopeId));
-                _push2(`</div></div></div></div>`);
+            _push2(`</div></div><div class="col-xl-4" data-v-5886acbb${_scopeId}>`);
+            if (relatedProjects.value.length) {
+              _push2(`<div class="portfolio-details-righ-widget mb-30" data-v-5886acbb${_scopeId}><h5 class="title mb-5" data-v-5886acbb${_scopeId}>${ssrInterpolate(trans("Related Projects"))}:</h5><div class="service-clients-list" data-v-5886acbb${_scopeId}><!--[-->`);
+              ssrRenderList(relatedProjects.value, (item) => {
+                _push2(`<div class="service-client-item mb-15" data-v-5886acbb${_scopeId}>`);
+                _push2(ssrRenderComponent(RelatedItem, {
+                  item,
+                  "route-name": "projects.show",
+                  "show-meta": true
+                }, null, _parent2, _scopeId));
+                _push2(`</div>`);
+              });
+              _push2(`<!--]--></div></div>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            _push2(`</div><div class="col-12" data-v-5886acbb${_scopeId}>`);
+            if (relatedServices.value.length) {
+              _push2(`<div class="related-blogs mt-20 mt-xs-10" data-v-5886acbb${_scopeId}><h4 class="mb-30" data-v-5886acbb${_scopeId}>${ssrInterpolate(trans("Related Services"))}:</h4><div class="row" data-v-5886acbb${_scopeId}><!--[-->`);
+              ssrRenderList(relatedServices.value, (item) => {
+                _push2(`<div class="col-md-4 mb-30" data-v-5886acbb${_scopeId}>`);
+                _push2(ssrRenderComponent(ServiceCard, { service: item }, null, _parent2, _scopeId));
+                _push2(`</div>`);
               });
               _push2(`<!--]--></div></div>`);
             } else {
@@ -4211,21 +5671,14 @@ const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
               createVNode("section", { class: "mt-25" }, [
                 createVNode("div", { class: "container" }, [
                   createVNode("div", { class: "row" }, [
-                    createVNode("div", { class: "col-xl-12" }, [
+                    createVNode("div", { class: "col-xl-8" }, [
                       createVNode("div", { class: "service-details" }, [
                         createVNode("div", { class: "service-details__card" }, [
                           createVNode("img", {
                             src: service.value.image_link,
-                            alt: "",
-                            class: "img-fluid",
-                            style: { "height": "350px" }
+                            style: { "height": "300px" }
                           }, null, 8, ["src"]),
                           createVNode("div", { class: "service-details__body" }, [
-                            createVNode("h2", { class: "service-details__title" }, toDisplayString(getServiceTitle(service.value)), 1),
-                            service.value.description ? (openBlock(), createBlock("p", {
-                              key: 0,
-                              class: "service-details__excerpt"
-                            }, toDisplayString(getServiceDescription(service.value)), 1)) : createCommentVNode("", true),
                             createVNode("div", { class: "service-details__content" }, [
                               createVNode("div", {
                                 innerHTML: service.value.content
@@ -4235,111 +5688,182 @@ const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
                         ]),
                         previousService.value || nextService.value ? (openBlock(), createBlock("div", {
                           key: 0,
-                          class: "next-prev-post position-relative justify-content-between mt-60 mb-80 d-none d-md-flex"
+                          class: ["next-prev-post mt-60 mb-80 d-none", { "rtl": locale.value === "ar" }]
                         }, [
-                          createVNode("div", { class: "line-border" }),
-                          previousService.value ? (openBlock(), createBlock("div", {
-                            key: 0,
-                            class: "prev-post post-wrap"
-                          }, [
-                            createVNode(unref(Link), {
-                              href: getServiceUrl(previousService.value),
-                              class: "btn"
-                            }, {
-                              default: withCtx(() => [
-                                createTextVNode(toDisplayString(trans("PREV SERVICE")), 1)
-                              ]),
-                              _: 1
-                            }, 8, ["href"]),
-                            createVNode(unref(Link), {
-                              href: getServiceUrl(previousService.value),
-                              class: "post-title d-block"
-                            }, {
-                              default: withCtx(() => [
-                                createTextVNode(toDisplayString(getServiceTitle(previousService.value)), 1)
-                              ]),
-                              _: 1
-                            }, 8, ["href"])
-                          ])) : createCommentVNode("", true),
                           nextService.value ? (openBlock(), createBlock("div", {
-                            key: 1,
+                            key: 0,
                             class: "next-post post-wrap"
                           }, [
                             createVNode(unref(Link), {
                               href: getServiceUrl(nextService.value),
-                              class: "btn"
+                              class: "btn btn-next"
                             }, {
                               default: withCtx(() => [
-                                createTextVNode(toDisplayString(trans("NEXT SERVICE")), 1)
+                                locale.value !== "ar" ? (openBlock(), createBlock("span", {
+                                  key: 0,
+                                  class: "btn-text"
+                                }, toDisplayString(trans("NEXT")), 1)) : createCommentVNode("", true),
+                                createVNode("span", { class: "btn-icon-circle btn-icon-circle-next" }, [
+                                  locale.value === "ar" ? (openBlock(), createBlock("svg", {
+                                    key: 0,
+                                    width: "20",
+                                    height: "20",
+                                    viewBox: "0 0 20 20",
+                                    fill: "none",
+                                    xmlns: "http://www.w3.org/2000/svg"
+                                  }, [
+                                    createVNode("path", {
+                                      d: "M12.5 5L7.5 10L12.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    }),
+                                    createVNode("path", {
+                                      d: "M7.5 5L2.5 10L7.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    })
+                                  ])) : (openBlock(), createBlock("svg", {
+                                    key: 1,
+                                    width: "20",
+                                    height: "20",
+                                    viewBox: "0 0 20 20",
+                                    fill: "none",
+                                    xmlns: "http://www.w3.org/2000/svg"
+                                  }, [
+                                    createVNode("path", {
+                                      d: "M7.5 5L12.5 10L7.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    }),
+                                    createVNode("path", {
+                                      d: "M12.5 5L17.5 10L12.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    })
+                                  ]))
+                                ]),
+                                locale.value === "ar" ? (openBlock(), createBlock("span", {
+                                  key: 1,
+                                  class: "btn-text"
+                                }, toDisplayString(trans("NEXT")), 1)) : createCommentVNode("", true)
                               ]),
                               _: 1
-                            }, 8, ["href"]),
+                            }, 8, ["href"])
+                          ])) : createCommentVNode("", true),
+                          previousService.value ? (openBlock(), createBlock("div", {
+                            key: 1,
+                            class: "prev-post post-wrap"
+                          }, [
                             createVNode(unref(Link), {
-                              href: getServiceUrl(nextService.value),
-                              class: "post-title d-block"
+                              href: getServiceUrl(previousService.value),
+                              class: "btn btn-prev"
                             }, {
                               default: withCtx(() => [
-                                createTextVNode(toDisplayString(getServiceTitle(nextService.value)), 1)
+                                locale.value !== "ar" ? (openBlock(), createBlock("span", {
+                                  key: 0,
+                                  class: "btn-icon-circle btn-icon-circle-prev"
+                                }, [
+                                  (openBlock(), createBlock("svg", {
+                                    width: "20",
+                                    height: "20",
+                                    viewBox: "0 0 20 20",
+                                    fill: "none",
+                                    xmlns: "http://www.w3.org/2000/svg"
+                                  }, [
+                                    createVNode("path", {
+                                      d: "M12.5 5L7.5 10L12.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    }),
+                                    createVNode("path", {
+                                      d: "M7.5 5L2.5 10L7.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    })
+                                  ]))
+                                ])) : createCommentVNode("", true),
+                                createVNode("span", { class: "btn-text" }, toDisplayString(trans("PREV")), 1),
+                                locale.value === "ar" ? (openBlock(), createBlock("span", {
+                                  key: 1,
+                                  class: "btn-icon-circle btn-icon-circle-prev"
+                                }, [
+                                  (openBlock(), createBlock("svg", {
+                                    width: "20",
+                                    height: "20",
+                                    viewBox: "0 0 20 20",
+                                    fill: "none",
+                                    xmlns: "http://www.w3.org/2000/svg"
+                                  }, [
+                                    createVNode("path", {
+                                      d: "M7.5 5L12.5 10L7.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    }),
+                                    createVNode("path", {
+                                      d: "M12.5 5L17.5 10L12.5 15",
+                                      stroke: "white",
+                                      "stroke-width": "2.5",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round"
+                                    })
+                                  ]))
+                                ])) : createCommentVNode("", true)
                               ]),
                               _: 1
                             }, 8, ["href"])
                           ])) : createCommentVNode("", true)
-                        ])) : createCommentVNode("", true)
+                        ], 2)) : createCommentVNode("", true)
                       ])
                     ]),
+                    createVNode("div", { class: "col-xl-4" }, [
+                      relatedProjects.value.length ? (openBlock(), createBlock("div", {
+                        key: 0,
+                        class: "portfolio-details-righ-widget mb-30"
+                      }, [
+                        createVNode("h5", { class: "title mb-5" }, toDisplayString(trans("Related Projects")) + ":", 1),
+                        createVNode("div", { class: "service-clients-list" }, [
+                          (openBlock(true), createBlock(Fragment, null, renderList(relatedProjects.value, (item) => {
+                            return openBlock(), createBlock("div", {
+                              key: item.id,
+                              class: "service-client-item mb-15"
+                            }, [
+                              createVNode(RelatedItem, {
+                                item,
+                                "route-name": "projects.show",
+                                "show-meta": true
+                              }, null, 8, ["item"])
+                            ]);
+                          }), 128))
+                        ])
+                      ])) : createCommentVNode("", true)
+                    ]),
                     createVNode("div", { class: "col-12" }, [
-                      relatedServices.value && relatedServices.value.length > 0 ? (openBlock(), createBlock("div", {
+                      relatedServices.value.length ? (openBlock(), createBlock("div", {
                         key: 0,
                         class: "related-blogs mt-20 mt-xs-10"
                       }, [
                         createVNode("h4", { class: "mb-30" }, toDisplayString(trans("Related Services")) + ":", 1),
                         createVNode("div", { class: "row" }, [
-                          (openBlock(true), createBlock(Fragment, null, renderList(relatedServices.value, (relatedService) => {
+                          (openBlock(true), createBlock(Fragment, null, renderList(relatedServices.value, (item) => {
                             return openBlock(), createBlock("div", {
-                              key: relatedService.id,
+                              key: item.id,
                               class: "col-md-4 mb-30"
                             }, [
-                              createVNode("div", { class: "latest-blog__item-slide service-card--compact" }, [
-                                createVNode("div", { class: "latest-blog__item-media" }, [
-                                  createVNode(unref(Link), {
-                                    href: getServiceUrl(relatedService)
-                                  }, {
-                                    default: withCtx(() => [
-                                      createVNode("img", {
-                                        src: relatedService.image_link,
-                                        alt: getServiceTitle(relatedService),
-                                        class: "img-fluid"
-                                      }, null, 8, ["src", "alt"])
-                                    ]),
-                                    _: 2
-                                  }, 1032, ["href"])
-                                ]),
-                                createVNode("div", { class: "latest-blog__item-text service-card" }, [
-                                  createVNode("div", { class: "latest-blog__item-text-meta d-flex justify-content-between align-items-center" }, [
-                                    createVNode("span", { class: "service-card__date" }, toDisplayString(relatedService.created_at), 1)
-                                  ]),
-                                  createVNode("div", { class: "latest-blog__item-text-bottom" }, [
-                                    createVNode(unref(Link), {
-                                      href: getServiceUrl(relatedService)
-                                    }, {
-                                      default: withCtx(() => [
-                                        createVNode("h4", null, toDisplayString(getServiceTitle(relatedService)), 1)
-                                      ]),
-                                      _: 2
-                                    }, 1032, ["href"]),
-                                    createVNode(unref(Link), {
-                                      href: getServiceUrl(relatedService),
-                                      class: "readmore d-flex align-items-center service-card__readmore"
-                                    }, {
-                                      default: withCtx(() => [
-                                        createTextVNode(toDisplayString(trans("Read More")) + " ", 1),
-                                        createVNode("i", { class: arrowIcon.value }, null, 2)
-                                      ]),
-                                      _: 1
-                                    }, 8, ["href"])
-                                  ])
-                                ])
-                              ])
+                              createVNode(ServiceCard, { service: item }, null, 8, ["service"])
                             ]);
                           }), 128))
                         ])
@@ -4357,23 +5881,23 @@ const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
     };
   }
 });
-const _sfc_setup$9 = _sfc_main$9.setup;
-_sfc_main$9.setup = (props, ctx) => {
+const _sfc_setup$a = _sfc_main$a.setup;
+_sfc_main$a.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Services/resources/assets/js/Pages/ServiceShow.vue");
-  return _sfc_setup$9 ? _sfc_setup$9(props, ctx) : void 0;
+  return _sfc_setup$a ? _sfc_setup$a(props, ctx) : void 0;
 };
-const ServiceShow = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["__scopeId", "data-v-06411c4f"]]);
-const __vite_glob_0_7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const ServiceShow = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["__scopeId", "data-v-5886acbb"]]);
+const __vite_glob_0_9 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: ServiceShow
 }, Symbol.toStringTag, { value: "Module" }));
-const __default__$4 = {
+const __default__$5 = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p
   }
 };
-const _sfc_main$8 = /* @__PURE__ */ Object.assign(__default__$4, {
+const _sfc_main$9 = /* @__PURE__ */ Object.assign(__default__$5, {
   __name: "ShopIndex",
   __ssrInlineRender: true,
   setup(__props) {
@@ -4493,7 +6017,7 @@ const _sfc_main$8 = /* @__PURE__ */ Object.assign(__default__$4, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
             _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-84e59916${_scopeId}><div class="banner-home__middel-shape inner-top-shape" data-v-84e59916${_scopeId}></div><div class="container" data-v-84e59916${_scopeId}><div class="banner-all-shape-wrapper" data-v-84e59916${_scopeId}><div class="banner-home__banner-shape-1 first-shape" data-v-84e59916${_scopeId}><img class="upDown-top"${ssrRenderAttr("src", asset_path.value + "site/imgs/banner-1/banner-shape-1.svg")} alt="img not found" data-v-84e59916${_scopeId}></div><div class="banner-home__banner-shape-2 second-shape" data-v-84e59916${_scopeId}><img class="upDown-bottom"${ssrRenderAttr("src", asset_path.value + "site/imgs/banner-1/banner-shape-2.svg")} alt="img not found" data-v-84e59916${_scopeId}></div><div class="right-shape" data-v-84e59916${_scopeId}><img class="zooming"${ssrRenderAttr("src", asset_path.value + "site/imgs/inner-img/inner-right-shape.svg")} alt="img not found" data-v-84e59916${_scopeId}></div></div><div class="row align-items-center justify-content-between" data-v-84e59916${_scopeId}><div class="col-12" data-v-84e59916${_scopeId}><div class="breadcrumb__content text-center" data-v-84e59916${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-84e59916${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-84e59916${_scopeId}>${ssrInterpolate(trans("Shop"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated" data-wow-delay=".5s" data-v-84e59916${_scopeId}><nav data-v-84e59916${_scopeId}><ul data-v-84e59916${_scopeId}><li data-v-84e59916${_scopeId}><span data-v-84e59916${_scopeId}>`);
@@ -4967,23 +6491,23 @@ const _sfc_main$8 = /* @__PURE__ */ Object.assign(__default__$4, {
     };
   }
 });
-const _sfc_setup$8 = _sfc_main$8.setup;
-_sfc_main$8.setup = (props, ctx) => {
+const _sfc_setup$9 = _sfc_main$9.setup;
+_sfc_main$9.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Shop/resources/assets/js/Pages/ShopIndex.vue");
-  return _sfc_setup$8 ? _sfc_setup$8(props, ctx) : void 0;
+  return _sfc_setup$9 ? _sfc_setup$9(props, ctx) : void 0;
 };
-const ShopIndex = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-84e59916"]]);
-const __vite_glob_0_8 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const ShopIndex = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["__scopeId", "data-v-84e59916"]]);
+const __vite_glob_0_10 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: ShopIndex
 }, Symbol.toStringTag, { value: "Module" }));
-const __default__$3 = {
+const __default__$4 = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p
   }
 };
-const _sfc_main$7 = /* @__PURE__ */ Object.assign(__default__$3, {
+const _sfc_main$8 = /* @__PURE__ */ Object.assign(__default__$4, {
   __name: "ShopShow",
   __ssrInlineRender: true,
   setup(__props) {
@@ -5033,7 +6557,7 @@ const _sfc_main$7 = /* @__PURE__ */ Object.assign(__default__$3, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
             _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg"${_scopeId}><div class="banner-home__middel-shape inner-top-shape"${_scopeId}></div><div class="container"${_scopeId}><div class="banner-all-shape-wrapper"${_scopeId}><div class="banner-home__banner-shape-1 first-shape"${_scopeId}><img class="upDown-top"${ssrRenderAttr("src", asset_path.value + "site/imgs/banner-1/banner-shape-1.svg")} alt="img not found"${_scopeId}></div><div class="banner-home__banner-shape-2 second-shape"${_scopeId}><img class="upDown-bottom"${ssrRenderAttr("src", asset_path.value + "site/imgs/banner-1/banner-shape-2.svg")} alt="img not found"${_scopeId}></div><div class="right-shape"${_scopeId}><img class="zooming"${ssrRenderAttr("src", asset_path.value + "site/imgs/inner-img/inner-right-shape.svg")} alt="img not found"${_scopeId}></div></div><div class="row align-items-center justify-content-between"${_scopeId}><div class="col-12"${_scopeId}><div class="breadcrumb__content text-center"${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5"${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s"${_scopeId}>${ssrInterpolate(product.value.title)}</h1></div><div class="breadcrumb__menu wow fadeIn animated" data-wow-delay=".5s"${_scopeId}><nav${_scopeId}><ul${_scopeId}><li${_scopeId}><span${_scopeId}>`);
@@ -5536,25 +7060,25 @@ const _sfc_main$7 = /* @__PURE__ */ Object.assign(__default__$3, {
     };
   }
 });
-const _sfc_setup$7 = _sfc_main$7.setup;
-_sfc_main$7.setup = (props, ctx) => {
+const _sfc_setup$8 = _sfc_main$8.setup;
+_sfc_main$8.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Shop/resources/assets/js/Pages/ShopShow.vue");
-  return _sfc_setup$7 ? _sfc_setup$7(props, ctx) : void 0;
+  return _sfc_setup$8 ? _sfc_setup$8(props, ctx) : void 0;
 };
-const __vite_glob_0_9 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_11 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: _sfc_main$7
+  default: _sfc_main$8
 }, Symbol.toStringTag, { value: "Module" }));
 const markerIcon2x = "/build/assets/marker-icon-2x-_ZA0WGCc.png";
 const markerIcon = "/build/assets/marker-icon-hN30_KVU.png";
 const markerShadow = "/build/assets/marker-shadow-f7SaPCxT.png";
-const __default__$2 = {
+const __default__$3 = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p
   }
 };
-const _sfc_main$6 = /* @__PURE__ */ Object.assign(__default__$2, {
+const _sfc_main$7 = /* @__PURE__ */ Object.assign(__default__$3, {
   __name: "Index",
   __ssrInlineRender: true,
   setup(__props) {
@@ -5843,7 +7367,7 @@ const _sfc_main$6 = /* @__PURE__ */ Object.assign(__default__$2, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
             _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-c8981036${_scopeId}><div class="container" data-v-c8981036${_scopeId}><div class="row align-items-center justify-content-center m-auto" data-v-c8981036${_scopeId}><div class="col-12" data-v-c8981036${_scopeId}><div class="breadcrumb__content text-center" data-v-c8981036${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-c8981036${_scopeId}><h1 class="breadcrumb__title color-white wow fadeIn animated" data-wow-delay=".1s" data-v-c8981036${_scopeId}>${ssrInterpolate(trans("Contact Us"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-c8981036${_scopeId}><nav data-v-c8981036${_scopeId}><ul data-v-c8981036${_scopeId}><li data-v-c8981036${_scopeId}><span data-v-c8981036${_scopeId}><a href="/" data-v-c8981036${_scopeId}>${ssrInterpolate(trans("Home"))}</a></span></li><li class="active" data-v-c8981036${_scopeId}><span data-v-c8981036${_scopeId}>${ssrInterpolate(trans("Contact Us"))}</span></li></ul></nav></div></div></div></div></div></div><section class="contact-us__area mt-25 overflow-hidden" data-v-c8981036${_scopeId}><div class="container" data-v-c8981036${_scopeId}><div class="row" data-v-c8981036${_scopeId}><div class="col-xl-7" data-v-c8981036${_scopeId}><div class="contact-us__form-wrapper mb-30 mb-xs-25" data-v-c8981036${_scopeId}><h3 class="section__title mb-10 wow fadeInLeft animated" data-wow-delay=".3s" data-v-c8981036${_scopeId}>${ssrInterpolate(trans("Send a message"))}</h3><p class="mb-40 mb-sm-25 mb-xs-20 wow fadeInLeft animated" data-wow-delay=".5s" data-v-c8981036${_scopeId}>${ssrInterpolate(trans("Fill out the form below and we'll get back to you as soon as possible"))}</p><form class="contact-us__form" data-v-c8981036${_scopeId}><div class="row wow fadeInLeft animated" data-wow-delay=".9s" data-v-c8981036${_scopeId}><div class="col-sm-6" data-v-c8981036${_scopeId}><div class="contact-us__input" data-v-c8981036${_scopeId}><label${ssrRenderAttr("for", "name")} class="form-label" data-v-c8981036${_scopeId}>${ssrInterpolate(trans("Name"))} <span class="text-danger" data-v-c8981036${_scopeId}>*</span></label><input${ssrRenderAttr("value", unref(contactForm).name)} name="name" id="name" type="text"${ssrRenderAttr("placeholder", trans("Name"))} class="${ssrRenderClass({ "error": unref(contactForm).errors.name })}"${ssrIncludeBooleanAttr(unref(contactForm).processing) ? " disabled" : ""} required data-v-c8981036${_scopeId}>`);
@@ -6344,20 +7868,321 @@ const _sfc_main$6 = /* @__PURE__ */ Object.assign(__default__$2, {
     };
   }
 });
+const _sfc_setup$7 = _sfc_main$7.setup;
+_sfc_main$7.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Support/resources/assets/js/Pages/Index.vue");
+  return _sfc_setup$7 ? _sfc_setup$7(props, ctx) : void 0;
+};
+const Index$1 = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["__scopeId", "data-v-c8981036"]]);
+const __vite_glob_0_12 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  default: Index$1
+}, Symbol.toStringTag, { value: "Module" }));
+const __default__$2 = {
+  components: {
+    AppLayout: _sfc_main$p
+  }
+};
+const _sfc_main$6 = /* @__PURE__ */ Object.assign(__default__$2, {
+  __name: "Index",
+  __ssrInlineRender: true,
+  setup(__props) {
+    const page = usePage();
+    const trans = (key) => page.props.translations[key] || key;
+    const seo = computed(() => page.props.seo);
+    const asset_path = computed(() => page.props.asset_path || "");
+    const locale = computed(() => page.props.locale);
+    const testimonials = computed(() => {
+      const source = page.props.testimonials || { data: [], links: [], last_page: 1 };
+      const data = Array.isArray(source.data) ? source.data.filter((testimonial) => testimonial && testimonial.id) : [];
+      return {
+        ...source,
+        data
+      };
+    });
+    const translateField = (value) => {
+      if (!value) {
+        return "";
+      }
+      if (typeof value === "string") {
+        return value;
+      }
+      const loc = locale.value;
+      if (typeof value === "object" && value !== null) {
+        if (value[loc]) {
+          return value[loc];
+        }
+      }
+      return "";
+    };
+    return (_ctx, _push, _parent, _attrs) => {
+      _push(`<!--[-->`);
+      _push(ssrRenderComponent(unref(Head), null, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<title data-v-4e350639${_scopeId}>${ssrInterpolate(trans("Testimonials"))} | ${ssrInterpolate(seo.value.website_name)}</title>`);
+          } else {
+            return [
+              createVNode("title", null, toDisplayString(trans("Testimonials")) + " | " + toDisplayString(seo.value.website_name), 1)
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(ssrRenderComponent(_sfc_main$p, null, {
+        default: withCtx((_, _push2, _parent2, _scopeId) => {
+          if (_push2) {
+            _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-4e350639${_scopeId}><div class="container" data-v-4e350639${_scopeId}><div class="row align-items-center justify-content-between" data-v-4e350639${_scopeId}><div class="col-12" data-v-4e350639${_scopeId}><div class="breadcrumb__content text-center" data-v-4e350639${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-4e350639${_scopeId}><h1 class="breadcrumb__title wow fadeIn animated" data-wow-delay=".1s" data-v-4e350639${_scopeId}>${ssrInterpolate(trans("Testimonials"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated d-none d-md-block" data-wow-delay=".5s" data-v-4e350639${_scopeId}><nav data-v-4e350639${_scopeId}><ul data-v-4e350639${_scopeId}><li data-v-4e350639${_scopeId}><span data-v-4e350639${_scopeId}>`);
+            _push2(ssrRenderComponent(unref(Link), {
+              href: _ctx.route("home")
+            }, {
+              default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                if (_push3) {
+                  _push3(`${ssrInterpolate(trans("Home"))}`);
+                } else {
+                  return [
+                    createTextVNode(toDisplayString(trans("Home")), 1)
+                  ];
+                }
+              }),
+              _: 1
+            }, _parent2, _scopeId));
+            _push2(`</span></li><li class="active" data-v-4e350639${_scopeId}><span data-v-4e350639${_scopeId}>${ssrInterpolate(trans("Testimonials"))}</span></li></ul></nav></div></div></div></div></div></div><section class="latest-blog__area mt-25 pb-90 overflow-hidden latest-blog-bg" data-v-4e350639${_scopeId}><div class="container" data-v-4e350639${_scopeId}><div class="row mb-minus-30" data-v-4e350639${_scopeId}>`);
+            if (testimonials.value.data && testimonials.value.data.length) {
+              _push2(`<!--[-->`);
+              ssrRenderList(testimonials.value.data, (testimonial) => {
+                _push2(`<div class="col-lg-4 col-md-6 mb-30" data-v-4e350639${_scopeId}><div class="testimonial-card" data-v-4e350639${_scopeId}><div class="testimonial-card__quote" data-v-4e350639${_scopeId}> “${ssrInterpolate(translateField(testimonial.quote))}” </div><div class="testimonial-card__author" data-v-4e350639${_scopeId}><img${ssrRenderAttr("src", testimonial.avatar_link || asset_path.value + "images/blank.png")}${ssrRenderAttr("alt", translateField(testimonial.name))} loading="lazy" data-v-4e350639${_scopeId}><div data-v-4e350639${_scopeId}><h4 data-v-4e350639${_scopeId}>${ssrInterpolate(translateField(testimonial.name))}</h4><span data-v-4e350639${_scopeId}>${ssrInterpolate(translateField(testimonial.position))}</span></div></div>`);
+                if (testimonial.url) {
+                  _push2(`<a${ssrRenderAttr("href", testimonial.url)} class="testimonial-card__link" target="_blank" rel="noopener" data-v-4e350639${_scopeId}>${ssrInterpolate(trans("Visit website"))}</a>`);
+                } else {
+                  _push2(`<!---->`);
+                }
+                _push2(`</div></div>`);
+              });
+              _push2(`<!--]-->`);
+            } else {
+              _push2(`<div class="col-12" data-v-4e350639${_scopeId}><div class="text-center py-5" data-v-4e350639${_scopeId}><h3 class="text-muted" data-v-4e350639${_scopeId}>${ssrInterpolate(trans("No testimonials found"))} <i class="fa fa-xmark text-danger" data-v-4e350639${_scopeId}></i></h3></div></div>`);
+            }
+            _push2(`</div>`);
+            if (testimonials.value.last_page > 1) {
+              _push2(`<div class="bottom-button d-flex justify-content-center mt-30" data-v-4e350639${_scopeId}>`);
+              if (testimonials.value.links && testimonials.value.links[0] && testimonials.value.links[0].url) {
+                _push2(ssrRenderComponent(unref(Link), {
+                  href: testimonials.value.links[0].url,
+                  class: "page-link"
+                }, {
+                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                    if (_push3) {
+                      _push3(`<i class="fa-solid fa-angles-left" data-v-4e350639${_scopeId2}></i>`);
+                    } else {
+                      return [
+                        createVNode("i", { class: "fa-solid fa-angles-left" })
+                      ];
+                    }
+                  }),
+                  _: 1
+                }, _parent2, _scopeId));
+              } else {
+                _push2(`<!---->`);
+              }
+              _push2(`<!--[-->`);
+              ssrRenderList(testimonials.value.links, (link, index) => {
+                _push2(`<!--[-->`);
+                if (link.url && index > 0 && index < testimonials.value.links.length - 1 && parseInt(link.label) <= 3) {
+                  _push2(ssrRenderComponent(unref(Link), {
+                    href: link.url,
+                    class: ["page-link", link.active ? "active" : ""]
+                  }, {
+                    default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                      if (_push3) {
+                        _push3(`${ssrInterpolate(link.label)}`);
+                      } else {
+                        return [
+                          createTextVNode(toDisplayString(link.label), 1)
+                        ];
+                      }
+                    }),
+                    _: 2
+                  }, _parent2, _scopeId));
+                } else {
+                  _push2(`<!---->`);
+                }
+                _push2(`<!--]-->`);
+              });
+              _push2(`<!--]-->`);
+              if (testimonials.value.links && testimonials.value.links[testimonials.value.links.length - 1] && testimonials.value.links[testimonials.value.links.length - 1].url) {
+                _push2(ssrRenderComponent(unref(Link), {
+                  href: testimonials.value.links[testimonials.value.links.length - 1].url,
+                  class: "page-link"
+                }, {
+                  default: withCtx((_2, _push3, _parent3, _scopeId2) => {
+                    if (_push3) {
+                      _push3(`<i class="fa-solid fa-angles-right" data-v-4e350639${_scopeId2}></i>`);
+                    } else {
+                      return [
+                        createVNode("i", { class: "fa-solid fa-angles-right" })
+                      ];
+                    }
+                  }),
+                  _: 1
+                }, _parent2, _scopeId));
+              } else {
+                _push2(`<!---->`);
+              }
+              _push2(`</div>`);
+            } else {
+              _push2(`<!---->`);
+            }
+            _push2(`</div></section>`);
+          } else {
+            return [
+              createVNode("div", { class: "breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" }, [
+                createVNode("div", { class: "container" }, [
+                  createVNode("div", { class: "row align-items-center justify-content-between" }, [
+                    createVNode("div", { class: "col-12" }, [
+                      createVNode("div", { class: "breadcrumb__content text-center" }, [
+                        createVNode("div", { class: "breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" }, [
+                          createVNode("h1", {
+                            class: "breadcrumb__title wow fadeIn animated",
+                            "data-wow-delay": ".1s"
+                          }, toDisplayString(trans("Testimonials")), 1)
+                        ]),
+                        createVNode("div", {
+                          class: "breadcrumb__menu wow fadeIn animated d-none d-md-block",
+                          "data-wow-delay": ".5s"
+                        }, [
+                          createVNode("nav", null, [
+                            createVNode("ul", null, [
+                              createVNode("li", null, [
+                                createVNode("span", null, [
+                                  createVNode(unref(Link), {
+                                    href: _ctx.route("home")
+                                  }, {
+                                    default: withCtx(() => [
+                                      createTextVNode(toDisplayString(trans("Home")), 1)
+                                    ]),
+                                    _: 1
+                                  }, 8, ["href"])
+                                ])
+                              ]),
+                              createVNode("li", { class: "active" }, [
+                                createVNode("span", null, toDisplayString(trans("Testimonials")), 1)
+                              ])
+                            ])
+                          ])
+                        ])
+                      ])
+                    ])
+                  ])
+                ])
+              ]),
+              createVNode("section", { class: "latest-blog__area mt-25 pb-90 overflow-hidden latest-blog-bg" }, [
+                createVNode("div", { class: "container" }, [
+                  createVNode("div", { class: "row mb-minus-30" }, [
+                    testimonials.value.data && testimonials.value.data.length ? (openBlock(true), createBlock(Fragment, { key: 0 }, renderList(testimonials.value.data, (testimonial) => {
+                      return openBlock(), createBlock("div", {
+                        key: testimonial.id,
+                        class: "col-lg-4 col-md-6 mb-30"
+                      }, [
+                        createVNode("div", { class: "testimonial-card" }, [
+                          createVNode("div", { class: "testimonial-card__quote" }, " “" + toDisplayString(translateField(testimonial.quote)) + "” ", 1),
+                          createVNode("div", { class: "testimonial-card__author" }, [
+                            createVNode("img", {
+                              src: testimonial.avatar_link || asset_path.value + "images/blank.png",
+                              alt: translateField(testimonial.name),
+                              loading: "lazy"
+                            }, null, 8, ["src", "alt"]),
+                            createVNode("div", null, [
+                              createVNode("h4", null, toDisplayString(translateField(testimonial.name)), 1),
+                              createVNode("span", null, toDisplayString(translateField(testimonial.position)), 1)
+                            ])
+                          ]),
+                          testimonial.url ? (openBlock(), createBlock("a", {
+                            key: 0,
+                            href: testimonial.url,
+                            class: "testimonial-card__link",
+                            target: "_blank",
+                            rel: "noopener"
+                          }, toDisplayString(trans("Visit website")), 9, ["href"])) : createCommentVNode("", true)
+                        ])
+                      ]);
+                    }), 128)) : (openBlock(), createBlock("div", {
+                      key: 1,
+                      class: "col-12"
+                    }, [
+                      createVNode("div", { class: "text-center py-5" }, [
+                        createVNode("h3", { class: "text-muted" }, [
+                          createTextVNode(toDisplayString(trans("No testimonials found")) + " ", 1),
+                          createVNode("i", { class: "fa fa-xmark text-danger" })
+                        ])
+                      ])
+                    ]))
+                  ]),
+                  testimonials.value.last_page > 1 ? (openBlock(), createBlock("div", {
+                    key: 0,
+                    class: "bottom-button d-flex justify-content-center mt-30"
+                  }, [
+                    testimonials.value.links && testimonials.value.links[0] && testimonials.value.links[0].url ? (openBlock(), createBlock(unref(Link), {
+                      key: 0,
+                      href: testimonials.value.links[0].url,
+                      class: "page-link"
+                    }, {
+                      default: withCtx(() => [
+                        createVNode("i", { class: "fa-solid fa-angles-left" })
+                      ]),
+                      _: 1
+                    }, 8, ["href"])) : createCommentVNode("", true),
+                    (openBlock(true), createBlock(Fragment, null, renderList(testimonials.value.links, (link, index) => {
+                      return openBlock(), createBlock(Fragment, { key: index }, [
+                        link.url && index > 0 && index < testimonials.value.links.length - 1 && parseInt(link.label) <= 3 ? (openBlock(), createBlock(unref(Link), {
+                          key: 0,
+                          href: link.url,
+                          class: ["page-link", link.active ? "active" : ""]
+                        }, {
+                          default: withCtx(() => [
+                            createTextVNode(toDisplayString(link.label), 1)
+                          ]),
+                          _: 2
+                        }, 1032, ["href", "class"])) : createCommentVNode("", true)
+                      ], 64);
+                    }), 128)),
+                    testimonials.value.links && testimonials.value.links[testimonials.value.links.length - 1] && testimonials.value.links[testimonials.value.links.length - 1].url ? (openBlock(), createBlock(unref(Link), {
+                      key: 1,
+                      href: testimonials.value.links[testimonials.value.links.length - 1].url,
+                      class: "page-link"
+                    }, {
+                      default: withCtx(() => [
+                        createVNode("i", { class: "fa-solid fa-angles-right" })
+                      ]),
+                      _: 1
+                    }, 8, ["href"])) : createCommentVNode("", true)
+                  ])) : createCommentVNode("", true)
+                ])
+              ])
+            ];
+          }
+        }),
+        _: 1
+      }, _parent));
+      _push(`<!--]-->`);
+    };
+  }
+});
 const _sfc_setup$6 = _sfc_main$6.setup;
 _sfc_main$6.setup = (props, ctx) => {
   const ssrContext = useSSRContext();
-  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Support/resources/assets/js/Pages/Index.vue");
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("Modules/Testimonial/resources/assets/js/Pages/Index.vue");
   return _sfc_setup$6 ? _sfc_setup$6(props, ctx) : void 0;
 };
-const Index = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["__scopeId", "data-v-c8981036"]]);
-const __vite_glob_0_10 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Index = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["__scopeId", "data-v-4e350639"]]);
+const __vite_glob_0_13 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: Index
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$5 = {
   components: {
-    AppLayout: _sfc_main$j,
+    AppLayout: _sfc_main$p,
     Link,
     Head
   },
@@ -6565,13 +8390,13 @@ _sfc_main$5.setup = (props, ctx) => {
   return _sfc_setup$5 ? _sfc_setup$5(props, ctx) : void 0;
 };
 const ForgotPassword = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["ssrRender", _sfc_ssrRender$3], ["__scopeId", "data-v-43e42370"]]);
-const __vite_glob_0_11 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_14 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: ForgotPassword
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$4 = {
   components: {
-    AppLayout: _sfc_main$j,
+    AppLayout: _sfc_main$p,
     Link,
     Head
   },
@@ -6860,13 +8685,13 @@ _sfc_main$4.setup = (props, ctx) => {
   return _sfc_setup$4 ? _sfc_setup$4(props, ctx) : void 0;
 };
 const Login = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["ssrRender", _sfc_ssrRender$2], ["__scopeId", "data-v-f70e1090"]]);
-const __vite_glob_0_12 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_15 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: Login
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$3 = {
   components: {
-    AppLayout: _sfc_main$j,
+    AppLayout: _sfc_main$p,
     Link,
     Head
   },
@@ -7210,13 +9035,13 @@ _sfc_main$3.setup = (props, ctx) => {
   return _sfc_setup$3 ? _sfc_setup$3(props, ctx) : void 0;
 };
 const Register = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["ssrRender", _sfc_ssrRender$1], ["__scopeId", "data-v-841463ef"]]);
-const __vite_glob_0_13 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_16 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: Register
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$2 = {
   components: {
-    AppLayout: _sfc_main$j,
+    AppLayout: _sfc_main$p,
     Link,
     Head
   },
@@ -7499,13 +9324,13 @@ _sfc_main$2.setup = (props, ctx) => {
   return _sfc_setup$2 ? _sfc_setup$2(props, ctx) : void 0;
 };
 const ResetPassword = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["ssrRender", _sfc_ssrRender], ["__scopeId", "data-v-71c7d17a"]]);
-const __vite_glob_0_14 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __vite_glob_0_17 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: ResetPassword
 }, Symbol.toStringTag, { value: "Module" }));
 const __default__$1 = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p
   }
 };
 const _sfc_main$1 = /* @__PURE__ */ Object.assign(__default__$1, {
@@ -7544,7 +9369,7 @@ const _sfc_main$1 = /* @__PURE__ */ Object.assign(__default__$1, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
             _push2(`<div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg" data-v-4b2b70de${_scopeId}><div class="banner-home__middel-shape inner-top-shape" data-v-4b2b70de${_scopeId}></div><div class="container" data-v-4b2b70de${_scopeId}><div class="banner-all-shape-wrapper" data-v-4b2b70de${_scopeId}><div class="banner-home__banner-shape-1 first-shape" data-v-4b2b70de${_scopeId}><img class="upDown-top"${ssrRenderAttr("src", asset_path.value + "site/imgs/banner-1/banner-shape-1.svg")} alt="img not found" data-v-4b2b70de${_scopeId}></div><div class="banner-home__banner-shape-2 second-shape" data-v-4b2b70de${_scopeId}><img class="upDown-bottom"${ssrRenderAttr("src", asset_path.value + "site/imgs/banner-1/banner-shape-2.svg")} alt="img not found" data-v-4b2b70de${_scopeId}></div><div class="right-shape" data-v-4b2b70de${_scopeId}><img class="zooming"${ssrRenderAttr("src", asset_path.value + "site/imgs/inner-img/inner-right-shape.svg")} alt="img not found" data-v-4b2b70de${_scopeId}></div></div><div class="row align-items-center justify-content-between" data-v-4b2b70de${_scopeId}><div class="col-12" data-v-4b2b70de${_scopeId}><div class="breadcrumb__content text-center" data-v-4b2b70de${_scopeId}><div class="breadcrumb__title-wrapper mb-15 mb-sm-10 mb-xs-5" data-v-4b2b70de${_scopeId}><h1 class="breadcrumb__title color-white wow fadeIn animated" data-wow-delay=".1s" data-v-4b2b70de${_scopeId}>${ssrInterpolate(trans("404 Error"))}</h1></div><div class="breadcrumb__menu wow fadeIn animated" data-wow-delay=".5s" data-v-4b2b70de${_scopeId}><nav data-v-4b2b70de${_scopeId}><ul data-v-4b2b70de${_scopeId}><li data-v-4b2b70de${_scopeId}><span data-v-4b2b70de${_scopeId}>`);
@@ -7707,7 +9532,7 @@ const __vite_glob_1_0 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.def
 }, Symbol.toStringTag, { value: "Module" }));
 const __default__ = {
   components: {
-    AppLayout: _sfc_main$j
+    AppLayout: _sfc_main$p
   }
 };
 const _sfc_main = /* @__PURE__ */ Object.assign(__default__, {
@@ -7748,7 +9573,7 @@ const _sfc_main = /* @__PURE__ */ Object.assign(__default__, {
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_sfc_main$j, null, {
+      _push(ssrRenderComponent(_sfc_main$p, null, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
           if (_push2) {
@@ -7961,15 +9786,18 @@ createServer(
             "../../Modules/Cms/resources/assets/js/Pages/BlogShow.vue": __vite_glob_0_3,
             "../../Modules/Cms/resources/assets/js/Pages/OurClients.vue": __vite_glob_0_4,
             "../../Modules/Cms/resources/assets/js/Pages/PageShow.vue": __vite_glob_0_5,
-            "../../Modules/Services/resources/assets/js/Pages/ServiceIndex.vue": __vite_glob_0_6,
-            "../../Modules/Services/resources/assets/js/Pages/ServiceShow.vue": __vite_glob_0_7,
-            "../../Modules/Shop/resources/assets/js/Pages/ShopIndex.vue": __vite_glob_0_8,
-            "../../Modules/Shop/resources/assets/js/Pages/ShopShow.vue": __vite_glob_0_9,
-            "../../Modules/Support/resources/assets/js/Pages/Index.vue": __vite_glob_0_10,
-            "../../Modules/User/resources/assets/js/Pages/Auth/ForgotPassword.vue": __vite_glob_0_11,
-            "../../Modules/User/resources/assets/js/Pages/Auth/Login.vue": __vite_glob_0_12,
-            "../../Modules/User/resources/assets/js/Pages/Auth/Register.vue": __vite_glob_0_13,
-            "../../Modules/User/resources/assets/js/Pages/Auth/ResetPassword.vue": __vite_glob_0_14
+            "../../Modules/Project/resources/assets/js/Pages/ProjectIndex.vue": __vite_glob_0_6,
+            "../../Modules/Project/resources/assets/js/Pages/ProjectShow.vue": __vite_glob_0_7,
+            "../../Modules/Services/resources/assets/js/Pages/ServiceIndex.vue": __vite_glob_0_8,
+            "../../Modules/Services/resources/assets/js/Pages/ServiceShow.vue": __vite_glob_0_9,
+            "../../Modules/Shop/resources/assets/js/Pages/ShopIndex.vue": __vite_glob_0_10,
+            "../../Modules/Shop/resources/assets/js/Pages/ShopShow.vue": __vite_glob_0_11,
+            "../../Modules/Support/resources/assets/js/Pages/Index.vue": __vite_glob_0_12,
+            "../../Modules/Testimonial/resources/assets/js/Pages/Index.vue": __vite_glob_0_13,
+            "../../Modules/User/resources/assets/js/Pages/Auth/ForgotPassword.vue": __vite_glob_0_14,
+            "../../Modules/User/resources/assets/js/Pages/Auth/Login.vue": __vite_glob_0_15,
+            "../../Modules/User/resources/assets/js/Pages/Auth/Register.vue": __vite_glob_0_16,
+            "../../Modules/User/resources/assets/js/Pages/Auth/ResetPassword.vue": __vite_glob_0_17
           })
         );
       }

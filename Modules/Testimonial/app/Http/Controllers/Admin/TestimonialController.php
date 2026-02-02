@@ -3,12 +3,10 @@
 namespace Modules\Testimonial\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Modules\Testimonial\Models\Testimonial;
+use Modules\Testimonial\Enums\TestimonialStatus;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Modules\Cms\Enums\CmsStatus;
-use Modules\Core\Http\Requests\DeleteMultiRequest;
-use Modules\Testimonial\Data\TestimonialData;
-use Modules\Testimonial\Models\Testimonial;
 use Modules\Testimonial\Repositories\TestimonialRepository;
 
 class TestimonialController extends Controller
@@ -23,29 +21,30 @@ class TestimonialController extends Controller
 
     public function index()
     {
-        $model = $this->testimonialRepository->all(['id', 'name', 'position', 'url', 'avatar', 'quote', 'status', 'created_at']);
+        $model = Testimonial::latest()
+            ->get(['id', 'name', 'position', 'url', 'avatar', 'quote', 'status', 'rating', 'email', 'created_at']);
 
         return view('testimonial::admin.testimonial.index', compact('model'));
     }
 
-    public function create()
+    public function approve(Testimonial $testimonial): RedirectResponse
     {
-        return view('testimonial::admin.testimonial.create');
+        $testimonial->update([
+            'status' => TestimonialStatus::APPROVED->value,
+        ]);
+        session()->flushMessage(true, __('Testimonial approved.'));
+
+        return back();
     }
 
-    public function store(Request $request): RedirectResponse
+    public function cancel(Testimonial $testimonial): RedirectResponse
     {
-        $data = TestimonialData::validate([
-            'name' => $request->input('name'),
-            'position' => $request->input('position'),
-            'url' => $request->input('url'),
-            'avatar' => $request->file('avatar'),
-            'quote' => $request->input('quote'),
-            'status' => $request->has('publish') ? CmsStatus::PUBLISHED : CmsStatus::ARCHIVED,
+        $testimonial->update([
+            'status' => TestimonialStatus::CANCELED->value,
         ]);
-        $this->testimonialRepository->store($data);
+        session()->flushMessage(true, __('Testimonial canceled.'));
 
-        return redirect()->route('admin.testimonials.index');
+        return back();
     }
 
     public function edit(Testimonial $testimonial)
@@ -55,23 +54,29 @@ class TestimonialController extends Controller
 
     public function update(Request $request, Testimonial $testimonial): RedirectResponse
     {
-        $data = TestimonialData::validate([
-            'name' => $request->input('name'),
-            'position' => $request->input('position'),
-            'url' => $request->input('url'),
-            'avatar' => $request->file('avatar'),
-            'quote' => $request->input('quote'),
-            'status' => $request->has('publish') ? CmsStatus::PUBLISHED : CmsStatus::ARCHIVED,
+        $data = $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:255'],
+            'position' => ['nullable', 'string', 'max:255'],
+            'quote' => ['required', 'string', 'min:5', 'max:2000'],
+            'rating' => ['required', 'integer', 'min:1', 'max:5'],
+            'status' => ['required', 'in:'.implode(',', array_map(
+                static fn (TestimonialStatus $status) => $status->value,
+                TestimonialStatus::cases()
+            ))],
         ]);
+
+        $data['avatar'] = $request->file('avatar');
         $this->testimonialRepository->update($data, $testimonial);
+        session()->flushMessage(true, __('Testimonial updated.'));
 
         return redirect()->route('admin.testimonials.index');
     }
 
-    public function deleteMulti(DeleteMultiRequest $request): RedirectResponse
+    public function destroy(Testimonial $testimonial): RedirectResponse
     {
-        $this->testimonialRepository->deleteMulti($request->input('ids'));
+        $this->testimonialRepository->deleteMulti([$testimonial->id]);
 
         return back();
     }
+
 }

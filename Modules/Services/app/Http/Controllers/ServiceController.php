@@ -10,12 +10,16 @@ use Modules\Base\Models\Seo;
 use Modules\Base\Models\Settings;
 use Modules\Services\Models\Service;
 use Modules\Services\Models\ServiceCategory;
+use Modules\Project\Models\Project;
 use Modules\SearchEngine\Models\SearchKeyword;
 
 class ServiceController extends Controller {
     public function index(Request $request) {
-        $locale = app()->getLocale();
-        $query = Service::published()->with('category')->latest();
+
+        $query = Service::published()
+            ->with('category')
+            ->orderBy('ordering')
+            ->orderByDesc('created_at');
 
         // Search functionality
         if ($request->has('search') && $request->search) {
@@ -81,7 +85,8 @@ class ServiceController extends Controller {
 
         // Recent services for sidebar
         $recentServices = Service::published()
-            ->latest()
+            ->orderBy('ordering')
+            ->orderByDesc('created_at')
             ->limit(6)
             ->get()
             ->map(function ($service) {
@@ -121,7 +126,8 @@ class ServiceController extends Controller {
         $relatedServices = Service::published()
             ->where('service_category_id', $service->service_category_id)
             ->where('id', '!=', $service->id)
-            ->latest()
+            ->orderBy('ordering')
+            ->orderByDesc('created_at')
             ->limit(3)
             ->get();
 
@@ -130,7 +136,8 @@ class ServiceController extends Controller {
             $additionalServices = Service::published()
                 ->where('id', '!=', $service->id)
                 ->whereNotIn('id', $relatedServices->pluck('id'))
-                ->latest()
+                ->orderBy('ordering')
+                ->orderByDesc('created_at')
                 ->limit(3 - $relatedServices->count())
                 ->get();
             $relatedServices = $relatedServices->merge($additionalServices);
@@ -151,7 +158,8 @@ class ServiceController extends Controller {
         // Recent services for sidebar
         $recentServices = Service::published()
             ->where('id', '!=', $service->id)
-            ->latest()
+            ->orderBy('ordering')
+            ->orderByDesc('created_at')
             ->limit(6)
             ->get()
             ->map(function ($service) {
@@ -165,14 +173,30 @@ class ServiceController extends Controller {
             });
 
         // Previous and next services
+        $currentOrdering = $service->ordering ?? 0;
+
         $previousService = Service::published()
-            ->where('id', '<', $service->id)
-            ->latest('id')
+            ->where(function ($q) use ($service, $currentOrdering) {
+                $q->where('ordering', '<', $currentOrdering)
+                    ->orWhere(function ($q) use ($service, $currentOrdering) {
+                        $q->where('ordering', $currentOrdering)
+                            ->where('id', '<', $service->id);
+                    });
+            })
+            ->orderBy('ordering', 'desc')
+            ->orderBy('id', 'desc')
             ->first();
 
         $nextService = Service::published()
-            ->where('id', '>', $service->id)
-            ->oldest('id')
+            ->where(function ($q) use ($service, $currentOrdering) {
+                $q->where('ordering', '>', $currentOrdering)
+                    ->orWhere(function ($q) use ($service, $currentOrdering) {
+                        $q->where('ordering', $currentOrdering)
+                            ->where('id', '>', $service->id);
+                    });
+            })
+            ->orderBy('ordering')
+            ->orderBy('id')
             ->first();
 
         // Build dynamic meta data for this service
@@ -204,6 +228,31 @@ class ServiceController extends Controller {
             ],
         ];
 
+        // Related projects and their unique clients
+        $projects = Project::where('status', 'Published')
+            ->where('service_id', $service->id)
+            ->with('client')
+
+            ->latest()
+            ->get();
+
+        $relatedProjects = $projects->take(3)->map(function (Project $project) {
+            return [
+                'id' => $project->id,
+                'title' => $project->title,
+                'slug' => $project->slug,
+                'image_link' => $project->image_link,
+                'delivery_date' => $project->delivery_date?->format('d M Y'),
+                'location' => $project->location,
+                        'client' => $project->client ? [
+                        'id' => $project->client->id,
+                        'name' => $project->client->name,
+                        'image_link' => $project->client->image ? asset('storage/'.$project->client->image) : null,
+                        'link' => $project->client->link,
+                    ] : null,
+            ];
+        });
+
         return Inertia::render('Services::ServiceShow', [
             'service' => [
                 'id' => $service->id,
@@ -226,11 +275,12 @@ class ServiceController extends Controller {
                     'id' => $service->id,
                     'title' => $service->title,
                     'slug' => $service->slug,
-                      'description' => $service->description,
+                    'description' => $service->description,
                     'image_link' => $service->image_link,
                     'created_at' => $service->created_at->format('d M Y'),
                 ];
             }),
+            'relatedProjects' => $relatedProjects,
             'categories' => $categories,
             'recentServices' => $recentServices,
             'previousService' => $previousService ? [

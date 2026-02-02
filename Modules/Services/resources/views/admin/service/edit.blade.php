@@ -146,5 +146,15 @@
             </div>
         </div>
 
+        <div class="row mb-8">
+            <div class="col-xl-3">
+                <div class="fs-6 fw-bold mt-2 mb-3">{{__('Order')}}</div>
+            </div>
+            <div class="col-xl-9 fv-row">
+                <input type="number" min="0" class="form-control form-control-solid" name="ordering"
+                       value="{{ old('ordering', $service->ordering ?? 0) }}" placeholder="{{__('Order')}}"/>
+            </div>
+        </div>
+
     </x-admin.create-card>
 </x-admin-layout>

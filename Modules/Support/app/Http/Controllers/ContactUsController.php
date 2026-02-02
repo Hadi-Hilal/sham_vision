@@ -64,13 +64,24 @@ class ContactUsController extends Controller {
 
             // Send email notification to all admins
             try {
-                $admins = User::where('type', 'admin')->get();
-                foreach ($admins as $admin) {
-                    Mail::to($admin->email)->send(new ContactFormNotification($contactForm));
+                $admins = User::where('type', 'admin')->whereNotNull('email')->get();
+                
+                if ($admins->isEmpty()) {
+                    Log::warning('No admin users with email addresses found for contact form notification');
+                } else {
+                    Log::info('Sending contact form notification to ' . $admins->count() . ' admin(s)');
+                    foreach ($admins as $admin) {
+                        if (!empty($admin->email)) {
+                            Mail::to($admin->email)->send(new ContactFormNotification($contactForm));
+                            Log::info('Contact form notification sent to: ' . $admin->email);
+                        }
+                    }
                 }
             } catch (\Exception $e) {
                 // Log error but don't fail the request
-                Log::error('Failed to send contact form notification email: ' . $e->getMessage());
+                Log::error('Failed to send contact form notification email: ' . $e->getMessage(), [
+                    'trace' => $e->getTraceAsString()
+                ]);
             }
 
             session()->flushMessage(true, __('Thank you for contacting us! We will get back to you soon.'));
@@ -141,13 +152,24 @@ class ContactUsController extends Controller {
 
             // Send email notification to all admins
             try {
-                $admins = User::where('type', 'admin')->get();
-                foreach ($admins as $admin) {
-                    Mail::to($admin->email)->send(new ComplaintNotification($complaint));
+                $admins = User::where('type', 'admin')->whereNotNull('email')->get();
+                
+                if ($admins->isEmpty()) {
+                    Log::warning('No admin users with email addresses found for complaint notification');
+                } else {
+                    Log::info('Sending complaint notification to ' . $admins->count() . ' admin(s)');
+                    foreach ($admins as $admin) {
+                        if (!empty($admin->email)) {
+                            Mail::to($admin->email)->send(new ComplaintNotification($complaint));
+                            Log::info('Complaint notification sent to: ' . $admin->email);
+                        }
+                    }
                 }
             } catch (\Exception $e) {
                 // Log error but don't fail the request
-                Log::error('Failed to send complaint notification email: ' . $e->getMessage());
+                Log::error('Failed to send complaint notification email: ' . $e->getMessage(), [
+                    'trace' => $e->getTraceAsString()
+                ]);
             }
 
             session()->flushMessage(true, __('Thank you for submitting your complaint! We will review it and get back to you soon.'));

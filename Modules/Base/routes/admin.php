@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Base\Http\Controllers\Admin\BranchController;
+use Modules\Base\Http\Controllers\Admin\ClientCategoryController;
 use Modules\Base\Http\Controllers\Admin\ClientController;
 use Modules\Base\Http\Controllers\Admin\FileManager;
 use Modules\Base\Http\Controllers\Admin\FaqController;
@@ -20,6 +21,13 @@ Route::middleware('can:Settings Management')->group(function () {
 
     Route::delete('clients', [ClientController::class, 'deleteMulti'])->name('clients.deleteMulti');
     Route::resource('clients', ClientController::class)->except(['show', 'destroy']);
+
+    Route::delete('client_categories', [ClientCategoryController::class, 'deleteMulti'])
+        ->name('client_categories.deleteMulti');
+    Route::resource('client_categories', ClientCategoryController::class)
+        ->parameters(['client_categories' => 'client_category'])
+        ->names('client_categories')
+        ->except(['show', 'destroy']);
 
     Route::delete('faqs', [FaqController::class, 'deleteMulti'])->name('faqs.deleteMulti');
     Route::resource('faqs', FaqController::class)->except(['show', 'destroy']);

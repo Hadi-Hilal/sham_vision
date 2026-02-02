@@ -1,10 +1,11 @@
+<script setup>
+</script>
 <template>
     <Head>
         <title>{{ getServiceTitle(service) }} | {{ seo.website_name }}</title>
     </Head>
     <app-layout>
         <div class="breadcrumb__area breadcrumb-space overflow-hidden banner-home-bg"
-          :style="{ backgroundImage: `url(${service.image_link})` }"
 >
             <div class="container">
 
@@ -43,23 +44,11 @@
         <section class="mt-25">
             <div class="container">
                 <div class="row">
-                    <div class="col-xl-12">
+                    <div class="col-xl-8">
                         <div class="service-details">
                             <div class="service-details__card">
-
-
+                                <img :src="service.image_link" style="height: 300px"/>
                                 <div class="service-details__body">
-                                    <h2 class="service-details__title">
-                                        {{ getServiceTitle(service) }}
-                                    </h2>
-
-                                    <p
-                                        v-if="service.description"
-                                        class="service-details__excerpt"
-                                    >
-                                        {{ getServiceDescription(service) }}
-                                    </p>
-
                                     <div class="service-details__content">
                                         <div v-html="service.content "></div>
                                     </div>
@@ -111,17 +100,31 @@
                         </div>
                     </div>
 
+                    <div class="col-xl-4">
+                        <div v-if="relatedProjects.length" class="portfolio-details-righ-widget mb-30">
+                            <h5 class="title mb-5">{{ trans('Related Projects') }}:</h5>
+                            <div class="service-clients-list">
+                                <div v-for="item in relatedProjects" :key="item.id" class="service-client-item mb-15">
+                                    <RelatedItem
+                                        :item="item"
+                                        route-name="projects.show"
+                                        :show-meta="true"
+                                    />
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
 
 
                     <div class="col-12">
-                        <div v-if="relatedServices && relatedServices.length > 0" class="related-blogs mt-20 mt-xs-10">
-                            <h4 class="mb-30">{{ trans("Related Services") }}:</h4>
+                        <div v-if="relatedServices.length" class="related-blogs mt-20 mt-xs-10">
+                            <h4 class="mb-30">{{ trans('Related Services') }}:</h4>
                             <div class="row">
-                                <div v-for="relatedService in relatedServices" :key="relatedService.id"
-                                     class="col-md-4 mb-30">
-                                          <div class="latest-blog__item-slide-inner">
-                                <ServiceCard :service="relatedService" variant="grid" />
-                            </div>
+                                <div v-for="item in relatedServices" :key="item.id" class="col-md-4 mb-30">
+                                    <ServiceCard
+                                       :service="item"
+                                    />
                                 </div>
                             </div>
                         </div>
@@ -137,6 +140,7 @@
 import {computed, ref} from 'vue'
 import {usePage, Link, router, Head} from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/App.vue'
+import RelatedItem from '@/Components/RelatedItem.vue'
 import ServiceCard from '@/Components/ServiceCard.vue'
 
 const page = usePage()
@@ -146,6 +150,8 @@ const seo = computed(() => page.props.seo)
 const locale = computed(() => page.props.locale || 'en')
 const service = computed(() => page.props.service)
 const relatedServices = computed(() => page.props.relatedServices || [])
+const relatedProjects = computed(() => page.props.relatedProjects || [])
+const clients = computed(() => page.props.clients || [])
 
 const previousService = computed(() => page.props.previousService)
 const nextService = computed(() => page.props.nextService)
@@ -205,13 +211,13 @@ const getServiceDescription = (serviceItem) => {
 }
 
 
+
 </script>
 
 <script>
 export default {
     components: {
-        AppLayout ,
-           ServiceCard
+        AppLayout,ServiceCard
     }
 };
 </script>
@@ -220,22 +226,9 @@ export default {
 
 
 /* Page banner styling */
-.page-banner {
-    position: relative;
-    height: 500px !important;
-    padding: 0 !important;
-    display: flex;
-    align-items: center;
-    background-size: cover !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    background-attachment: fixed;
-}
 
 .breadcrumb__area {
     position: relative;
-
-    height: 500px !important;
 }
 
 .banner-overlay {
@@ -338,6 +331,7 @@ export default {
     padding: 28px 26px 30px;
 }
 
+
 .service-details__title {
     font-size: 30px;
     line-height: 1.2;
@@ -428,5 +422,49 @@ export default {
     .service-details__title {
         font-size: 24px;
     }
+}
+
+.service-clients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.service-client-item .client-link,
+.service-client-item .client-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 12px;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.service-client-item .client-link:hover {
+    background: #f1f5f9;
+    transform: translateX(5px);
+}
+
+.client-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: white;
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+}
+
+.client-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+[dir="rtl"] .service-client-item .client-link:hover {
+    transform: translateX(-5px);
 }
 </style>

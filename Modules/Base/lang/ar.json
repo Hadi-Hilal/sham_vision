@@ -16,6 +16,7 @@
     "Submit": "إرسال",
     "Selected": "تم التحديد",
     "Delete Selected": "امسح المحدد",
+     "Delete": "حذف",
     "User": "المستخدم",
     "Created At": "تم الإنشاء في",
     "Please Choose One": "إختر واحد من فضلك",
@@ -34,6 +35,7 @@
     "Not Active": "غير نشط",
     "Accept": "قبول",
     "Decline": "رفض",
+    "All": "الكل",
     "Read More": "قراءة المزيد",
     "Website Configurations": "إعدادات الموقع",
     "Settings": "الإعدادات",
@@ -144,6 +146,12 @@
     "Add New Client": "إضافة عميل جديد",
     "Edit Client": "تعديل العميل",
     "Search In Clients": "البحث في العملاء",
+    "Client Categories": "فئات العملاء",
+    "Client Category": "فئة العملاء",
+    "Add New Client Category": "إضافة فئة عملاء جديدة",
+    "Edit Client Category": "تعديل فئة العملاء",
+    "Search In Client Categories": "البحث في فئات العملاء",
+    "Select Client Category": "اختر فئة العملاء",
     "Link": "الرابط",
     "Trusted by": "موثوق من قبل",
     "Trusted by leading brands": "موثوق به من قبل علامات تجارية رائدة",
@@ -160,5 +168,6 @@
     "Send a message..." : "أرسل رسالة...",
     "ShamBot": "شام بوت",
     "How can we help you today?" : "كيف يمكننا مساعدتك اليوم؟",
-    "Our Jobs" : "الوظائف الشاغرة"
+    "Our Jobs" : "الوظائف الشاغرة",
+    "View All Testimonials" : "عرض جميع اراء العملاء"
 }

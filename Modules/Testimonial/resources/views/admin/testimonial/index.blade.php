@@ -10,65 +10,92 @@
         ];
     @endphp
     <x-admin.breadcrumb :pageTitle="__('Testimonials')" :breadcrumbItems="$breadcrumbItems"/>
-    <div class="d-flex align-items-center gap-2 gap-lg-3">
-        <a class="btn btn-sm fw-bold  btn-primary" href="{{route('admin.testimonials.create')}}">
-            {{__('Add New Testimonial')}} <i class="bi bi-plus-lg mx-1"></i>
-        </a>
-    </div>
+    <div class="d-flex align-items-center gap-2 gap-lg-3"></div>
 @endsection
 @section('js')
 @endsection
 <x-admin-layout>
-    <x-admin.table :model="$model" search="Search In Testimonials" :form-url="route('admin.testimonials.deleteMulti')">
+    <x-admin.table :model="$model" search="Search In Testimonials"  >
         <thead>
         <tr class="text-start text-muted fw-bold fs-7 gs-0">
-            <th class="w-10px pe-2" data-orderable="false">
-                <div class="form-check form-check-sm form-check-custom form-check-solid me-3">
-                    <input class="form-check-input" type="checkbox" data-kt-check="true"
-                           data-kt-check-target="#dataTable .form-check-input" value="1"/>
-                </div>
-            </th>
-            <th class="min-w-100px">{{__('Avatar')}}</th>
-            <th class="min-w-100px">{{__('Name')}}</th>
-            <th class="min-w-100px">{{__('Position')}}</th>
-            <th class="min-w-100px">{{__('Url')}}</th>
-            <th class="min-w-100px">{{__('Quote')}}</th>
-            <th class="min-w-100px">{{__('Published')}}</th>
-            <th class="min-w-100px">{{__('Created At')}}</th>
-            <th class="min-w-100px text-end rounded-end"></th>
+
+            <th class="min-w-70px">{{__('Name')}} / {{__('Position')}}</th>
+            <th class="min-w-70px">{{__('Rating')}}</th>
+            <th class="min-w-70px">{{__('Quote')}}</th>
+            <th class="min-w-70p">{{__('Status')}}</th>
+            <th class="min-w-70px">{{__('Created At')}}</th>
+            <th class="min-w-70px text-end rounded-end"></th>
         </tr>
         </thead>
         <tbody class="text-gray-600 fw-semibold">
         @foreach($model as $testimonial)
             <tr>
+
+                <td>{{$testimonial->name}} / {{$testimonial->position ?? '---'}}</td>
+                <td>{{$testimonial->rating}} / 5</td>
                 <td>
-                    <div class="form-check form-check-sm form-check-custom form-check-solid">
-                        <input class="form-check-input" type="checkbox" name="ids[]" value="{{$testimonial->id}}"/>
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#testimonial-quote-{{ $testimonial->id }}">
+                        {{ __('View Quote') }}
+                    </button>
+                    <div class="modal fade" id="testimonial-quote-{{ $testimonial->id }}" tabindex="-1"
+                         aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">{{ __('Quote') }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="{{ __('Close') }}"></button>
+                                </div>
+                                <div class="modal-body">
+                                    {{ $testimonial->getTranslation('quote', app()->getLocale()) }}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </td>
                 <td>
-                    <div class="d-flex align-items-center">
-                        <a href="{{$testimonial->avatar_link}}" target="_blank" >
-                            <img src="{{$testimonial->avatar_link}}" alt="{{$testimonial->name}}" class="img-fluid h-75px"/>
-                        </a>
-                    </div>
-                </td>
-                <td>{{$testimonial->name}}</td>
-                <td>{{$testimonial->position}}</td>
-                <td><a href="{{$testimonial->url}}" target="_blank">{{$testimonial->url}}</a></td>
-                <td>{{$testimonial->quote}}</td>
-                <td>
-                    <span class="badge badge-light-{{$testimonial->published ? 'success' : 'warning'}} fs-7 fw-bold">{{$testimonial->published ? __('Published') : __('Archived')}}</span>
+                    <span
+                        class="badge badge-light-{{$testimonial->status === 'Approved' ? 'success': 'warning'}} fs-7 fw-bold">
+                        {{ __($testimonial->status) }}
+                    </span>
                 </td>
                 <td>{{$testimonial->created_at->diffForHumans() }}</td>
                 <td>
-                    <a href="{{route('admin.testimonials.edit' , $testimonial->id)}}"
-                       class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
+                    <a href="{{ route('admin.testimonials.edit', $testimonial->id) }}"
+                       class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" title="{{ __('Edit') }}">
                         <i class="ki-duotone ki-message-edit fs-1">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                     </a>
+                    @if($testimonial->status != 'Approved')
+                        <form method="post" action="{{ route('admin.testimonials.approve', $testimonial->id) }}"
+                              class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-success me-1">
+                                {{ __('Approve') }}
+                            </button>
+                        </form>
+                    @endif
+                    @if($testimonial->status != 'Canceled')
+                        <form method="post" action="{{ route('admin.testimonials.cancel', $testimonial->id) }}"
+                              class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                {{ __('Cancel') }}
+                            </button>
+                        </form>
+                    @endif
+                    <form method="post" action="{{ route('admin.testimonials.destroy', $testimonial->id) }}"
+                          class="d-inline"
+                          onsubmit="return confirm('{{ __('This action cannot be undone.') }}')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-sm btn-light-danger">
+                            {{ __('Delete') }}
+                        </button>
+                    </form>
                 </td>
             </tr>
         @endforeach

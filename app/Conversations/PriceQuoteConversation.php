@@ -2,6 +2,10 @@
 
 namespace App\Conversations;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Modules\Support\app\Mail\ContactFormNotification;
 use Modules\Support\Models\ContactForm;
 use BotMan\BotMan\Messages\Conversations\Conversation;
 use BotMan\BotMan\Messages\Incoming\Answer;
@@ -74,7 +78,7 @@ class PriceQuoteConversation extends Conversation
     {
         $subject = 'Get a Price Quote';
 
-        ContactForm::create([
+        $contactForm = ContactForm::create([
             'ip_address' => request()->ip(),
             'name'       => $this->name,
             'email'      => $this->email,
@@ -83,6 +87,28 @@ class PriceQuoteConversation extends Conversation
             'message'    => $this->message,
             'blocked'    => false,
         ]);
+
+        // Send email notification to all admins
+        try {
+            $admins = User::where('type', 'admin')->whereNotNull('email')->get();
+            
+            if ($admins->isEmpty()) {
+                Log::warning('No admin users with email addresses found for contact form notification (BotMan)');
+            } else {
+                Log::info('Sending contact form notification to ' . $admins->count() . ' admin(s) (BotMan)');
+                foreach ($admins as $admin) {
+                    if (!empty($admin->email)) {
+                        Mail::to($admin->email)->send(new ContactFormNotification($contactForm));
+                        Log::info('Contact form notification sent to: ' . $admin->email . ' (BotMan)');
+                    }
+                }
+            }
+        } catch (\Exception $e) {
+            // Log error but don't fail the request
+            Log::error('Failed to send contact form notification email (BotMan): ' . $e->getMessage(), [
+                'trace' => $e->getTraceAsString()
+            ]);
+        }
 
         $this->say(__('chat.quote.success'));
 

@@ -22,10 +22,16 @@ class Client extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'client_category_id',
         'image',
         'name',
         'link',
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(ClientCategory::class, 'client_category_id');
+    }
 }
 
 

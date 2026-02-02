@@ -258,4 +258,5 @@ INSERT INTO `permissions` (`id`, `name`, `guard_name`, `created_at`, `updated_at
                         (8, 'App Monitoring', 'web', NULL, NULL),
                         (9, 'Shop Management', 'web', NULL, NULL),
                         (10, 'Media Management', 'web', NULL, NULL),
-                        (11, 'Logs Management', 'web', NULL, NULL);
+                        (11, 'Logs Management', 'web', NULL, NULL),
+                        (12, 'Project Management', 'web', NULL, NULL);

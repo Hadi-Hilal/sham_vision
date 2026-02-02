@@ -11,9 +11,13 @@ if (! function_exists('autoGoogleTranslator')) {
      * @throws RateLimitException
      * @throws TranslationRequestException
      */
-    function autoGoogleTranslator(string $targetLang, string $content)
+    function autoGoogleTranslator(string $targetLang, string $content, ?string $sourceLang = null)
     {
         $translator = new GoogleTranslate;
+
+        if ($sourceLang) {
+            $translator->setSource($sourceLang);
+        }
 
         return $translator->setTarget($targetLang)->translate($content);
     }

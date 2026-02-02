@@ -18,7 +18,7 @@
         </span>
 
         <div
-            class="menu-sub menu-sub-accordion <?php echo e(isset($active['websiteConfigurations']) || isset($active['seo']) || isset($active['branches']) || isset($active['clients']) || isset($active['faqs']) ? 'show' : ''); ?>">
+            class="menu-sub menu-sub-accordion <?php echo e(isset($active['websiteConfigurations']) || isset($active['seo']) || isset($active['branches']) || isset($active['clients']) || isset($active['client_categories']) || isset($active['faqs']) ? 'show' : ''); ?>">
             <div class="menu-item">
                 <a class="menu-link <?php echo e(isset($active['websiteConfigurations']) ? 'active' : ''); ?>"
                    href="<?php echo e(route('admin.settings.index')); ?>">
@@ -40,6 +40,13 @@
                     <span class="menu-title"><?php echo e(__('Branches')); ?></span>
                 </a>
             </div>
+                        <div class="menu-item">
+                <a class="menu-link <?php echo e(isset($active['client_categories']) ? 'active' : ''); ?>"
+                   href="<?php echo e(route('admin.client_categories.index')); ?>">
+                    <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                    <span class="menu-title"><?php echo e(__('Client Categories')); ?></span>
+                </a>
+            </div>
             <div class="menu-item">
                 <a class="menu-link <?php echo e(isset($active['clients']) ? 'active' : ''); ?>"
                    href="<?php echo e(route('admin.clients.index')); ?>">
@@ -47,6 +54,7 @@
                     <span class="menu-title"><?php echo e(__('Clients')); ?></span>
                 </a>
             </div>
+
             <div class="menu-item">
                 <a class="menu-link <?php echo e(isset($active['faqs']) ? 'active' : ''); ?>"
                    href="<?php echo e(route('admin.faqs.index')); ?>">
@@ -140,7 +148,11 @@
         </div>
     </div>
 <?php endif; ?>
-<?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('Services Management')): ?>
+
+
+
+
+<?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->any(['Services Management'])): ?>
     <div data-kt-menu-trigger="click"
          class="menu-item menu-accordion <?php echo e(isset($active['services']) || isset($active['service_categories']) ? 'here show' : ''); ?>">
         <span class="menu-link">
@@ -149,31 +161,45 @@
             <span class="menu-arrow"></span>
         </span>
         <div
-            class="menu-sub menu-sub-accordion <?php echo e(isset($active['services']) || isset($active['service_categories']) ? 'show' : ''); ?>">
-            <div class="menu-item">
-                <a class="menu-link <?php echo e(isset($active['service_categories']) ? 'active' : ''); ?>"
-                   href="<?php echo e(route('admin.service_categories.index')); ?>">
-                    <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
-                    <span class="menu-title"><?php echo e(__('Service Categories')); ?></span>
-                </a>
-            </div>
-            <div class="menu-item">
-                <a class="menu-link <?php echo e(isset($active['services']) ? 'active' : ''); ?>"
-                   href="<?php echo e(route('admin.services.index')); ?>">
-                    <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
-                    <span class="menu-title"><?php echo e(__('Services')); ?></span>
-                </a>
-            </div>
+            class="menu-sub menu-sub-accordion <?php echo e(isset($active['services']) || isset($active['service_categories']) || isset($active['projects']) ? 'show' : ''); ?>">
+            <?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('Services Management')): ?>
+                <div class="menu-item">
+                    <a class="menu-link <?php echo e(isset($active['service_categories']) ? 'active' : ''); ?>"
+                       href="<?php echo e(route('admin.service_categories.index')); ?>">
+                        <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                        <span class="menu-title"><?php echo e(__('Service Categories')); ?></span>
+                    </a>
+                </div>
+                <div class="menu-item">
+                    <a class="menu-link <?php echo e(isset($active['services']) ? 'active' : ''); ?>"
+                       href="<?php echo e(route('admin.services.index')); ?>">
+                        <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                        <span class="menu-title"><?php echo e(__('Services')); ?></span>
+                    </a>
+                </div>
+            <?php endif; ?>
 
         </div>
     </div>
 <?php endif; ?>
 
-<?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('Testimonials Managements')): ?>
+
+
+<?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('Project Management')): ?>
+    <div class="menu-item">
+        <a class="menu-link <?php echo e(isset($active['projects']) ? 'active' : ''); ?>"
+           href="<?php echo e(route('admin.projects.index')); ?>">
+            <span class="menu-icon"><i class="bi bi-briefcase"></i></span>
+            <span class="menu-title"><?php echo e(__('Projects')); ?></span>
+        </a>
+    </div>
+<?php endif; ?>
+
+<?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('Testimonials Management')): ?>
     <div class="menu-item">
         <a class="menu-link <?php echo e(isset($active['testimonials']) ? 'active' : ''); ?>"
            href="<?php echo e(route('admin.testimonials.index')); ?>">
-            <span class="menu-icon"><i class="bi bi-chat-quote"></i></span>
+            <span class="menu-icon"><i class="bi bi-people"></i></span>
             <span class="menu-title"><?php echo e(__('Testimonials')); ?></span>
         </a>
     </div>

@@ -319,6 +319,116 @@
             </div>
         </section>
 
+        <section v-if="projects.length" class="latest-feature2__area section-space-top">
+            <div class="container">
+                <div class="row mb-minus-30">
+                    <template v-for="(project, index) in projects.slice(0, 2)" :key="project.id">
+                        <div class="col-xl-3 col-lg-6 col-md-6">
+                            <div class="latest-feature2__media mb-30">
+                                <div class="overlay"></div>
+                                <span class="number-top">{{ index + 1 }}</span>
+                                <div class="overlay-heading">
+                                    <Link :href="route('projects.show', project.slug)">
+                                        <h6>{{ translateField(project.title) }}</h6>
+                                    </Link>
+                                </div>
+                                <div>
+                                    <img :src="project.image_link" :alt="translateField(project.title)">
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <div class="col-xl-6 col-lg-6" v-if="projects.length">
+                        <div class="latest-feature2__content mb-30">
+                            <h6 class="latest-feature2__content-sub-title">{{ trans('Projects') }}</h6>
+                            <h2 class="latest-feature2__content-title">{{ trans('Our Projects') }}</h2>
+                            <div class="latest-feature2__content-description">
+                                <p>{{ trans('Discover more of our recent work crafted for clients across industries.') }}</p>
+                            </div>
+                            <div class="latest-feature2__content-btn">
+                                <Link :href="route('projects.index')" class="rr-btn">
+                                    {{ trans('View All Projects') }}
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+
+                    <template v-for="(project, index) in projects.slice(2, 6)" :key="project.id">
+                        <div class="col-xl-3 col-lg-4 col-md-6">
+                            <div class="latest-feature2__media mb-30">
+                                <div class="overlay"></div>
+                                <span class="number-top">{{ index + 3 }}</span>
+                                <div class="overlay-heading">
+                                    <Link :href="route('projects.show', project.slug)">
+                                        <h6>{{ translateField(project.title) }}</h6>
+                                    </Link>
+                                </div>
+                                <div>
+                                    <img :src="project.image_link" :alt="translateField(project.title)">
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <section v-if="testimonials.length" class="testimonial__area section-space overflow-hidden">
+            <div class="container">
+                <div class="blog-top heading-space2 justify-content-center mb-40">
+                    <div class="latest-blog__title-wrapper text-center">
+                        <h6 class="subtitle wow fadeInLeft animated" data-wow-delay=".2s">
+                            <i class="fa fa-comments mx-1"></i> {{ trans('Testimonials') }}
+                        </h6>
+                        <h2 class="title wow fadeInLeft animated" data-wow-delay=".4s">
+                            {{ trans('What our clients say') }}
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="row mb-minus-30">
+                    <div
+                        v-for="testimonial in testimonials.slice(0, 6)"
+                        :key="testimonial.id"
+                        class="col-lg-4 col-md-6 mb-30"
+                    >
+                        <div class="testimonial-card">
+                            <div class="testimonial-card__quote">
+                                “{{ translateField(testimonial.quote) }}”
+                            </div>
+                            <div class="testimonial-card__rating">
+                                <i
+                                    v-for="star in 5"
+                                    :key="star"
+                                    :class="[
+                                        'fa-star',
+                                        star <= getRating(testimonial.rating) ? 'fa-solid' : 'fa-regular',
+                                        'testimonial-card__star',
+                                    ]"
+                                ></i>
+                            </div>
+                            <div class="testimonial-card__author">
+                                <div>
+                                    <h4 class="testimonial-card__name">
+
+                                        {{ translateField(testimonial.name) }}
+                                    </h4>
+                                    <span>{{ translateField(testimonial.position) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-20">
+                    <Link :href="route('testimonials.index')" class="rr-btn">
+                        {{ trans('View All Testimonials') }}
+                    </Link>
+                </div>
+            </div>
+        </section>
+
         <!-- FAQs area start -->
         <FaqSection :faqs="faqs"/>
         <!-- FAQs area end -->
@@ -413,6 +523,8 @@ const services = computed(() => page.props.services || [])
 const slides = computed(() => page.props.slides || [])
 const clients = computed(() => page.props.clients || [])
 const faqs = computed(() => page.props.faqs || [])
+const testimonials = computed(() => page.props.testimonials || [])
+const projects = computed(() => page.props.projects || [])
 
 const translateField = (value) => {
     if (!value) {
@@ -433,6 +545,14 @@ const translateField = (value) => {
     }
 
     return '';
+};
+
+const getRating = (rating) => {
+    const value = Number(rating || 0);
+    if (Number.isNaN(value)) {
+        return 0;
+    }
+    return Math.max(0, Math.min(5, value));
 };
 
 const translateSlideTitle = (slide) => translateField(slide.title);
@@ -1006,6 +1126,74 @@ input[type="email"].error {
     .trusted-by__area {
         padding-bottom: 60px;
     }
+}
+
+.testimonial-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    height: 100%;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.testimonial-card__quote {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #555555;
+    font-style: italic;
+}
+
+.testimonial-card__author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.testimonial-card__author img {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(204, 68, 68, 0.25);
+}
+
+.testimonial-card__author h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1b1b1b;
+}
+
+.testimonial-card__author span {
+    display: block;
+    font-size: 14px;
+    color: #777777;
+}
+
+.testimonial-card__rating {
+    color: #f5a623;
+    display: flex;
+    gap: 4px;
+}
+
+.testimonial-card__star {
+    font-size: 14px;
+}
+
+.testimonial-card__name-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.testimonial-card__name-link:hover {
+    text-decoration: underline;
+}
+
+.testimonial-card__link:hover {
+    text-decoration: underline;
 }
 
 </style>

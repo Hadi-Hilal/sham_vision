@@ -9,5 +9,6 @@
     "Team": true,
     "Shop": true,
     "SearchEngine": true,
-    "Slides": true
+    "Slides": true,
+    "Project": true
 }

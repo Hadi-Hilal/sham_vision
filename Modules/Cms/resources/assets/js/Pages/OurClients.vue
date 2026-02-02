@@ -63,7 +63,7 @@
             class="clients-grid overflow-hidden section-space"
         >
             <div class="container">
-                <div class="row mb-40">
+                <div class="row mb-30">
                     <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3">
                         <h3 class="clients-grid__headline mb-0">
                             {{ trans('A glimpse of the partners who trust us') }}
@@ -74,11 +74,42 @@
                     </div>
                 </div>
 
+                <div v-if="clientCategories.length" class="row mb-40">
+                    <div class="col-12">
+                        <ul class="nav nav-pills clients-tabs flex-wrap gap-2">
+                            <li class="nav-item">
+                                <button
+                                    type="button"
+                                    class="nav-link"
+                                    :class="{ active: !activeCategoryId }"
+                                    @click="setActiveCategory(null)"
+                                >
+                                    {{ trans('All') }}
+                                </button>
+                            </li>
+                            <li
+                                v-for="category in clientCategories"
+                                :key="category.id"
+                                class="nav-item"
+                            >
+                                <button
+                                    type="button"
+                                    class="nav-link"
+                                    :class="{ active: isActiveCategory(category.id) }"
+                                    @click="setActiveCategory(category.id)"
+                                >
+                                    {{ translatedCategoryName(category) }}
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
                 <div class="row g-4">
                     <div
-                        v-for="(client, index) in clients"
+                        v-for="(client, index) in filteredClients"
                         :key="client.id || index"
-                        class="col-sm-6 col-md-4"
+                        class="col-6 col-sm-4 col-md-3 "
                     >
                         <div
                             class="client-card service-card-data wow fadeInUp animated"
@@ -145,7 +176,7 @@
 </template>
 
 <script setup>
-import {computed} from 'vue'
+import {computed, ref} from 'vue'
 import {Head, Link, usePage} from '@inertiajs/vue3'
 
 const page = usePage()
@@ -153,9 +184,26 @@ const trans = (key) => page.props.translations[key] || key
 const seo = computed(() => page.props.seo || {})
 const locale = computed(() => page.props.locale)
 const clients = computed(() => page.props.clients || [])
+const clientCategories = computed(() => page.props.client_categories || [])
 const storagePath = computed(() => page.props.storage_path || '')
 
 const asset_path = computed(() => page.props.asset_path || [])
+
+const activeCategoryId = ref(null)
+
+const setActiveCategory = (categoryId) => {
+    activeCategoryId.value = categoryId
+}
+
+const isActiveCategory = (categoryId) => String(activeCategoryId.value) === String(categoryId)
+
+const filteredClients = computed(() => {
+    if (!activeCategoryId.value) {
+        return clients.value
+    }
+
+    return clients.value.filter((client) => String(client.client_category_id) === String(activeCategoryId.value))
+})
 
 const translatedClientName = (client) => {
     const value = client?.name
@@ -169,6 +217,27 @@ const translatedClientName = (client) => {
     }
 
     // Spatie translatable: JSON stored as object
+    const loc = locale.value
+    if (typeof value === 'object' && value !== null) {
+        if (value[loc]) {
+            return value[loc]
+        }
+    }
+
+    return ''
+}
+
+const translatedCategoryName = (category) => {
+    const value = category?.name
+
+    if (!value) {
+        return ''
+    }
+
+    if (typeof value === 'string') {
+        return value
+    }
+
     const loc = locale.value
     if (typeof value === 'object' && value !== null) {
         if (value[loc]) {
@@ -249,6 +318,18 @@ export default {
     color: #cc3333;
     font-weight: 600;
     font-size: 1.3rem;
+}
+
+.clients-tabs .nav-link {
+    border-radius: 999px;
+    padding: 8px 18px;
+    color: #0f0f0f;
+    background-color: rgba(15, 15, 15, 0.06);
+}
+
+.clients-tabs .nav-link.active {
+    color: #ffffff;
+    background-color: #0f0f0f;
 }
 
 .client-card {

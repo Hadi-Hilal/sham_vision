@@ -14,7 +14,11 @@ class Testimonial extends Model
     protected $appends = ['avatar_link'];
 
     protected $fillable = [
-        'name', 'position', 'url', 'avatar', 'quote', 'status',
+        'name', 'position', 'url', 'avatar', 'quote', 'status', 'rating', 'email',
+    ];
+
+    protected $casts = [
+        'rating' => 'integer',
     ];
 
     public function getAvatarLinkAttribute()

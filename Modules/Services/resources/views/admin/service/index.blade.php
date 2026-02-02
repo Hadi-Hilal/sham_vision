@@ -31,6 +31,7 @@
             <th class="min-w-100px">
                 {{__('Service Category')}} <br/>
                 {{__('Title')}}</th>
+            <th class="min-w-50px">{{__('Order')}}</th>
             <th class="min-w-50px">{{__('Featured')}}</th>
             <th class="min-w-50px">{{__('Publish Status')}}</th>
             <th class="min-w-50px">{{__('Created At')}}</th>
@@ -64,6 +65,9 @@
                         <a href="" target="_blank"
                            class=" fw-bolder text-hover-primary mb-1 fs-6">{{$service->title}}</a>
                     </h5>
+                </td>
+                <td>
+                    {{$service->ordering ?? 0}}
                 </td>
                 <td>
                     {{$service->featured ? __('Yes') : __('No') }}

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Testimonial\Http\Controllers\TestimonialController;
 
 /*
  *--------------------------------------------------------------------------
@@ -16,3 +17,5 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth:sanctum'])->prefix('v1')->group(function () {
     // Route::apiResource('testimonial', TestimonialController::class)->names('testimonial');
 });
+
+Route::post('testimonials/submit', [TestimonialController::class, 'submit'])->name('testimonials.submit');

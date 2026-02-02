@@ -2307,12 +2307,12 @@ textarea {
 /*  2.7 breadcrumb
 /*----------------------------------------*/
 .breadcrumb-space {
-    padding: 125px 0 100px;
+    padding: 100px 0 75px;
 }
 
 @media (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px) {
     .breadcrumb-space {
-        padding: 150px 0 80px;
+         padding: 100px 0 75px;
     }
 }
 
@@ -11519,7 +11519,7 @@ a.cta-5__btn:hover {
     border-bottom-right-radius: 10px;
     border-top: none;
     transition: 0.3s;
-    padding-bottom: 30px;
+    padding-bottom: 15px;
 }
 
 .latest-blog-4__item .latest-blog__item-media a img {

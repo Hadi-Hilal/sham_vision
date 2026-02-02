@@ -19,6 +19,25 @@
 @endsection
 
 <x-admin-layout>
+    @if($categories->count())
+        <ul class="nav nav-pills mb-5">
+            <li class="nav-item">
+                <a class="nav-link {{ empty($activeCategoryId) ? 'active' : '' }}"
+                   href="{{ route('admin.clients.index') }}">
+                    {{ __('All') }}
+                </a>
+            </li>
+            @foreach($categories as $category)
+                <li class="nav-item">
+                    <a class="nav-link {{ (string)$activeCategoryId === (string)$category->id ? 'active' : '' }}"
+                       href="{{ route('admin.clients.index', ['category' => $category->id]) }}">
+                        {{ $category->name }}
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    @endif
+
     <x-admin.table :model="$model" search="Search In Clients"
                    :form-url="route('admin.clients.deleteMulti')">
         <thead>
@@ -30,6 +49,7 @@
                 </div>
             </th>
             <th class="min-w-100px">{{ __('Image') }}</th>
+            <th class="min-w-150px">{{ __('Client Category') }}</th>
             <th class="min-w-150px">{{ __('Name') }}</th>
             <th class="min-w-150px">{{ __('Link') }}</th>
             <th class="min-w-150px">{{ __('Created At') }}</th>
@@ -52,6 +72,7 @@
                         </a>
                     @endif
                 </td>
+                <td>{{ $client->category?->name }}</td>
                 <td>{{ $client->name }}</td>
                 <td>
                     @if($client->link)

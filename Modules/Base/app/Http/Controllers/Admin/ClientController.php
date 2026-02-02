@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Log;
 use Modules\Base\Models\Client;
+use Modules\Base\Models\ClientCategory;
 use Modules\Core\Http\Requests\DeleteMultiRequest;
 use Modules\Core\Traits\FileTrait;
 
@@ -23,29 +24,41 @@ class ClientController extends Controller
         $this->setActive('clients');
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $model = Client::latest()->paginate(config('core.page_size', 10));
+        $activeCategoryId = $request->input('category');
+        $query = Client::with('category')->latest();
 
-        return view('base::admin.client.index', compact('model'));
+        if ($activeCategoryId) {
+            $query->where('client_category_id', $activeCategoryId);
+        }
+
+        $model = $query->paginate(config('core.page_size', 10))->withQueryString();
+        $categories = ClientCategory::select('id', 'name')->latest()->get();
+
+        return view('base::admin.client.index', compact('model', 'categories', 'activeCategoryId'));
     }
 
     public function create()
     {
-        return view('base::admin.client.create');
+        $categories = ClientCategory::select('id', 'name')->latest()->get();
+
+        return view('base::admin.client.create', compact('categories'));
     }
 
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'name'   => ['required', 'string', 'min:2'],
-            'link'   => ['nullable', 'url'],
-            'image'  => ['required', 'image'],
+            'client_category_id' => ['nullable', 'exists:client_categories,id'],
+            'name' => ['required', 'string', 'min:2'],
+            'link' => ['nullable', 'url'],
+            'image' => ['required', 'image'],
         ]);
 
         $data = [
-            'name'  => $validated['name'],
-            'link'  => $validated['link'] ?? null,
+            'client_category_id' => $validated['client_category_id'] ?? null,
+            'name' => $validated['name'],
+            'link' => $validated['link'] ?? null,
             'image' => $request->file('image'),
         ];
 
@@ -62,20 +75,24 @@ class ClientController extends Controller
 
     public function edit(Client $client)
     {
-        return view('base::admin.client.edit', compact('client'));
+        $categories = ClientCategory::select('id', 'name')->latest()->get();
+
+        return view('base::admin.client.edit', compact('client', 'categories'));
     }
 
     public function update(Request $request, Client $client): RedirectResponse
     {
         $validated = $request->validate([
-            'name'   => ['required', 'string', 'min:2'],
-            'link'   => ['nullable', 'url'],
-            'image'  => ['nullable', 'image'],
+            'client_category_id' => ['nullable', 'exists:client_categories,id'],
+            'name' => ['required', 'string', 'min:2'],
+            'link' => ['nullable', 'url'],
+            'image' => ['nullable', 'image'],
         ]);
 
         $data = [
-            'name'  => $validated['name'],
-            'link'  => $validated['link'] ?? null,
+            'client_category_id' => $validated['client_category_id'] ?? null,
+            'name' => $validated['name'],
+            'link' => $validated['link'] ?? null,
             'image' => $request->file('image'),
         ];
 

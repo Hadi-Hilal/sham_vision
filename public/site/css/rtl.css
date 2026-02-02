@@ -106,3 +106,8 @@ html[dir="rtl"] body {
     left: unset;
     right: 25px;
 }
+.gallery__item .text {
+    left: unset;
+    right: 25px;
+
+}

@@ -3,11 +3,15 @@
 namespace App\Conversations;
 
 use App\Models\BranchComplaint;
+use App\Models\User;
 use BotMan\BotMan\Messages\Conversations\Conversation;
 use BotMan\BotMan\Messages\Incoming\Answer;
 use BotMan\BotMan\Messages\Outgoing\Actions\Button;
 use BotMan\BotMan\Messages\Outgoing\Question;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Modules\Base\Models\Branch;
+use Modules\Support\app\Mail\ComplaintNotification;
 use Modules\Support\Models\Complaint;
 
 class BranchComplaintConversation extends Conversation {
@@ -99,7 +103,7 @@ class BranchComplaintConversation extends Conversation {
     }
 
     protected function storeComplaint(): void {
-        Complaint::create([
+        $complaint = Complaint::create([
             'branch_id' => $this->branchId,
             'name' => $this->name,
             'email' => $this->email ?? null,
@@ -109,6 +113,31 @@ class BranchComplaintConversation extends Conversation {
             'status' => 'pending',
             'blocked' => false,
         ]);
+
+        // Load the branch relationship for the email
+        $complaint->load('branch');
+
+        // Send email notification to all admins
+        try {
+            $admins = User::where('type', 'admin')->whereNotNull('email')->get();
+            
+            if ($admins->isEmpty()) {
+                Log::warning('No admin users with email addresses found for complaint notification (BotMan)');
+            } else {
+                Log::info('Sending complaint notification to ' . $admins->count() . ' admin(s) (BotMan)');
+                foreach ($admins as $admin) {
+                    if (!empty($admin->email)) {
+                        Mail::to($admin->email)->send(new ComplaintNotification($complaint));
+                        Log::info('Complaint notification sent to: ' . $admin->email . ' (BotMan)');
+                    }
+                }
+            }
+        } catch (\Exception $e) {
+            // Log error but don't fail the request
+            Log::error('Failed to send complaint notification email (BotMan): ' . $e->getMessage(), [
+                'trace' => $e->getTraceAsString()
+            ]);
+        }
 
         $this->say(__('chat.complaint.success'));
 

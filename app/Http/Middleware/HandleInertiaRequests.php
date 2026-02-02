@@ -42,7 +42,7 @@ class HandleInertiaRequests extends Middleware {
         $shared = parent::share($request);
 
         // Helper function to safely get a value with fallback
-        $safe = function($callback, $fallback = null) {
+        $safe = function ($callback, $fallback = null) {
             try {
                 return $callback();
             } catch (\Throwable $e) {
@@ -87,12 +87,12 @@ class HandleInertiaRequests extends Middleware {
                     ],
                 ];
             }, []),
-            'servicesList' => $safe(function() {
-                return Cache::rememberForever('services', function () {
-                    return Service::featured()->get();
-                });
+            'servicesList' => $safe(function () {
+
+                return Service::featured()->orderBy('ordering')->get();
+
             }, []),
-            'pages' => $safe(function() {
+            'pages' => $safe(function () {
                 return Cache::rememberForever('pages', function () {
                     return Page::featured()->get();
                 });

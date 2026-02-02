@@ -48,6 +48,24 @@
         <div class="row mb-8">
             <div class="col-xl-3">
                 <div class="fs-6 fw-bold mt-2 mb-3">
+                    {{ __('Client Category') }}             <span class="text-danger">*</span>
+                </div>
+            </div>
+            <div class="col-xl-9 fv-row">
+                <select name="client_category_id" class="form-control form-control-solid" required>
+                    <option value="">{{ __('Select Client Category') }}</option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category->id }}" @selected(old('client_category_id') == $category->id)>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+
+        <div class="row mb-8">
+            <div class="col-xl-3">
+                <div class="fs-6 fw-bold mt-2 mb-3">
                     <i class="bi bi-translate text-primary mx-1 "></i>{{ __('Name') }}
                     <span class="text-danger">*</span>
                 </div>
